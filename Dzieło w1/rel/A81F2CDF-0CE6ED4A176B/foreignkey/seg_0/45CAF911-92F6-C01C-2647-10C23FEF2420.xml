@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="45CAF911-92F6-C01C-2647-10C23FEF2420" containerWithKeyObject="889B719D-5C9B-4508-C8C0-69D806C5E44C" localFKIndex="FFF212D1-D97C-F6AA-DDC9-AC7D1E8FCBE2" name="Oferta_Transfer_naziemny_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>8667AE3C-76D3-24B2-FE5B-FFD26B01AE30</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Transfer_naziemny</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>EF495F9E-CBEC-836F-5EDA-9DCD6C733855</referredTableID>
+<keyObject>75A49A7A-2D52-8EA3-762D-C5305BFE174C</keyObject>
+<referredKeyID>75A49A7A-2D52-8EA3-762D-C5305BFE174C</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id_transferu_naziemnego</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

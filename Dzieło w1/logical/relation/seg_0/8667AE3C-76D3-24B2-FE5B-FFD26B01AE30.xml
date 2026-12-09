@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Transfer_naziemny-Oferta" directorySegmentName="seg_0" id="8667AE3C-76D3-24B2-FE5B-FFD26B01AE30">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-17 10:26:28 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<sourcePk>24667ABF-0A1A-4EA9-B8AF-2C19FBAD5EE4</sourcePk>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>BE87D59A-E2C0-BEE4-0295-40DD2023EA21</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>16C07018-EB2B-6BC4-18BB-3BB60B527EDA</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

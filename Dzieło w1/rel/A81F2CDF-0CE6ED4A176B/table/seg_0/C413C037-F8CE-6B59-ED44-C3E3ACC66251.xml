@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C413C037-F8CE-6B59-ED44-C3E3ACC66251" name="Oferta-Nocleg">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Oferta_Id_oferty" id="71D334C4-E2F0-D0C0-098B-84BC7C8F7FC0">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="81630D21-EBC5-719C-A754-A1AF4949331B" referredColumn="145A9E6C-811A-ED64-23EE-73016DD6412C"/>
+</associations>
+</Column>
+<Column name="Nocleg_Id_noclegu" id="C6106149-550E-2074-66FC-7A0C32D8B090">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="99118C5B-170C-57A0-ABB7-3D88CC42540A" referredColumn="8FB70F99-306B-79E9-130D-8884E7F82E23"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="CE22B20C-492B-2571-F08C-54160CE7714B" name="Oferta-Nocleg_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="71D334C4-E2F0-D0C0-098B-84BC7C8F7FC0"/>
+<colUsage columnID="C6106149-550E-2074-66FC-7A0C32D8B090"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="45DD7019-C439-2258-A7EB-232484227AC6" name="Oferta-Nocleg_Oferta_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>68A9C8E5-E866-F830-B090-FCF7934B8CC4</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="71D334C4-E2F0-D0C0-098B-84BC7C8F7FC0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B1A87AFF-8451-3EC3-4C42-031F2065DC2A" name="Oferta-Nocleg_Nocleg_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>68A9C8E5-E866-F830-B090-FCF7934B8CC4</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C6106149-550E-2074-66FC-7A0C32D8B090"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

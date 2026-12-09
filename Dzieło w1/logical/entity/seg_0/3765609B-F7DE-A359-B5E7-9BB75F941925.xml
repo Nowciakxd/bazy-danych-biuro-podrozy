@@ -1,0 +1,58 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="3765609B-F7DE-A359-B5E7-9BB75F941925" name="Szkolenie">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 09:29:13 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Id_szkolenia" id="EA101B26-3336-BFDE-A10E-58CFA64BEB1A">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-04 17:07:39 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Temat" id="D6209D8B-61F8-3A05-214E-79B70BA6D3F0">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-04 17:07:51 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="D4A3E827-F1D7-3E08-997C-CAC355A4909B" name="szkolenie PK">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-04 17:07:49 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>EA101B26-3336-BFDE-A10E-58CFA64BEB1A</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

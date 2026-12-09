@@ -1,0 +1,49 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="364E348E-F1AA-742A-A15E-25CC1102586D" name="Szkolenie">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>3765609B-F7DE-A359-B5E7-9BB75F941925</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id_szkolenia" id="54A82F4B-B5EA-D060-E3AD-7F5323B6D12A">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>EA101B26-3336-BFDE-A10E-58CFA64BEB1A</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Temat" id="4BF33F32-5DD2-3A32-B80A-314D91AC9DD0">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>D6209D8B-61F8-3A05-214E-79B70BA6D3F0</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A4296495-7E47-24F4-C7E3-AC88D8E37B56" name="Szkolenie_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>D4A3E827-F1D7-3E08-997C-CAC355A4909B</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="54A82F4B-B5EA-D060-E3AD-7F5323B6D12A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

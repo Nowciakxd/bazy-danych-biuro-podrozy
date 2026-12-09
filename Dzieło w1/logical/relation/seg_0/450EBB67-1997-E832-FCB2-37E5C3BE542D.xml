@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Lot-Lotnisko" directorySegmentName="seg_0" id="450EBB67-1997-E832-FCB2-37E5C3BE542D">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 10:30:21 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>34CF63FC-F254-584C-0E60-3230CD2AF640</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>76938B26-C6AF-7F33-4785-086D556628CD</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

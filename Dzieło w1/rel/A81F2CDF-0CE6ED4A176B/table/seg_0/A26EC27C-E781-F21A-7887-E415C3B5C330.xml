@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A26EC27C-E781-F21A-7887-E415C3B5C330" name="T_wycieczkowy_Wycieczka">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<ordsAlias>relation_18</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Wycieczka_Id_wycieczki" id="86EADC65-73A6-8764-0313-6842061E3F79">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="CE3A7932-EB80-E6C9-3ECF-37B9BF745FBB" referredColumn="F843E554-D495-DC66-868C-8E21BC0111C5"/>
+</associations>
+</Column>
+<Column name="Id_transferu_wycieczkowego" id="11B89B75-3F14-5ECB-FB2B-8BA5E2659E54">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A8E1863A-E98C-D37D-F319-BC571809F790" referredColumn="5F6CD120-0ED3-9C55-49FD-72183BC775DB"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="F6C62C05-83F5-60D3-28E8-5E5A33C53704" name="Relation_18_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="86EADC65-73A6-8764-0313-6842061E3F79"/>
+<colUsage columnID="11B89B75-3F14-5ECB-FB2B-8BA5E2659E54"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7A7837DC-804F-B9EE-EC84-D9507C84D645" name="Relation_18_Wycieczka_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>3483FE3F-6DE6-0093-CEA2-4BE61DC60460</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="86EADC65-73A6-8764-0313-6842061E3F79"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E4EEF192-52B7-66BF-6D15-FF7270F623D2" name="Relation_18_Trans_wyc_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>3483FE3F-6DE6-0093-CEA2-4BE61DC60460</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="11B89B75-3F14-5ECB-FB2B-8BA5E2659E54"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

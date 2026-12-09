@@ -1,0 +1,86 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="376ABD6E-30E8-586B-6EAE-C89F3565FA58" name="Nocleg">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>1C66CAA9-500C-2A27-0140-60276D906DDD</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<adequatelyNormalized>YES</adequatelyNormalized>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id_noclegu" id="8FB70F99-306B-79E9-130D-8884E7F82E23">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>E915DF32-DFFD-B5BB-5A13-0F4072FCC12B</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nazwa" id="7FE8E7C6-D84F-587D-AD25-14DBC3414869">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>25A0DDC4-F3F2-8517-2B8B-BF9A90825FD4</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Adres" id="BBEB6C80-5A73-C87D-8193-40D080FC16C0">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>C5AE53FF-C81B-1BD9-5D44-23FAE5218AC0</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Doba_hotelowa" id="AC61BCB5-9189-CBF8-A5D7-7DE2AB4157A7">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>90595C6C-727B-3D86-118F-14673EBD735B</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Standard" id="A9CFE92D-2E13-5CBE-1DD6-EFC3C2E26010">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>DD65FC13-2FDC-8B1E-D2AF-3B0D326180B2</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="9CC74ED8-2BF2-0309-0716-762F3763CF4F" name="Nocleg_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>241D4072-40BE-A58D-5170-48218F476377</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8FB70F99-306B-79E9-130D-8884E7F82E23"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

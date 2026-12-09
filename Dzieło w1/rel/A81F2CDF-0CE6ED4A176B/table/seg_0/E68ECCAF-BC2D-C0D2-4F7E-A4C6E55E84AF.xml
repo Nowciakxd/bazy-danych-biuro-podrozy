@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E68ECCAF-BC2D-C0D2-4F7E-A4C6E55E84AF" name="Klient-Rezerwacja">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Klient_Id_klienta" id="69C0F457-831F-354D-881F-DD7868EF40AF">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="2AF60354-687B-5B48-CEBD-876BD804823F" referredColumn="DF5675E0-90FD-C49A-992A-10C5BC4B62C7"/>
+</associations>
+</Column>
+<Column name="Rezerwacja_Id_rezerwacji" id="0FB2D8F0-B25D-E219-01E1-B35522F3BD68">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="2088730F-4EB6-3C1D-0273-CBC2EED7F59A" referredColumn="5F65F883-7AA3-3E7B-87E0-89824CED7EC7"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="7E6F4B3E-4AE1-3229-7309-CD43088A1E9E" name="Klient-Rezerwacja_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="69C0F457-831F-354D-881F-DD7868EF40AF"/>
+<colUsage columnID="0FB2D8F0-B25D-E219-01E1-B35522F3BD68"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="ADE9B168-2870-D943-CDD7-C7397C575B1A" name="Klient-Rezerwacja_Klient_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>7F1E0BBC-5F35-257E-3F60-4E6DE571966B</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="69C0F457-831F-354D-881F-DD7868EF40AF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="65AD1BF3-53CA-A9E2-A0A3-A7FBEA36FF59" name="Klient_Rez_Rezerwacja_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>7F1E0BBC-5F35-257E-3F60-4E6DE571966B</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0FB2D8F0-B25D-E219-01E1-B35522F3BD68"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

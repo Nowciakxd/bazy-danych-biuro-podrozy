@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6ACCD8EF-A177-AFFC-6A4C-57AA21EE8E2A" name="Pracownik-Oferta">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Oferta_Id_oferty" id="13D95C4A-1429-7F85-AD4C-68F156E15450">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FD8ED0A3-D14B-937A-747C-AE996868B96E" referredColumn="145A9E6C-811A-ED64-23EE-73016DD6412C"/>
+</associations>
+</Column>
+<Column name="Pracownik_Id_pracownika" id="1B192E3E-4823-49A8-CC62-24645C35F77A">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6F73ABB9-7406-E08E-8FF3-29650528DBD3" referredColumn="71947A08-6D10-0DAB-3500-15A7F6AEFBB4"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="4C88090C-778B-88C5-7F0B-4922895EEC46" name="Pracownik-Oferta_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="13D95C4A-1429-7F85-AD4C-68F156E15450"/>
+<colUsage columnID="1B192E3E-4823-49A8-CC62-24645C35F77A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="DAFC90E7-7446-D236-CA45-09E0212BE517" name="Pracownik-Oferta_Oferta_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>949293C3-D451-E6CC-4284-D8666771EF31</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="13D95C4A-1429-7F85-AD4C-68F156E15450"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="47ACC423-8E8C-79F0-74F0-73BBCDFD1A0D" name="Pracownik-Oferta_Pracownik_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>949293C3-D451-E6CC-4284-D8666771EF31</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1B192E3E-4823-49A8-CC62-24645C35F77A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

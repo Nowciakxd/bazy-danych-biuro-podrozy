@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="91131184-7203-97CF-A195-52A2C6D63747" name="Kierowca">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>826C0858-CF4D-90EE-A9AC-559D432D7BFF</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id_kierowcy" id="FD38B06D-9180-64D8-F2E0-8191C57BE8A8">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>CFA80A70-B7DD-5DA9-1242-F4976A044CE9</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Imie" id="F415B165-BDA7-74C6-68A5-586BF9874051">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>01F5BFCB-FA74-F41F-95EB-260D7DB2650E</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nazwisko" id="CB029135-106C-144F-FD85-0CCA114CF725">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>10148EE8-3C35-0C86-775F-EDBF1CBDB610</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PESEL" id="EC859BD4-4818-9593-5D3D-48375E56792B">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>57A0FF59-4D70-0111-7F03-C1B476A73CFF</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>11 CHAR</dataTypeSize>
+<ownDataTypeParameters>11 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nr_telefonu" id="BAE789C7-B2DE-CC3F-0D31-A8C33F60F3F9">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>7F53E199-F76B-3EB6-E5BA-43526EECFB56</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Miejsce_zamieszkania" id="B6417A4E-AFA0-F701-E810-2785DCC5E24A">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>227A3BB1-840B-E6BD-7338-28BC8C0D5949</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Data_urodzenia" id="6CDB618C-76C2-AC0E-471E-61374DECC694">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>F8D02B2D-A649-B2C6-BDED-5D4A367E3B09</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Data_zatrudnienia" id="04105F4A-8A0C-6E88-500B-4CEBE1DCEFD5">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>E8E18A35-8944-A735-D0C4-378B4B4406A8</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2D6346E8-42A0-7713-4742-85C2BA99F7B1" name="Kierowca_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>F4DF6724-DF46-74F8-94B2-C13B6DDF190A</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FD38B06D-9180-64D8-F2E0-8191C57BE8A8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

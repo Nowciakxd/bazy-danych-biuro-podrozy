@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="D7311A88-950C-3964-904C-D002DE70E256" containerWithKeyObject="7634B487-4734-3E9F-FD4A-80E26EB69D12" localFKIndex="C99D5790-AF72-D327-1C95-2357F70D704F" name="Oferta_TL_Transfer_lotn_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>91206298-1E69-8061-0E14-373B640FB22E</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Transfer_lotniskowy</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>1F18BCA9-A6E2-8FEA-E08C-B71B8589D5E6</referredTableID>
+<keyObject>6EF09180-1E83-4588-6F1B-B9FF8D62C3BF</keyObject>
+<referredKeyID>6EF09180-1E83-4588-6F1B-B9FF8D62C3BF</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id_transferu_lotniskowego</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

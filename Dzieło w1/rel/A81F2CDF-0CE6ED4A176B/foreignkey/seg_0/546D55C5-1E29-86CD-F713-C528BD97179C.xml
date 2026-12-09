@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="546D55C5-1E29-86CD-F713-C528BD97179C" containerWithKeyObject="6BCAAFE7-6E9B-5AF0-2260-40B5D8FF7053" localFKIndex="FCC7FF90-0882-1CEC-0F51-75BB35C437BA" name="Klient_Ulga_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>5A4BDBFD-0E16-F211-C24D-D319289571CC</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Ulga</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>16D60EF5-1E29-1200-9486-A56F90909AD4</referredTableID>
+<keyObject>2B97BA0B-4EAA-2DDA-51D1-D395331621E6</keyObject>
+<referredKeyID>2B97BA0B-4EAA-2DDA-51D1-D395331621E6</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>Id_ulgi</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

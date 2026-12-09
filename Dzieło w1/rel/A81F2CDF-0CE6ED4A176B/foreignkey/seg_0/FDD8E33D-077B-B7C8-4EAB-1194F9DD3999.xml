@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="FDD8E33D-077B-B7C8-4EAB-1194F9DD3999" containerWithKeyObject="FD5B76A2-1F2C-D5EB-5ED9-DE90381E42B2" localFKIndex="E83893FD-79C9-E087-5571-50DDDA2F2682" name="Lot-Lotnisko_Lotniska_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>450EBB67-1997-E832-FCB2-37E5C3BE542D</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Lotniska</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>90976922-5AA7-3569-76D7-0D0FE81BB817</referredTableID>
+<keyObject>BFEB4B15-AAAB-BAA6-D61C-785F282A91F5</keyObject>
+<referredKeyID>BFEB4B15-AAAB-BAA6-D61C-785F282A91F5</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id_lotniska</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

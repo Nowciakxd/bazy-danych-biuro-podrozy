@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="DAF81572-559B-FFDA-80C4-121702BA24A8" containerWithKeyObject="907E5E0E-20D0-B9DE-3FCD-260C6E60097E" localFKIndex="4DDF8E8F-46A1-7CFB-822E-6A4CCB97C4BB" name="Rezerwacja_Ubezpieczenie_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>0585E4AC-EAF7-E360-B8B9-FAC52F8CBC3E</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Ubezpieczenie</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>CE38EF83-4989-9EF9-A051-E65CBDDAF3AB</referredTableID>
+<keyObject>EA6D9925-BFE3-FDD3-5789-3B39B42B1EE2</keyObject>
+<referredKeyID>EA6D9925-BFE3-FDD3-5789-3B39B42B1EE2</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>Id_ubezpieczenia</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

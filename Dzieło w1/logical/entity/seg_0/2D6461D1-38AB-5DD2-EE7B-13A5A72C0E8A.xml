@@ -1,0 +1,70 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2D6461D1-38AB-5DD2-EE7B-13A5A72C0E8A" name="Ulga">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 09:29:53 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Id_ulgi" id="56727976-D6D4-DA29-1CBD-21330D0B3F74">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-04 16:58:05 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Rodzaj" id="03E5C90C-C114-9417-BC0F-7F300600CDB2">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-04 16:58:27 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Data_ważności_dokumentu" id="EA3B5DE8-DEA3-13D2-6CFE-B22BD2154F5A">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-04 16:58:42 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="9B6C2250-CE11-D497-E97D-B9BF539DCE18" name="ulga PK">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-04 16:58:15 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>56727976-D6D4-DA29-1CBD-21330D0B3F74</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

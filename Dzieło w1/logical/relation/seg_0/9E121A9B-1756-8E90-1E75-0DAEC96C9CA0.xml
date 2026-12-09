@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Szkolenie_pracownik" directorySegmentName="seg_0" id="9E121A9B-1756-8E90-1E75-0DAEC96C9CA0">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 09:45:47 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>3765609B-F7DE-A359-B5E7-9BB75F941925</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>A7F9D3A8-2FDD-89C5-BA24-A8528B20A18D</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

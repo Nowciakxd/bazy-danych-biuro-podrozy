@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="369FCD27-DDE6-32D7-7A5F-0B37154775A4" containerWithKeyObject="907E5E0E-20D0-B9DE-3FCD-260C6E60097E" localFKIndex="29845828-D7E4-0F06-A1CD-E3CCDCF1D6D0" name="Rezerwacja_Pracownik_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>075B1C6E-432F-890E-68FB-1E3AB8A5A982</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Pracownik</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>390BC3B9-C25A-68E7-66BB-1B3B987F46B4</referredTableID>
+<keyObject>AED66E01-96C6-AA42-B5B9-84B74EF47184</keyObject>
+<referredKeyID>AED66E01-96C6-AA42-B5B9-84B74EF47184</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id_pracownika</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

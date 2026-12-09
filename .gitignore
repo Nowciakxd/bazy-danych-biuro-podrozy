@@ -1,0 +1,23 @@
+# Pliki tymczasowe Excela i pakietu Office
+~$*.xlsx
+~$*.xls
+~$*.docx
+
+# Pliki pomocnicze kompilacji LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+
+# Pliki systemowe i kopie zapasowe
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.tmp

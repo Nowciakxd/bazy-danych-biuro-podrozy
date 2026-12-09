@@ -1,0 +1,1362 @@
+% !TEX program = xelatex
+% !TEX encoding = UTF-8 Unicode
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[polish]{babel}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+
+% Pozwala na estetyczne łamanie długich nazw tabel i kolumn z podkreślnikami
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\emergencystretch=3em
+
+% Import pakietu konfiguracyjnego Zakładu Systemów Złożonych PRz
+\usepackage{szablon}
+
+\usepackage{colortbl}
+\usepackage{pdflscape}
+
+% Paleta kolorów w stylu arkusza Excel (Minimalizacja.xlsx)
+\definecolor{pkhead}{RGB}{255, 230, 102}
+\definecolor{pkcell}{RGB}{255, 250, 214}
+\definecolor{fkhead}{RGB}{153, 214, 255}
+\definecolor{fkcell}{RGB}{232, 246, 255}
+\definecolor{transhead}{RGB}{255, 204, 153}
+\definecolor{transcell}{RGB}{255, 243, 230}
+\definecolor{hdrgray}{RGB}{235, 240, 246}
+\definecolor{zebrarow}{RGB}{248, 250, 253}
+\definecolor{gridgray}{RGB}{185, 195, 208}
+
+
+% Inicjalizacja metadanych dokumentu
+\subject{Bazy Danych}
+\labnumber{5}
+\topic{Biuro Podróży}
+\instructor{mgr inż. Bartosz Kowal}
+% Maksymalnie 3 studentów. Dla zespołu 1- lub 2-osobowego pozostaw
+% niewykorzystane pola puste, np. \studentthree{}{}.
+\studentone{Kacper Nowak}{184269}
+\studenttwo{Maciej Mietła}{184261}
+\studentthree{Kacper Nykiel}{184270}
+\studyyear{2}
+\labgroup{L5}
+\classdate{DD/MM/RRRR} % <-- wpisz datę zajęć przed eksportem PDF
+\duedate{DD/MM/RRRR}   % <-- wpisz datę oddania przed eksportem PDF
+
+\begin{document}
+
+\makezsztitle
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Projekt konceptualny}
+% ==============================================================================
+
+\subsection{Sformułowanie zadania projektowego}
+
+Celem projektu jest zaprojektowanie relacyjnej bazy danych wspomagającej codzienną obsługę \textbf{biura podróży}. Baza danych ma umożliwić gromadzenie, aktualizowanie i spójne powiązanie wszystkich informacji niezbędnych do przygotowywania ofert wyjazdowych, obsługi rezerwacji składanych przez klientów, organizacji transportu (lotniczego oraz trzech rodzajów transferów) oraz prowadzenia ewidencji pracowników i odbywanych przez nich szkoleń.
+
+Zaprojektowana struktura ma wyeliminować problem rozproszenia danych pomiędzy oddzielnymi arkuszami i dokumentami, ograniczyć powielanie tych samych informacji (np. danych kierowców, hoteli czy klientów) oraz zagwarantować poprawność powiązań za pomocą kluczy głównych i obcych.
+
+\subsection{Analiza stanu wyjściowego}
+
+Dotychczasowe zarządzanie informacjami w biurze podróży bez centralnej bazy danych wiąże się z koniecznością ręcznego przepisywania danych o ofertach, noclegach, lotach i rezerwacjach, co sprzyja pomyłkom (np. rozbieżnym cenom tej samej oferty lub błędnym danym kontaktowym klientów). Zebranie wszystkich danych w jednym relacyjnym systemie pozwoli pracownikom sprawnie zarządzać ofertami i rezerwacjami, a klientom wygodnie przeglądać wyjazdy i dokonywać rezerwacji.
+
+Na podstawie analizy dziedziny oraz przygotowanego diagramu logicznego baza danych biura podróży przechowuje następujące obszary informacji:
+\begin{itemize}
+    \item \textbf{Klienci i ulgi:} podstawowe dane osobowe i kontaktowe klientów (imię, nazwisko, PESEL, numer telefonu, miejsce zamieszkania, data urodzenia) oraz informacje o przysługujących im ulgach (rodzaj ulgi i data ważności dokumentu potwierdzającego).
+    \item \textbf{Oferty wyjazdów:} cena, waluta, harmonogram i atrakcje, a także powiązane z każdą ofertą miejsce pobytu (kontynent, kraj, miejscowość), nocleg (nazwa obiektu, adres, doba hotelowa, standard) oraz planowane wycieczki (nazwa, adres początkowy i końcowy, rodzaj).
+    \item \textbf{Transport i kierowcy:} dane o lotach (nazwa i rodzaj samolotu, daty odlotu i przylotu, klasa) oraz lotniskach (nazwa, adres, numer), a także informacje o trzech rodzajach transferów: lotniskowym, naziemnym i wycieczkowym wraz z danymi obsługujących je kierowców.
+    \item \textbf{Rezerwacje i ubezpieczenia:} informacje o złożonych rezerwacjach (data i numer rezerwacji, liczba osób) powiązane z konkretną ofertą, klientami, obsługującym pracownikiem oraz opcjonalnym ubezpieczeniem (nazwa, stopień, cena, waluta, dodatkowe informacje).
+    \item \textbf{Pracownicy i szkolenia:} dane pracowników biura (dane osobowe, numer telefonu, adres, data urodzenia, data zatrudnienia, typ pracownika) oraz wykaz odbytych przez nich szkoleń.
+\end{itemize}
+
+\subsection{Analiza wymagań użytkownika (wstępna)}
+
+System bazy danych obsługuje dwie główne grupy użytkowników o odmiennych uprawnieniach i celach biznesowych: \textbf{Klientów} (z podziałem na niezarejestrowanych i zarejestrowanych) oraz \textbf{Pracowników} biura podróży. Związek poszczególnych ról z bazą danych przedstawia Tabela~\ref{tab:wymagania_uzytkownika}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\arrayrulecolor{gridgray}\begin{tabular}{|>{\raggedright\arraybackslash}p{0.21\linewidth}|>{\raggedright\arraybackslash}p{0.23\linewidth}|>{\raggedright\arraybackslash}p{0.48\linewidth}|}
+\hline
+\rowcolor{hdrgray}\textbf{Rola użytkownika} & \textbf{Zakres dostępu do danych} & \textbf{Wymagane operacje i interakcje z bazą danych} \\ \hline
+\textbf{Klient (ogólny)} & Odczyt katalogu ofert & Przeglądanie dostępnych ofert, wgląd w szczegóły wybranej oferty (harmonogram, atrakcje, nocleg, miejsce pobytu, transport) oraz oznaczanie ofert jako ulubione. \\ \hline
+\textbf{Klient niezarejestrowany} & Odczyt ofert + utworzenie własnego konta & Dziedziczy wszystkie uprawnienia klienta ogólnego; dodatkowo ma możliwość rejestracji w systemie w celu utworzenia rekordu klienta. \\ \hline
+\textbf{Klient zarejestrowany} & Odczyt ofert + zapis/modyfikacja własnych rezerwacji & Wymaga uwierzytelnienia (logowania) przed operacjami transakcyjnymi. Składa nowe rezerwacje (z wymaganym potwierdzeniem rezerwacji) oraz anuluje istniejące rezerwacje (z wymaganym potwierdzeniem rezygnacji). \\ \hline
+\textbf{Pracownik} & Pełny dostęp administracyjno-operacyjny (CRUD) & Zarządzanie ofertami (tworzenie, edycja, usuwanie, sprawdzanie dostępności, potwierdzanie operacji) wraz ze wszystkimi składowymi: lotami, transferami (naziemnym, lotniskowym, wycieczkowym), miejscami pobytu, noclegami i wycieczkami. Zarządzanie rezerwacjami (przeglądanie, edycja, usuwanie, potwierdzanie operacji) oraz ich realizacja, w tym pozyskiwanie danych kontaktowych obiektów noclegowych. \\ \hline
+\end{tabular}
+\caption{Związek poszczególnych ról użytkowników z bazą danych.}
+\label{tab:wymagania_uzytkownika}
+\end{table}
+
+\noindent\textbf{Wymagania niefunkcjonalne i integralnościowe wynikające z interakcji:}
+\begin{itemize}
+    \item System musi wymuszać autoryzację (logowanie) dla każdej operacji zmiany stanu rezerwacji wykonywanej przez klienta.
+    \item Operacje krytyczne (złożenie rezerwacji, anulowanie rezerwacji, edycja i usuwanie ofert lub rezerwacji przez pracownika) wymagają jawnego kroku potwierdzenia przed trwałym zapisem w bazie.
+    \item Pracownik musi mieć możliwość bieżącej weryfikacji dostępności zasobów przed finalizacją oferty lub rezerwacji.
+    \item Baza musi zapewniać spójność referencyjną (każda rezerwacja musi wskazywać istniejącą ofertę i pracownika, a klient może mieć przypisaną najwyżej jedną ulgę, ponieważ ulgi się nie łączą).
+\end{itemize}
+
+\subsection{Scenariusze użycia oraz diagram przypadków użycia UML}
+
+Na podstawie zidentyfikowanych ról opracowano cztery kluczowe scenariusze użycia opisujące typowe interakcje z systemem biura podróży oraz odpowiadający im diagram przypadków użycia UML (Rys.~\ref{fig:use_case}).
+
+\begin{enumerate}
+    \item \textbf{Scenariusz 1: Przeglądanie katalogu ofert i złożenie rezerwacji przez klienta.}
+    \begin{itemize}
+        \item \textit{Aktor:} Klient (niezarejestrowany $\rightarrow$ zarejestrowany).
+        \item \textit{Przebieg:} Klient przegląda listę dostępnych ofert, sprawdza szczegóły wybranego wyjazdu (miejsce pobytu, nocleg, loty, transfery, wycieczki, cenę) i opcjonalnie dodaje ofertę do ulubionych. Jeśli nie posiada jeszcze konta, rejestruje się w systemie (utworzenie rekordu w tabeli \texttt{Klient}, opcjonalnie ze wskazaniem ulgi), a następnie loguje się. Po zalogowaniu wybiera ofertę, podaje liczbę osób, opcjonalnie dobiera pakiet ubezpieczenia i zatwierdza operację (\textit{Potwierdź rezerwację}), co zapisuje nowy wpis w tabelach \texttt{Rezerwacja} oraz \texttt{Klient\_Rezerwacja}.
+    \end{itemize}
+
+    \item \textbf{Scenariusz 2: Anulowanie rezerwacji przez klienta.}
+    \begin{itemize}
+        \item \textit{Aktor:} Klient zarejestrowany.
+        \item \textit{Przebieg:} Klient loguje się na swoje konto i przechodzi do listy złożonych rezerwacji. Wybiera rezerwację przeznaczoną do rezygnacji i inicjuje jej anulowanie. System wymaga jawnego potwierdzenia decyzji (\textit{Potwierdź rezygnację}), po czym usuwa lub oznacza jako anulowane powiązanie rezerwacji w bazie danych.
+    \end{itemize}
+
+    \item \textbf{Scenariusz 3: Tworzenie i aktualizacja oferty wyjazdowej z pełną logistyką.}
+    \begin{itemize}
+        \item \textit{Aktor:} Pracownik.
+        \item \textit{Przebieg:} Pracownik tworzy nową ofertę (lub wybiera istniejącą do edycji) w module \textit{Zarządzaj ofertami}. Określa jej cenę, walutę, harmonogram oraz atrakcje, a następnie przypisuje elementy składowe: miejsce pobytu, obiekty noclegowe, loty (z lotniskami wylotu i przylotu), główny transfer naziemny, transfery lotniskowe oraz wycieczki wraz z transferami wycieczkowymi i kierowcami. Przed zapisem sprawdza dostępność zasobów i zatwierdza zmiany (\textit{Potwierdź operację}).
+    \end{itemize}
+
+    \item \textbf{Scenariusz 4: Obsługa i realizacja złożonej rezerwacji.}
+    \begin{itemize}
+        \item \textit{Aktor:} Pracownik.
+        \item \textit{Przebieg:} Pracownik przegląda bieżące rezerwacje przypisane do realizacji, weryfikuje dane uczestników, wykupione ubezpieczenie oraz parametry oferty. W ramach realizacji rezerwacji pobiera dane obiektu noclegowego z tabeli \texttt{Nocleg} i kontaktuje się z hotelem w celu potwierdzenia zakwaterowania, a w razie zmian zgłaszanych przez klienta modyfikuje lub usuwa rezerwację z obowiązkowym potwierdzeniem operacji.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{"Diagram którego nazwy zawsze nie pamiętam .png"}
+    \caption{Diagram przypadków użycia systemu bazy danych biura podróży.}
+    \label{fig:use_case}
+\end{figure}
+
+\subsection{Identyfikacja funkcji}
+
+Na podstawie przedstawionej hierarchii procesów dla nadrzędnego procesu \texttt{\textbf{ZARZĄDZANIE\_BIUREM\_PODRÓŻY}} (Rys.~\ref{fig:hierarchia_procesow}) wyodrębniono cztery główne moduły funkcjonalne, z których każdy realizuje pełny cykl operacji na danych (CRUD: tworzenie, odczyt, aktualizacja, usuwanie).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{"Diagram hierarchi procesów.png"}
+    \caption{Diagram hierarchii procesów dla systemu zarządzania biurem podróży.}
+    \label{fig:hierarchia_procesow}
+\end{figure}
+
+\subsubsection{Moduł 1: Zarządzanie klientami (\texttt{KLIENCI})}
+\begin{itemize}
+    \item \textbf{Przeglądanie informacji o klientach} -- wyszukiwanie i wyświetlanie danych ewidencyjnych klientów oraz przypisanych im ulg.
+    \item \textbf{Dodawanie informacji o nowym kliencie} -- rejestracja nowego rekordu klienta w bazie danych.
+    \item \textbf{Edycja informacji o kliencie} -- aktualizacja danych osobowych, kontaktowych, adresowych i przypisanej ulgi.
+    \item \textbf{Usuwanie informacji o kliencie} -- wycofywanie danych klienta z bazy.
+\end{itemize}
+
+\subsubsection{Moduł 2: Zarządzanie pracownikami (\texttt{PRACOWNICY})}
+\begin{itemize}
+    \item \textbf{Przeglądanie informacji o pracownikach} -- wgląd w rejestr pracowników, ich stanowiska (typy) oraz ukończone szkolenia.
+    \item \textbf{Dodawanie informacji o nowym pracowniku} -- wprowadzanie danych nowo zatrudnionej osoby.
+    \item \textbf{Edycja informacji o pracowniku} -- modyfikacja danych osobowych, kontaktowych oraz typu stanowiska.
+    \item \textbf{Usuwanie informacji o pracowniku} -- usuwanie wpisów byłych pracowników.
+\end{itemize}
+
+\subsubsection{Moduł 3: Zarządzanie ofertami (\texttt{OFERTY})}
+Proces został rozbity na zarządzanie poszczególnymi komponentami składowymi oferty:
+\begin{itemize}
+    \item \textbf{Zarządzanie lotami (\texttt{LOTY})} -- przeglądanie, dodawanie, edycja i usuwanie informacji o lotach oraz lotniskach.
+    \item \textbf{Zarządzanie noclegami (\texttt{NOCLEGI})} -- przeglądanie, dodawanie, edycja i usuwanie informacji o obiektach noclegowych.
+    \item \textbf{Zarządzanie transferem naziemnym (\texttt{TRANSFER NAZIEMNY})} -- przeglądanie, dodawanie, edycja i usuwanie informacji o głównych transferach naziemnych.
+    \item \textbf{Zarządzanie miejscem pobytu (\texttt{MIEJSCE\_POBYTU})} -- przeglądanie, dodawanie, edycja i usuwanie informacji o lokalizacjach docelowych.
+    \item \textbf{Zarządzanie wycieczkami (\texttt{WYCIECZKA}) oraz transferem wycieczkowym (\texttt{TRANSFER\_WYCIECZKOWY})} -- przeglądanie, dodawanie, edycja i usuwanie danych o wycieczkach oraz podrzędnych względem nich transferach wycieczkowych.
+    \item \textbf{Zarządzanie transferem lotniskowym (\texttt{TRANSFER\_LOTNISKOWY})} -- przeglądanie, dodawanie, edycja i usuwanie informacji o przejazdach lotniskowych.
+\end{itemize}
+
+\subsubsection{Moduł 4: Zarządzanie rezerwacjami (\texttt{REZERWACJE})}
+\begin{itemize}
+    \item \textbf{Przeglądanie informacji o rezerwacji} -- odczyt szczegółów rezerwacji (numer, data, liczba osób, przypisana oferta, ubezpieczenie, pracownik i klienci).
+    \item \textbf{Dodawanie informacji o nowej rezerwacji} -- rejestrowanie nowego zamówienia klienta na wybraną ofertę.
+    \item \textbf{Edycja informacji o rezerwacji} -- modyfikacja parametrów istniejącej rezerwacji.
+    \item \textbf{Usuwanie informacji o rezerwacji} -- usuwanie lub anulowanie wpisu rezerwacyjnego.
+\end{itemize}
+
+\subsection{Propozycja encji, atrybutów i powiązań (diagram ERD)}
+
+Na podstawie analizy wymagań i funkcji zidentyfikowano \textbf{16 encji} oraz \textbf{18 związków} łączących je w spójny model konceptualny ERD w notacji Barkera (Rys.~\ref{fig:model_logiczny}). Szczegółowy wykaz encji z atrybutami i typami danych zamieszczono w Tabeli~\ref{tab:encje_atrybuty}, natomiast komplet 18 związków wraz z licznością i uzasadnieniem biznesowym w Tabeli~\ref{tab:zwiazki_encje}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{"Diagram logiczny.png"}
+    \caption{Diagram logiczny (ERD) bazy danych biura podróży (16 encji, 18 związków).}
+    \label{fig:model_logiczny}
+\end{figure}
+
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}p{0.71\linewidth}}
+\caption{Wykaz encji i ich atrybutów w bazie danych biura podróży (16 encji).} \label{tab:encje_atrybuty} \\
+\toprule
+\textbf{Encja} & \textbf{Atrybuty i wyjaśnienia} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{c}{\tablename\ \thetable{} -- kontynuacja} \\
+\toprule
+\textbf{Encja} & \textbf{Atrybuty i wyjaśnienia} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r}{\textit{Ciąg dalszy na następnej stronie}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\textbf{Szkolenie} \newline \textit{Szkolenie dla pracownika} &
+\texttt{Id\_szkolenia} (INTEGER) -- unikalny identyfikator szkolenia; \newline
+\texttt{Temat} (VARCHAR 255) -- temat danego szkolenia. \\
+\midrule
+
+\textbf{Pracownik} \newline \textit{Pracownik biura podróży} &
+\texttt{Id\_pracownika} (INTEGER) -- unikalny identyfikator pracownika; \newline
+\texttt{Imie} (VARCHAR 255) -- imię pracownika; \newline
+\texttt{Nazwisko} (VARCHAR 255) -- nazwisko pracownika; \newline
+\texttt{PESEL} (CHAR 11) -- numer PESEL pracownika (stała długość 11 znaków); \newline
+\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu pracownika (typ VARCHAR ze względu na możliwość użycia znaku \texttt{+} dla numerów zagranicznych); \newline
+\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania pracownika; \newline
+\texttt{Data\_urodzenia} (DATE) -- data urodzenia pracownika; \newline
+\texttt{Data\_zatrudnienia} (DATE) -- data zatrudnienia pracownika; \newline
+\texttt{Typ\_pracownika} (VARCHAR 255) -- typ/stanowisko pracownika. \\
+\midrule
+
+\textbf{Oferta} \newline \textit{Oferty podróżnicze w biurze podróży} &
+\texttt{Id\_oferty} (INTEGER) -- unikalny identyfikator oferty; \newline
+\texttt{Cena} (INTEGER) -- cena oferty; \newline
+\texttt{Waluta} (VARCHAR 255) -- waluta podanej ceny; \newline
+\texttt{Harmonogram} (VARCHAR 255) -- harmonogram danej oferty; \newline
+\texttt{Atrakcje} (VARCHAR 255) -- atrakcje dostępne w ramach oferty. \\
+\midrule
+
+\textbf{Ulga} \newline \textit{Ulga przysługująca klientowi z określonych tytułów} &
+\texttt{Id\_ulgi} (INTEGER) -- unikalny identyfikator ulgi; \newline
+\texttt{Rodzaj} (VARCHAR 255) -- rodzaj ulgi; \newline
+\texttt{Data\_ważności\_dokumentu} (DATE) -- data ważności dokumentu potwierdzającego ulgę. \\
+\midrule
+
+\textbf{Ubezpieczenie} \newline \textit{Opcjonalne ubezpieczenie do rezerwacji} &
+\texttt{Id\_ubezpieczenia} (INTEGER) -- unikalny numer ubezpieczenia; \newline
+\texttt{Cena} (INTEGER) -- cena ubezpieczenia; \newline
+\texttt{Waluta} (VARCHAR 255) -- waluta; \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa danego ubezpieczenia; \newline
+\texttt{Dodatkowe\_informacje} (VARCHAR 255) -- dodatkowe informacje o typie ubezpieczenia; \newline
+\texttt{Stopień} (INTEGER) -- stopień ubezpieczenia (w skali od 1 do 3). \\
+\midrule
+
+\textbf{Klient} \newline \textit{Klient korzystający z ofert biura podróży} &
+\texttt{Id\_klienta} (INTEGER) -- unikalny identyfikator klienta; \newline
+\texttt{Imie} (VARCHAR 255) -- imię klienta; \newline
+\texttt{Nazwisko} (VARCHAR 255) -- nazwisko klienta; \newline
+\texttt{PESEL} (CHAR 11) -- numer PESEL klienta; \newline
+\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu klienta (typ VARCHAR ze względu na znak \texttt{+} przy numerach zagranicznych); \newline
+\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania klienta; \newline
+\texttt{Data\_urodzenia} (DATE) -- data urodzenia klienta. \\
+\midrule
+
+\textbf{Rezerwacja} \newline \textit{Rezerwacja składana przez klienta i przyjmowana przez pracownika} &
+\texttt{Id\_rezerwacji} (INTEGER) -- unikalny identyfikator rezerwacji; \newline
+\texttt{Data\_rezerwacji} (DATE) -- data złożenia rezerwacji; \newline
+\texttt{Numer\_rezerwacji} (INTEGER) -- numer rezerwacji (pozwalający klientowi na łatwą identyfikację, np. na stronie lub w hotelu, niezależnie od wewnętrznego ID w bazie); \newline
+\texttt{Liczba\_osób} (INTEGER) -- liczba osób objętych rezerwacją (np. 2 osoby lub cała rodzina na jedno nazwisko). \\
+\midrule
+
+\textbf{Nocleg} \newline \textit{Miejsce noclegowe} &
+\texttt{Id\_noclegu} (INTEGER) -- unikalny identyfikator noclegu; \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa obiektu noclegowego; \newline
+\texttt{Adres} (VARCHAR 255) -- adres obiektu noclegowego; \newline
+\texttt{Doba\_hotelowa} (VARCHAR 255) -- godziny obowiązywania doby hotelowej; \newline
+\texttt{Standard} (VARCHAR 255) -- standard danego noclegu. \\
+\midrule
+
+\textbf{Miejsce\_pobytu} \newline \textit{Lokalizacja docelowa wyjazdu} &
+\texttt{Id\_miejsca} (INTEGER) -- unikalny identyfikator miejsca pobytu; \newline
+\texttt{Kontynent} (VARCHAR 255) -- kontynent, na którym odbywają się wczasy; \newline
+\texttt{Kraj} (VARCHAR 255) -- kraj pobytu; \newline
+\texttt{Miejscowość} (VARCHAR 255) -- miejscowość, w której odbywają się wczasy. \\
+\midrule
+
+\textbf{Kierowca} \newline \textit{Dane kierowcy odpowiedzialnego za transfer} &
+\texttt{Id\_kierowcy} (INTEGER) -- unikalny identyfikator kierowcy; \newline
+\texttt{Imie} (VARCHAR 255) -- imię kierowcy; \newline
+\texttt{Nazwisko} (VARCHAR 255) -- nazwisko kierowcy; \newline
+\texttt{PESEL} (CHAR 11) -- numer PESEL kierowcy; \newline
+\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu kierowcy (typ VARCHAR ze względu na znak \texttt{+} dla numerów zagranicznych); \newline
+\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania kierowcy; \newline
+\texttt{Data\_urodzenia} (DATE) -- data urodzenia kierowcy; \newline
+\texttt{Data\_zatrudnienia} (DATE) -- data zatrudnienia kierowcy. \\
+\midrule
+
+\textbf{Lot} \newline \textit{Informacje dotyczące lotu} &
+\texttt{Id\_lotu} (INTEGER) -- unikalny numer identyfikacyjny lotu; \newline
+\texttt{Nazwa\_samolotu} (VARCHAR 255) -- nazwa samolotu; \newline
+\texttt{Rodzaj\_samolotu} (VARCHAR 255) -- rodzaj samolotu; \newline
+\texttt{Data\_odlotu} (DATE) -- data odlotu; \newline
+\texttt{Data\_przylotu} (DATE) -- data przylotu; \newline
+\texttt{Klasa} (VARCHAR 255) -- klasa lotu (np. ekonomiczna, biznesowa). \\
+\midrule
+
+\textbf{Lotniska} \newline \textit{Porty lotnicze obsługujące loty} &
+\texttt{Id\_lotniska} (INTEGER) -- unikalny numer identyfikacyjny lotniska; \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa lotniska; \newline
+\texttt{Adres} (VARCHAR 255) -- adres lotniska; \newline
+\texttt{Numer} (INTEGER) -- numer przypisany do lotniska. \\
+\midrule
+
+\textbf{Wycieczka} \newline \textit{Wycieczka dostępna w ofercie} &
+\texttt{Id\_wycieczki} (INTEGER) -- unikalny numer identyfikacyjny wycieczki; \newline
+\texttt{Nazwa\_wycieczki} (VARCHAR 255) -- nazwa wycieczki; \newline
+\texttt{Adres\_początkowy} (VARCHAR 255) -- adres początkowy; \newline
+\texttt{Adres\_końcowy} (VARCHAR 255) -- adres końcowy; \newline
+\texttt{Rodzaj} (VARCHAR 255) -- rodzaj wycieczki. \\
+\midrule
+
+\textbf{Transfer\_lotniskowy} \newline \textit{Transfer z lotniska do hotelu lub odwrotnie} &
+\texttt{Id\_transferu\_lotniskowego} (INTEGER) -- unikalny identyfikator transferu lotniskowego; \newline
+\texttt{Numer\_identyfikacyjny\_pojazdu} (VARCHAR 255) -- numer identyfikacyjny pojazdu (może zawierać litery); \newline
+\texttt{Rodzaj\_pojazdu} (VARCHAR 255) -- rodzaj pojazdu; \newline
+\texttt{Adres\_początkowy} (VARCHAR 255) -- adres początkowy; \newline
+\texttt{Adres\_docelowy} (VARCHAR 255) -- adres docelowy. \\
+\midrule
+
+\textbf{Transfer\_naziemny} \newline \textit{Główny transfer do miejsca w ofercie} &
+\texttt{Id\_transferu\_naziemnego} (INTEGER) -- unikalny identyfikator transferu naziemnego; \newline
+\texttt{Nazwa\_pojazdu} (VARCHAR 255) -- nazwa pojazdu; \newline
+\texttt{Typ\_pojazdu} (VARCHAR 255) -- typ pojazdu. \\
+\midrule
+
+\textbf{Transfer\_wycieczkowy} \newline \textit{Transfer oferowany w ramach wycieczki} &
+\texttt{Id\_transferu\_wycieczkowego} (INTEGER) -- unikalny numer identyfikacyjny transferu wycieczkowego; \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa transferu lub jednostki pływającej; \newline
+\texttt{Typ} (VARCHAR 255) -- typ transferu wycieczkowego (np. lądowy, wodny); \newline
+\texttt{Rodzaj} (VARCHAR 255) -- rodzaj środka transportu (np. autokar, statek, prom). \\
+\end{longtable}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.29\linewidth} c >{\raggedright\arraybackslash}p{0.57\linewidth}}
+\caption{Związki między encjami wraz z licznością i uzasadnieniem (18 związków).} \label{tab:zwiazki_encje} \\
+\toprule
+\textbf{Związek} & \textbf{Typ} & \textbf{Wyjaśnienie} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\tablename\ \thetable{} -- kontynuacja} \\
+\toprule
+\textbf{Związek} & \textbf{Typ} & \textbf{Wyjaśnienie} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\textit{Ciąg dalszy na następnej stronie}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Szkolenie -- Pracownik & M:N & Szkolenie może mieć wielu pracowników (ale musi mieć co najmniej jednego), a pracownik może odbyć wiele szkoleń (ale nie musi). \\
+\midrule
+Pracownik -- Oferta & M:N & Pracownik może tworzyć i obsługiwać wiele ofert, a jedna oferta może być przygotowywana lub aktualizowana przez wielu pracowników. \\
+\midrule
+Pracownik -- Rezerwacja & 1:N & Pracownik może obsługiwać wiele rezerwacji, natomiast jedną rezerwacją zajmuje się jeden pracownik. \\
+\midrule
+Oferta -- Rezerwacja & 1:N & Jedna oferta może mieć wiele rezerwacji (lub nie mieć żadnej), a pojedyncza rezerwacja dotyczy jednej oferty. \\
+\midrule
+Klient -- Rezerwacja & M:N & Jeden klient może złożyć wiele rezerwacji, a dana rezerwacja może dotyczyć wielu klientów. \\
+\midrule
+Ulga -- Klient & 1:N & Jedna ulga może przysługiwać wielu klientom, a klientowi przysługuje co najwyżej jedna ulga (założenie: ulgi się nie łączą). \\
+\midrule
+Ubezpieczenie -- Rezerwacja & 1:N & Jedno ubezpieczenie może dotyczyć wielu rezerwacji, a jedna rezerwacja może mieć przypisane maksymalnie jedno ubezpieczenie (opcjonalnie). \\
+\midrule
+Oferta -- Miejsce\_pobytu & M:N & Jedna oferta może obejmować wiele miejsc pobytu (np. wycieczki objazdowe), a jedno miejsce pobytu może należeć do wielu różnych ofert (np. wiele ofert na Rodos). \\
+\midrule
+Oferta -- Lot & M:N & Oferta może zawierać wiele lotów (np. przesiadki lub loty w obie strony), a jednym lotem mogą podróżować uczestnicy różnych ofert. \\
+\midrule
+Oferta -- Nocleg & M:N & Jedna oferta może dotyczyć wielu noclegów (np. kilka hoteli na trasie objazdowej), a jeden obiekt noclegowy może występować w wielu ofertach biura. \\
+\midrule
+Lot -- Lotniska & M:N & Jeden lot jest powiązany z dwoma lotniskami (odlotu i przylotu -- rozróżnianymi atrybutem \texttt{Typ\_operacji}), a na jednym lotnisku może lądować i startować wiele samolotów. \\
+\midrule
+Transfer\_naziemny -- Oferta & 1:N & Jedna oferta może mieć przypisany jeden główny transfer naziemny, natomiast jednym transferem mogą podróżować osoby z wielu ofert. \\
+\midrule
+Transfer\_naziemny -- Kierowca & M:N & Jeden kierowca może odpowiadać za wiele transferów naziemnych, a jeden transfer (np. długi przejazd autokarowy) może być obsługiwany przez kilku zmieniających się kierowców. \\
+\midrule
+Oferta -- Wycieczka & M:N & Jedna oferta może udostępniać wiele wycieczek, a w jednej wycieczce mogą uczestniczyć osoby z różnych ofert. \\
+\midrule
+Wycieczka -- Transfer\_wycieczkowy & M:N & Jedna wycieczka może składać się z wielu transferów (np. autokar do portu i rejs statkiem), a jednym transferem mogą jechać uczestnicy kilku wycieczek. \\
+\midrule
+Oferta -- Transfer\_lotniskowy & M:N & W jednej ofercie może występować wiele transferów lotniskowych (np. dojazd z lotniska do hotelu i powrót), a w jednym transferze mogą jechać osoby z wielu ofert. \\
+\midrule
+Kierowca -- Transfer\_lotniskowy & 1:N & Jeden kierowca może odpowiadać za wiele transferów lotniskowych, natomiast pojedynczy transfer lotniskowy obsługuje jeden przypisany kierowca. \\
+\midrule
+Kierowca -- Transfer\_wycieczkowy & 1:N & Jeden kierowca może odpowiadać za wiele transferów wycieczkowych, natomiast pojedynczy transfer wycieczkowy obsługuje jeden przypisany kierowca. \\
+\end{longtable}
+
+\newpage
+
+% ==============================================================================
+\section{Projekt logiczny}
+% ==============================================================================
+
+\subsection{Przejście z modelu ERD na model relacyjny}
+
+Na podstawie modelu konceptualnego ERD (16 encji oraz 18 związków) dokonano transformacji do docelowego schematu relacyjnego w systemie Oracle Database. Proces transformacji przebiegał według standardowych reguł odwzorowania relacyjnego:
+
+\begin{enumerate}
+    \item \textbf{Odwzorowanie encji na tabele i klucze główne (PK):} Każda z 16 encji logicznych została przekształcona w osobną tabelę relacyjną z jednokrotkowym sztucznym kluczem głównym (\texttt{PK}) typu \texttt{INTEGER} (np. \texttt{Id\_oferty}, \texttt{Id\_rezerwacji}, \texttt{Id\_klienta}). Dla każdego klucza głównego SZBD Oracle automatycznie tworzy unikalny indeks B-drzewa.
+    \item \textbf{Odwzorowanie 7 związków typu $1:N$ przez klucze obce (FK):} Klucz główny tabeli po stronie ,,1'' przeniesiono jako klucz obcy (\texttt{FK}) do tabeli po stronie ,,N'':
+    \begin{itemize}
+        \item w tabeli \texttt{Rezerwacja} dodano 3 klucze obce: \texttt{Oferta\_Id\_oferty}, \texttt{Pracownik\_Id\_pracownika} oraz opcjonalny \texttt{Ubezpieczenie\_Id\_ubezpieczenia} (dopuszcza wartość \texttt{NULL}, gdy klient nie wykupuje ubezpieczenia);
+        \item w tabeli \texttt{Klient} dodano opcjonalny klucz obcy \texttt{Ulga\_Id\_ulgi} (dopuszcza wartość \texttt{NULL}, gdy klient nie posiada ulgi);
+        \item w tabeli \texttt{Oferta} dodano klucz obcy \texttt{Id\_transferu\_naziemnego};
+        \item w tabelach \texttt{Transfer\_lotniskowy} oraz \texttt{Transfer\_wycieczkowy} dodano klucz obcy \texttt{Kierowca\_Id\_kierowcy}.
+    \end{itemize}
+    \item \textbf{Rozbicie 11 związków typu $M:N$ na tabele asocjacyjne:} Każdy z 11 związków wiele-do-wielu został zrealizowany jako osobna tabela pośrednicząca, której złożony klucz główny (\texttt{PK}) składa się z pary kluczy obcych (\texttt{FK}) wskazujących powiązane tabele encji (Tabela~\ref{tab:tabele_asocjacyjne_map}). W tabeli \texttt{Lot\_Lotnisko} przewidziano dodatkowy atrybut opisowy \texttt{Typ\_operacji} (\texttt{'Wylot'} lub \texttt{'Przylot'}) określający rolę lotniska w danym locie.
+    \item \textbf{Szczegóły techniczne (typy danych Oracle, indeksy i limit 30 znaków):}
+    \begin{itemize}
+        \item Dla identyfikatorów, cen, stopni i liczników przyjęto typ \texttt{INTEGER}, dla napisów \texttt{VARCHAR2(255 CHAR)} (oraz \texttt{VARCHAR2(20 CHAR)} dla kolumny \texttt{Typ\_operacji}), dla dat \texttt{DATE}, a dla numerów \texttt{PESEL} stały typ \texttt{CHAR(11)} (dla zapewnienia spójności w tabelach \texttt{Klient}, \texttt{Kierowca} i \texttt{Pracownik}).
+        \item Ze względu na ograniczenie długości identyfikatorów do \textbf{30 znaków} w starszych wersjach Oracle DDL, nazwy najdłuższych tabel asocjacyjnych, kolumn kluczy obcych i ograniczeń w narzędziu Oracle SQL Developer Data Modeler zostały skrócone przy zachowaniu pełnej jednoznaczności (Tabela~\ref{tab:tabele_asocjacyjne_map}).
+        \item Poza automatycznymi indeksami dla wszystkich 27 kluczy głównych zaplanowano indeksy na kluczach obcych (m.in. w \texttt{Rezerwacja}, \texttt{Klient}, \texttt{Oferta}) oraz na kolumnach często używanych w warunkach wyszukiwania (\texttt{Klient.Nazwisko}, \texttt{Klient.PESEL}, \texttt{Oferta.Cena}, \texttt{Rezerwacja.Numer\_rezerwacji}).
+    \end{itemize}
+\end{enumerate}
+
+Łącznie model relacyjny składa się z \textbf{27 tabel} (16 tabel encji głównych oraz 11 tabel asocjacyjnych) i \textbf{29 ograniczeń klucza obcego (\texttt{FK})}.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{c >{\raggedright\arraybackslash}p{0.29\linewidth} >{\raggedright\arraybackslash}p{0.26\linewidth} >{\raggedright\arraybackslash}p{0.29\linewidth}}
+\toprule
+\textbf{Lp.} & \textbf{Nazwa logiczna (normalizacja)} & \textbf{Nazwa w Data Modelerze} & \textbf{Złożony klucz główny (\texttt{PK+FK})} \\
+\midrule
+1 & \texttt{Oferta\_Wycieczka} & \texttt{Oferta\_wycieczka} & \texttt{(Oferta\_Id\_oferty, Wycieczka\_Id\_wycieczki)} \\
+2 & \texttt{Wycieczka\_Transfer\_wycieczkowy} & \texttt{T\_wycieczkowy\_Wycieczka} & \texttt{(Wycieczka\_Id\_wycieczki, Id\_transferu\_wycieczkowego)} \\
+3 & \texttt{Oferta\_Transfer\_lotniskowy} & \texttt{Oferta-Transfer\_lotniskowy} & \texttt{(Oferta\_Id\_oferty, Id\_transferu\_lotniskowego)} \\
+4 & \texttt{Transfer\_naziemny\_Kierowca} & \texttt{T\_naziemny\_kierowca} & \texttt{(Id\_transferu\_naziemnego, Kierowca\_Id\_kierowcy)} \\
+5 & \texttt{Oferta\_Lot} & \texttt{Oferta-lot} & \texttt{(Oferta\_Id\_oferty, Lot\_Id\_lotu)} \\
+6 & \texttt{Lot\_Lotnisko} & \texttt{Lot-Lotnisko} & \texttt{(Lot\_Id\_lotu, Lotniska\_Id\_lotniska)}* \\
+7 & \texttt{Oferta\_Miejsce\_pobytu} & \texttt{Oferta-miejsce\_pobytu} & \texttt{(Oferta\_Id\_oferty, Miejsce\_pobytu\_Id\_miejsca)} \\
+8 & \texttt{Oferta\_Nocleg} & \texttt{Oferta-Nocleg} & \texttt{(Oferta\_Id\_oferty, Nocleg\_Id\_noclegu)} \\
+9 & \texttt{Klient\_Rezerwacja} & \texttt{Klient-Rezerwacja} & \texttt{(Klient\_Id\_klienta, Rezerwacja\_Id\_rezerwacji)} \\
+10 & \texttt{Szkolenie\_Pracownik} & \texttt{Szkolenie\_pracownik} & \texttt{(Szkolenie\_Id\_szkolenia, Pracownik\_Id\_pracownika)} \\
+11 & \texttt{Pracownik\_Oferta} & \texttt{Pracownik-Oferta} & \texttt{(Oferta\_Id\_oferty, Pracownik\_Id\_pracownika)} \\
+\bottomrule
+\end{tabular}
+\caption{Zestawienie 11 tabel asocjacyjnych realizujących związki $M:N$ (z dopasowaniem nazw do limitu 30 znaków Oracle). *W schemacie \texttt{3NF} relację \texttt{Lot\_Lotnisko} uzupełnia atrybut \texttt{Typ\_operacji} (\texttt{Wylot}/\texttt{Przylot}).}
+\label{tab:tabele_asocjacyjne_map}
+\end{table}
+
+\subsection{Diagram relacyjnej bazy danych (przed weryfikacją normalizacji)}
+
+Poniżej przedstawiono schemat relacyjny bazy danych wygenerowany bezpośrednio z modelu konceptualnego ERD w środowisku Oracle SQL Developer Data Modeler w notacji Barkera/Oracle (Rys.~\ref{fig:model_relacyjny}), obejmujący 27 tabel (16 tabel encji głównych oraz 11 tabel asocjacyjnych) wraz z kluczami głównymi i 29 kluczami obcymi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{"Diagram relacyjny.png"}
+    \caption{Schemat relacyjny bazy danych biura podróży po transformacji modelu ERD (27 tabel, 29 kluczy obcych).}
+    \label{fig:model_relacyjny}
+\end{figure}
+
+\begin{landscape}
+\subsection{Analiza zależności funkcyjnych i normalizacja do 3NF}
+\label{subsec:normalizacja_3nf}
+
+Normalizację bazy danych przeprowadzono od postaci nieznormalizowanej (\texttt{0NF}) przez \texttt{1NF} i \texttt{2NF} do trzeciej postaci normalnej (\texttt{3NF}), zgodnie z plikiem \texttt{Minimalizacja.xlsx}. W zapisie $X \rightarrow Y$ wyznacznik $X$ jednoznacznie określa wartości atrybutów $Y$.
+
+\subsubsection{Stan wejściowy -- postać nieznormalizowana (\texttt{0NF})}
+
+Punktem wyjścia jest pojedyncza tabela nieznormalizowana (5 rezerwacji \texttt{R101}--\texttt{R105}, 15 kolumn z danymi złożonymi i listami rozdzielonymi znakiem \texttt{|}), przedstawiona w układzie arkuszowym w Tabelach~\ref{tab:0nf_part1}--\ref{tab:0nf_part2}.
+
+\begin{table}[H]
+\centering\fontsize{6.3pt}{7.6pt}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.085\linewidth}|>{\raggedright\arraybackslash}p{0.145\linewidth}|>{\raggedright\arraybackslash}p{0.080\linewidth}|>{\raggedright\arraybackslash}p{0.100\linewidth}|>{\raggedright\arraybackslash}p{0.150\linewidth}|>{\raggedright\arraybackslash}p{0.115\linewidth}|>{\raggedright\arraybackslash}p{0.125\linewidth}|>{\raggedright\arraybackslash}p{0.140\linewidth}|}
+\hline
+\multicolumn{8}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Tabela 0NF -- Część 1 z 2 (kolumny 1--8: Rezerwacja, Klienci, Ulgi, Ubezpieczenie, Pracownik, Szkolenia, Oferta, Transfer naziemny)}} \\ \hline
+\cellcolor{hdrgray}\textbf{Rezerwacja} & \cellcolor{hdrgray}\textbf{Klienci} & \cellcolor{hdrgray}\textbf{Ulgi} & \cellcolor{hdrgray}\textbf{Ubezpieczenie} & \cellcolor{hdrgray}\textbf{Pracownik} & \cellcolor{hdrgray}\textbf{Szkolenia} & \cellcolor{hdrgray}\textbf{Oferta} & \cellcolor{hdrgray}\textbf{Transfer naziemny i kierowcy} \\ \hline
+\textbf{R101; nr 202601; 2026-06-01; 2 os.} & KL1: Anna Kowalska, PESEL 98051201234, tel. +48600111222, Warszawa, ul. Marszałkowska 10, ur. 1998-05-12 & U1: Studencka (do 2027-10-31) & UB2: Komfort, st. 2, 250 PLN, KL + NNW + Bagaż & P1: Katarzyna Nowak, PESEL 92041507890, tel. +48601100200, Rzeszów, ul. Rejtana 20, ur. 1992-04-15, zatr. 2021-03-01, Specjalista ds. sprzedaży & SZ1: Obsługa systemów rezerwacyjnych GDS Amadeus \textbar\ SZ2: Prawo turystyczne i RODO w biurze podróży & OF1: 4200 PLN, 7 dni: przelot, wypoczynek, rejs na Symi, Baseny, All Inclusive & TN1: Solaris Urbino (Autobus) $\rightarrow$ Kierowcy: K2: Tomasz Wójcik, PESEL 85072206789, tel. +48609333444, Kraków, ul. Wielicka 102, ur. 1985-07-22, zatr. 2020-05-12 \\ \hline
+\rowcolor{zebrarow} \textbf{R102; nr 202602; 2026-06-03; 4 os.} & KL2: Piotr Zieliński, PESEL 75032009876, tel. +48501333444, Kraków, ul. Floriańska 15, ur. 1975-03-20 & U3: Rodzinna (do 2028-12-31) & UB1: Standard, st. 1, 120 PLN, KL + NNW podstawowe & P3: Aleksandra Sikora, PESEL 01220501122, tel. +48603500600, Łańcut, ul. Rynek 3, ur. 2001-02-05, zatr. 2026-01-10, Młodszy doradca klienta & SZ1: Obsługa systemów rezerwacyjnych GDS Amadeus & OF2: 2600 PLN, 5 dni: przelot do Pragi, objazd Praga - Wiedeń, Zwiedzanie zamków (HB) & TN2: Setra S 516 HD (Autokar) $\rightarrow$ Kierowcy: K1: Jan Mazur, PESEL 80011502345, tel. +48609111222, Rzeszów, ul. Lwowska 45, ur. 1980-01-15, zatr. 2018-04-01 \textbar\ K3: Marek Dąbrowski, PESEL 78113005432, tel. +48609555666, Katowice, ul. Chorzowska 18, ur. 1978-11-30, zatr. 2017-09-01 \\ \hline
+\textbf{R103; nr 202603; 2026-06-05; 2 os.} & KL1: Anna Kowalska, PESEL 98051201234, tel. +48600111222, Warszawa, ul. Marszałkowska 10, ur. 1998-05-12 \textbar\ KL3: John Smith, PESEL 88091401111, tel. +447700900077, Londyn, Baker Street 221B, ur. 1988-09-14 & U1: Studencka (do 2027-10-31) \textbar\ U1: Studencka (do 2027-10-31) & UB3: VIP All-Risk, st. 3, 480 PLN, Pełne + koszty rezygnacji i sporty wodne & P1: Katarzyna Nowak, PESEL 92041507890, tel. +48601100200, Rzeszów, ul. Rejtana 20, ur. 1992-04-15, zatr. 2021-03-01, Specjalista ds. sprzedaży & SZ1: Obsługa systemów rezerwacyjnych GDS Amadeus \textbar\ SZ2: Prawo turystyczne i RODO w biurze podróży & OF3: 5900 PLN, 10 dni: Kreta + rejs promem na Santorini, SPA, Ultra All Inclusive & TN3: Mercedes-Benz Klasa E (Samochód) $\rightarrow$ Kierowcy: K1: Jan Mazur, PESEL 80011502345, tel. +48609111222, Rzeszów, ul. Lwowska 45, ur. 1980-01-15, zatr. 2018-04-01 \\ \hline
+\rowcolor{zebrarow} \textbf{R104; nr 202604; 2026-06-08; 1 os.} & KL4: Janusz Kamiński, PESEL 55110204567, tel. +48604666777, Rzeszów, al. Cieplińskiego 4, ur. 1955-11-02 & U2: Seniora (do 2030-01-01) & UB1: Standard, st. 1, 120 PLN, KL + NNW podstawowe & P2: Michał Krawczyk, PESEL 89121003456, tel. +48602300400, Rzeszów, ul. Dąbrowskiego 8, ur. 1989-12-10, zatr. 2019-06-15, Konsultant wyjazdów objazdowych & SZ2: Prawo turystyczne i RODO w biurze podróży \textbar\ SZ3: Standardy obsługi klienta VIP & OF4: 7800 PLN, 12 dni: Bangkok i wyspy Zatoki Tajlandzkiej, Świątynie, rejsy (BB) & TN1: Solaris Urbino (Autobus) $\rightarrow$ Kierowcy: K2: Tomasz Wójcik, PESEL 85072206789, tel. +48609333444, Kraków, ul. Wielicka 102, ur. 1985-07-22, zatr. 2020-05-12 \\ \hline
+\textbf{R105; nr 202605; 2026-06-10; 1 os.} & KL1: Anna Kowalska, PESEL 98051201234, tel. +48600111222, Warszawa, ul. Marszałkowska 10, ur. 1998-05-12 & U1: Studencka (do 2027-10-31) & UB1: Standard, st. 1, 120 PLN, KL + NNW podstawowe & P3: Aleksandra Sikora, PESEL 01220501122, tel. +48603500600, Łańcut, ul. Rynek 3, ur. 2001-02-05, zatr. 2026-01-10, Młodszy doradca klienta & SZ1: Obsługa systemów rezerwacyjnych GDS Amadeus & OF1: 4200 PLN, 7 dni: przelot, wypoczynek, rejs na Symi, Baseny, All Inclusive & TN1: Solaris Urbino (Autobus) $\rightarrow$ Kierowcy: K2: Tomasz Wójcik, PESEL 85072206789, tel. +48609333444, Kraków, ul. Wielicka 102, ur. 1985-07-22, zatr. 2020-05-12 \\ \hline
+\end{tabular}
+\caption{Dane wejściowe w postaci nieznormalizowanej (\texttt{0NF}) -- część 1 z 2 (kolumny 1--8).}
+\label{tab:0nf_part1}
+\end{table}
+\clearpage
+\begin{table}[H]
+\centering\fontsize{6.3pt}{7.6pt}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.055\linewidth}|>{\raggedright\arraybackslash}p{0.090\linewidth}|>{\raggedright\arraybackslash}p{0.125\linewidth}|>{\raggedright\arraybackslash}p{0.115\linewidth}|>{\raggedright\arraybackslash}p{0.150\linewidth}|>{\raggedright\arraybackslash}p{0.145\linewidth}|>{\raggedright\arraybackslash}p{0.130\linewidth}|>{\raggedright\arraybackslash}p{0.130\linewidth}|}
+\hline
+\multicolumn{8}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Tabela 0NF -- Część 2 z 2 (kolumny 9--15: Miejsce pobytu, Noclegi, Loty, Lotniska, Transfery lotniskowe, Wycieczki, Transfery wycieczkowe)}} \\ \hline
+\cellcolor{hdrgray}\textbf{ID rez.} & \cellcolor{hdrgray}\textbf{Miejsce pobytu} & \cellcolor{hdrgray}\textbf{Noclegi} & \cellcolor{hdrgray}\textbf{Loty} & \cellcolor{hdrgray}\textbf{Lotniska} & \cellcolor{hdrgray}\textbf{Transfery lotniskowe} & \cellcolor{hdrgray}\textbf{Wycieczki} & \cellcolor{hdrgray}\textbf{Transfery wycieczkowe} \\ \hline
+\textbf{R101} & M1: Europa, Grecja, Rodos & N1: Hotel Lindos Princess, Rodos, Lardos Beach 1, doba 14:00 - 11:00, 4 gwiazdki & L1: SP-LWA (Boeing 737-800), 2026-07-10 $\rightarrow$ 2026-07-10, Ekonomiczna & [L1] LOT1: Lotnisko Chopina w Warszawie, Warszawa, ul. Żwirki i Wigury 1, nr 101 (Wylot) \textbar\ [L1] LOT2: Port Lotniczy Rodos-Diagoras, Rodos, Paradisi 85106, nr 202 (Przylot) & TL1: GR 4501X (Bus), Lotnisko Rodos-Diagoras $\rightarrow$ Hotel Lindos Princess, kier. K2 (Tomasz Wójcik, +48609333444) \textbar\ TL2: GR 4502X (Bus), Hotel Lindos Princess $\rightarrow$ Lotnisko Rodos-Diagoras, kier. K2 (Tomasz Wójcik, +48609333444) & W1: Rejs morski na wyspę Symi, Port Mandraki (Rodos) $\rightarrow$ Wyspa Symi, Morska \textbar\ W2: Zwiedzanie Akropolu w Lindos, Hotel Lindos Princess $\rightarrow$ Wzgórze Akropolu w Lindos, Krajoznawcza & [W1] TW1: Statek Posejdon (Wodny, Statek), kier. K2 (Tomasz Wójcik, +48609333444) \textbar\ [W2] TW1: Statek Posejdon (Wodny, Statek), kier. K2 (Tomasz Wójcik, +48609333444) \textbar\ [W2] TW2: Solaris Urbino Tourist (Lądowy, Autobus), kier. K2 (Tomasz Wójcik, +48609333444) \\ \hline
+\rowcolor{zebrarow} \textbf{R102} & M2: Europa, Czechy, Praga \textbar\ M3: Europa, Austria, Wiedeń & N2: Hotel Panorama Praga, Praga, Milevska 7, doba 15:00 - 10:00, 3 gwiazdki \textbar\ N3: Hotel Sacher Wiedeń, Wiedeń, Philharmoniker Str. 4, doba 15:00 - 12:00, 5 gwiazdek & L2: SP-LWC (Embraer 195), 2026-07-15 $\rightarrow$ 2026-07-15, Ekonomiczna & [L2] LOT3: Port Lotniczy Kraków-Balice, Balice, ul. Kpt. M. Medweckiego 1, nr 103 (Wylot) \textbar\ [L2] LOT6: Port Lotniczy Praga im. Vaclava Havla, Praga, Aviaticka 16108, nr 106 (Przylot) & TL3: CZ 3310A (Autokar), Lotnisko Praga-Ruzyne $\rightarrow$ Hotel Panorama Praga, kier. K1 (Jan Mazur, +48609111222) & W3: Objazd zamków Pragi i Wiednia, Praga, Hradczany $\rightarrow$ Wiedeń, Schoenbrunn, Objazdowa & [W3] TW3: Setra S 516 HD (Lądowy, Autokar), kier. K1 (Jan Mazur, +48609111222) \\ \hline
+\textbf{R103} & M4: Europa, Grecja, Heraklion (Kreta) \textbar\ M5: Europa, Grecja, Santorini & N4: Hotel Knossos Royal, Kreta, Hersonissos 12, doba 14:00 - 11:00, 5 gwiazdek & L3: SP-LWB (Airbus A321neo), 2026-08-05 $\rightarrow$ 2026-08-05, Biznesowa & [L3] LOT3: Port Lotniczy Kraków-Balice, Balice, ul. Kpt. M. Medweckiego 1, nr 103 (Wylot) \textbar\ [L3] LOT4: Port Lotniczy Heraklion, Kreta, Heraklion 71601, nr 204 (Przylot) & TL4: GR 7788A (Samochód VIP), Lotnisko Heraklion $\rightarrow$ Hotel Knossos Royal, kier. K1 (Jan Mazur, +48609111222) & W4: Wyprawa morska z Krety na Santorini, Port Heraklion (Kreta) $\rightarrow$ Wyspa Santorini (Oia), Międzywyspowa & [W4] TW4: Prom Blue Star Ferry (Wodny, Prom), kier. K3 (Marek Dąbrowski, +48609555666) \\ \hline
+\rowcolor{zebrarow} \textbf{R104} & M6: Azja, Tajlandia, Bangkok & N5: Hotel Siam Palace, Bangkok, Sukhumvit Rd 88, doba 14:00 - 12:00, 4 gwiazdki & L4: SP-LRF (Boeing 787 Dreamliner), 2026-09-12 $\rightarrow$ 2026-09-13, Ekonomiczna \textbar\ L5: SP-LRG (Boeing 787 Dreamliner), 2026-09-24 $\rightarrow$ 2026-09-25, Ekonomiczna & [L4] LOT1: Lotnisko Chopina w Warszawie, Warszawa, ul. Żwirki i Wigury 1, nr 101 (Wylot) \textbar\ [L4] LOT5: Port Lotniczy Bangkok-Suvarnabhumi, Bangkok, Racha Thewa 10540, nr 501 (Przylot) \textbar\ [L5] LOT5: Port Lotniczy Bangkok-Suvarnabhumi, Bangkok, Racha Thewa 10540, nr 501 (Wylot) \textbar\ [L5] LOT1: Lotnisko Chopina w Warszawie, Warszawa, ul. Żwirki i Wigury 1, nr 101 (Przylot) & TL5: TH 8821B (Bus), Lotnisko Bangkok-Suvarnabhumi $\rightarrow$ Hotel Siam Palace, kier. K3 (Marek Dąbrowski, +48609555666) & W5: Rejs po wyspach Zatoki Tajlandzkiej, Port Bangkok $\rightarrow$ Wyspa Koh Samet, Egzotyczna & [W5] TW5: Statek Siam Princess (Wodny, Statek), kier. K3 (Marek Dąbrowski, +48609555666) \textbar\ [W5] TW6: Łódź Siam Speedboat (Wodny, Łódź motorowa), kier. K3 (Marek Dąbrowski, +48609555666) \\ \hline
+\textbf{R105} & M1: Europa, Grecja, Rodos & N1: Hotel Lindos Princess, Rodos, Lardos Beach 1, doba 14:00 - 11:00, 4 gwiazdki & L1: SP-LWA (Boeing 737-800), 2026-07-10 $\rightarrow$ 2026-07-10, Ekonomiczna & [L1] LOT1: Lotnisko Chopina w Warszawie, Warszawa, ul. Żwirki i Wigury 1, nr 101 (Wylot) \textbar\ [L1] LOT2: Port Lotniczy Rodos-Diagoras, Rodos, Paradisi 85106, nr 202 (Przylot) & TL1: GR 4501X (Bus), Lotnisko Rodos-Diagoras $\rightarrow$ Hotel Lindos Princess, kier. K2 (Tomasz Wójcik, +48609333444) \textbar\ TL2: GR 4502X (Bus), Hotel Lindos Princess $\rightarrow$ Lotnisko Rodos-Diagoras, kier. K2 (Tomasz Wójcik, +48609333444) & W1: Rejs morski na wyspę Symi, Port Mandraki (Rodos) $\rightarrow$ Wyspa Symi, Morska \textbar\ W2: Zwiedzanie Akropolu w Lindos, Hotel Lindos Princess $\rightarrow$ Wzgórze Akropolu w Lindos, Krajoznawcza & [W1] TW1: Statek Posejdon (Wodny, Statek), kier. K2 (Tomasz Wójcik, +48609333444) \textbar\ [W2] TW1: Statek Posejdon (Wodny, Statek), kier. K2 (Tomasz Wójcik, +48609333444) \textbar\ [W2] TW2: Solaris Urbino Tourist (Lądowy, Autobus), kier. K2 (Tomasz Wójcik, +48609333444) \\ \hline
+\end{tabular}
+\caption{Dane wejściowe w postaci nieznormalizowanej (\texttt{0NF}) -- część 2 z 2 (kolumny 9--15).}
+\label{tab:0nf_part2}
+\end{table}
+\end{landscape}
+
+\subsubsection{Krok 1: Przejście do pierwszej postaci normalnej (\texttt{0NF} \texorpdfstring{$\rightarrow$}{->} \texttt{1NF})}
+
+\textbf{Reguła normalizacji:} Relacja znajduje się w \texttt{1NF}, jeżeli wartości wszystkich jej atrybutów są atomowe (niepodzielne na osobne pola strukturalne) oraz nie występują w niej grupy powtarzające się.
+
+Aby doprowadzić strukturę do \texttt{1NF} bez utraty danych i bez sztucznego parowania niezależnych list wielowartościowych, rozbito wszystkie pola złożone na \textbf{89 kolumn atomowych} oraz utworzono pełny iloczyn kartezjański niezależnych grup powtarzających się, otrzymując \textbf{84 krotki}. Wyznaczono minimalny klucz główny złożony z 11 atrybutów:
+{\footnotesize
+\begin{multline*}
+PK_{\text{1NF}} = \big(\texttt{Id\_rezerwacji},\ \texttt{Id\_klienta},\ \texttt{Id\_szkolenia},\ \texttt{Id\_kierowcy\_naz}, \\
+\texttt{Id\_miejsca},\ \texttt{Id\_noclegu},\ \texttt{Id\_lotu},\ \texttt{Id\_lotniska}, \\
+\texttt{Id\_transferu\_lotniskowego},\ \texttt{Id\_wycieczki},\ \texttt{Id\_transferu\_wycieczkowego}\big)
+\end{multline*}}
+Żaden z 11 atrybutów klucza $PK_{\text{1NF}}$ nie przyjmuje wartości \texttt{NULL}, a usunięcie dowolnego z nich powoduje powstanie duplikatów wśród 84 wierszy. Atrybuty \texttt{Id\_oferty}, \texttt{Id\_pracownika}, \texttt{Id\_ubezpieczenia} oraz \texttt{Id\_transferu\_naziemnego} nie należą do $PK_{\text{1NF}}$, ponieważ są wyznaczane funkcjonalnie przez \texttt{Id\_rezerwacji}. Przykładowy wycinek tabeli w \texttt{1NF} z zaznaczonymi na żółto 11 kolumnami klucza prezentuje Tabela~\ref{tab:normalizacja_1nf}.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{gridgray}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|l|l|r|}
+\hline
+\multicolumn{14}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Tabela 1NF -- fragment (6 z 84 wierszy; wszystkie 11 kolumn minimalnego klucza PK wyróżniono na żółto + 3 przykładowe kolumny z 78 pozostałych)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_rez.} & \cellcolor{pkhead}\textbf{Id\_kl.} & \cellcolor{pkhead}\textbf{Id\_szk.} & \cellcolor{pkhead}\textbf{Id\_kier. naz.} & \cellcolor{pkhead}\textbf{Id\_miej.} & \cellcolor{pkhead}\textbf{Id\_nocl.} & \cellcolor{pkhead}\textbf{Id\_lotu} & \cellcolor{pkhead}\textbf{Id\_lotn.} & \cellcolor{pkhead}\textbf{Id\_tr. lotn.} & \cellcolor{pkhead}\textbf{Id\_wyc.} & \cellcolor{pkhead}\textbf{Id\_tr. wyc.} & \cellcolor{hdrgray}\textbf{Typ\_op.} & \cellcolor{hdrgray}\textbf{Imię kl.} & \cellcolor{hdrgray}\textbf{Cena of.} \\ \hline
+\cellcolor{pkcell}R101 & \cellcolor{pkcell}KL1 & \cellcolor{pkcell}SZ1 & \cellcolor{pkcell}K2 & \cellcolor{pkcell}M1 & \cellcolor{pkcell}N1 & \cellcolor{pkcell}L1 & \cellcolor{pkcell}LOT1 & \cellcolor{pkcell}TL1 & \cellcolor{pkcell}W1 & \cellcolor{pkcell}TW1 & Wylot & Anna & 4200 \\ \hline
+\cellcolor{pkcell}R101 & \cellcolor{pkcell}KL1 & \cellcolor{pkcell}SZ1 & \cellcolor{pkcell}K2 & \cellcolor{pkcell}M1 & \cellcolor{pkcell}N1 & \cellcolor{pkcell}L1 & \cellcolor{pkcell}LOT1 & \cellcolor{pkcell}TL1 & \cellcolor{pkcell}W2 & \cellcolor{pkcell}TW1 & \cellcolor{zebrarow}Wylot & \cellcolor{zebrarow}Anna & \cellcolor{zebrarow}4200 \\ \hline
+\cellcolor{pkcell}R101 & \cellcolor{pkcell}KL1 & \cellcolor{pkcell}SZ1 & \cellcolor{pkcell}K2 & \cellcolor{pkcell}M1 & \cellcolor{pkcell}N1 & \cellcolor{pkcell}L1 & \cellcolor{pkcell}LOT1 & \cellcolor{pkcell}TL1 & \cellcolor{pkcell}W2 & \cellcolor{pkcell}TW2 & Wylot & Anna & 4200 \\ \hline
+\cellcolor{pkcell}R102 & \cellcolor{pkcell}KL2 & \cellcolor{pkcell}SZ1 & \cellcolor{pkcell}K1 & \cellcolor{pkcell}M2 & \cellcolor{pkcell}N2 & \cellcolor{pkcell}L2 & \cellcolor{pkcell}LOT3 & \cellcolor{pkcell}TL3 & \cellcolor{pkcell}W3 & \cellcolor{pkcell}TW3 & \cellcolor{zebrarow}Wylot & \cellcolor{zebrarow}Piotr & \cellcolor{zebrarow}2600 \\ \hline
+\cellcolor{pkcell}R103 & \cellcolor{pkcell}KL1 & \cellcolor{pkcell}SZ1 & \cellcolor{pkcell}K1 & \cellcolor{pkcell}M4 & \cellcolor{pkcell}N4 & \cellcolor{pkcell}L3 & \cellcolor{pkcell}LOT3 & \cellcolor{pkcell}TL4 & \cellcolor{pkcell}W4 & \cellcolor{pkcell}TW4 & Wylot & Anna & 5900 \\ \hline
+\cellcolor{pkcell}R104 & \cellcolor{pkcell}KL4 & \cellcolor{pkcell}SZ2 & \cellcolor{pkcell}K2 & \cellcolor{pkcell}M6 & \cellcolor{pkcell}N5 & \cellcolor{pkcell}L4 & \cellcolor{pkcell}LOT1 & \cellcolor{pkcell}TL5 & \cellcolor{pkcell}W5 & \cellcolor{pkcell}TW5 & \cellcolor{zebrarow}Wylot & \cellcolor{zebrarow}Janusz & \cellcolor{zebrarow}7800 \\ \hline
+\end{tabular}%
+}
+\caption{Reprezentatywny fragment tabeli w \texttt{1NF} (6 z 84 krotek; 11 żółtych kolumn tworzy minimalny klucz główny $PK_{\text{1NF}}$).}
+\label{tab:normalizacja_1nf}
+\end{table}
+
+\subsubsection{Krok 2: Przejście do drugiej postaci normalnej (\texttt{1NF} \texorpdfstring{$\rightarrow$}{->} \texttt{2NF})}
+
+\textbf{Reguła normalizacji:} Relacja znajduje się w \texttt{2NF}, jeżeli jest w \texttt{1NF} oraz każdy atrybut niekluczowy jest w pełni funkcyjnie zależny od całego klucza głównego (brak zależności częściowych $X' \rightarrow Y$, gdzie $X' \subset PK_{\text{1NF}}$).
+
+W relacji \texttt{1NF} zidentyfikowano zależności częściowe od pojedynczych kolumn klucza złożonego $PK_{\text{1NF}}$ (od \texttt{Id\_rezerwacji}, \texttt{Id\_klienta}, \texttt{Id\_szkolenia}, \texttt{Id\_kierowcy\_naz}, \texttt{Id\_miejsca}, \texttt{Id\_noclegu}, \texttt{Id\_lotu}, \texttt{Id\_lotniska}, \texttt{Id\_transferu\_lotniskowego}, \texttt{Id\_wycieczki}, \texttt{Id\_transferu\_wycieczkowego}) oraz od dwuatrybutowego podzbioru klucza:
+\[
+(\texttt{Id\_lotu}, \texttt{Id\_lotniska}) \rightarrow \texttt{Typ\_operacji}
+\]
+Dekompozycja usuwająca zależności częściowe rozbiła strukturę na \textbf{11 tabel tematycznych} (\texttt{Rezerwacja}, \texttt{Klient}, \texttt{Transfer\_lotniskowy}, \texttt{Transfer\_wycieczkowy}, \texttt{Kierowca}, \texttt{Wycieczka}, \texttt{Lot}, \texttt{Lotniska}, \texttt{Miejsce\_pobytu}, \texttt{Nocleg}, \texttt{Szkolenie}) oraz \textbf{10 tabel asocjacyjnych}. W czterech tabelach tematycznych nadal występują zależności przechodnie (wyróżnione na pomarańczowo w Tabelach~\ref{tab:2nf_rezerwacja}--\ref{tab:2nf_transfer_wycieczkowy}), które usuwamy w kolejnym kroku.
+
+\noindent\textbf{Legenda kolorów w tabelach \texttt{2NF} i \texttt{3NF} (jak w pliku \texttt{Minimalizacja.xlsx}):} \colorbox{pkhead}{\textbf{PK}} -- klucz główny,\quad \colorbox{fkhead}{\textbf{FK / PK+FK}} -- klucz obcy lub tabela asocjacyjna,\quad \colorbox{transhead}{\textbf{Zal. przechodnia}} -- atrybuty wydzielane w kroku \texttt{2NF} $\rightarrow$ \texttt{3NF}.
+\vspace{4pt}
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{gridgray}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|l|c|l|c|r|c|l|}
+\hline
+\multicolumn{12}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{2NF -- Tabela 1. Rezerwacja (wybrane z 27 kolumn; pomarańczowe kolumny tworzą zależności przechodnie do wydzielenia w 3NF)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_rez.} & \cellcolor{hdrgray}\textbf{Nr\_rez.} & \cellcolor{hdrgray}\textbf{Data\_rez.} & \cellcolor{hdrgray}\textbf{Osób} & \cellcolor{transhead}\textbf{Id\_ubezp.} & \cellcolor{transhead}\textbf{Nazwa\_ub.} & \cellcolor{transhead}\textbf{Id\_prac.} & \cellcolor{transhead}\textbf{Nazw.\_pr.} & \cellcolor{transhead}\textbf{Id\_of.} & \cellcolor{transhead}\textbf{Cena} & \cellcolor{transhead}\textbf{Id\_tn.} & \cellcolor{transhead}\textbf{Nazwa\_poj.} \\ \hline
+\cellcolor{pkcell}R101 & 202601 & 2026-06-01 & 2 & \cellcolor{transcell}UB2 & \cellcolor{transcell}Komfort & \cellcolor{transcell}P1 & \cellcolor{transcell}Nowak & \cellcolor{transcell}OF1 & \cellcolor{transcell}4200 & \cellcolor{transcell}TN1 & \cellcolor{transcell}Solaris Urbino \\ \hline
+\cellcolor{pkcell}R102 & 202602 & 2026-06-03 & 4 & \cellcolor{transcell}UB1 & \cellcolor{transcell}Standard & \cellcolor{transcell}P3 & \cellcolor{transcell}Sikora & \cellcolor{transcell}OF2 & \cellcolor{transcell}2600 & \cellcolor{transcell}TN2 & \cellcolor{transcell}Setra S 516 HD \\ \hline
+\cellcolor{pkcell}R103 & 202603 & 2026-06-05 & 2 & \cellcolor{transcell}UB3 & \cellcolor{transcell}VIP All-Risk & \cellcolor{transcell}P1 & \cellcolor{transcell}Nowak & \cellcolor{transcell}OF3 & \cellcolor{transcell}5900 & \cellcolor{transcell}TN3 & \cellcolor{transcell}Mercedes-Benz Klasa E \\ \hline
+\cellcolor{pkcell}R104 & 202604 & 2026-06-08 & 1 & \cellcolor{transcell}UB1 & \cellcolor{transcell}Standard & \cellcolor{transcell}P2 & \cellcolor{transcell}Krawczyk & \cellcolor{transcell}OF4 & \cellcolor{transcell}7800 & \cellcolor{transcell}TN1 & \cellcolor{transcell}Solaris Urbino \\ \hline
+\cellcolor{pkcell}R105 & 202605 & 2026-06-10 & 1 & \cellcolor{transcell}UB1 & \cellcolor{transcell}Standard & \cellcolor{transcell}P3 & \cellcolor{transcell}Sikora & \cellcolor{transcell}OF1 & \cellcolor{transcell}4200 & \cellcolor{transcell}TN1 & \cellcolor{transcell}Solaris Urbino \\ \hline
+\end{tabular}%
+}
+\caption{Tabela \texttt{Rezerwacja} w \texttt{2NF} -- widoczny łańcuch zależności przechodnich przez \texttt{Id\_ubezpieczenia}, \texttt{Id\_pracownika} oraz \texttt{Id\_oferty} $\rightarrow$ \texttt{Id\_transferu\_naziemnego}.}
+\label{tab:2nf_rezerwacja}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{gridgray}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|l|l|c|l|l|c|c|l|c|}
+\hline
+\multicolumn{10}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{2NF -- Tabela 2. Klient (zależność przechodnia: Id\_klienta $\rightarrow$ Id\_ulgi $\rightarrow$ Rodzaj\_ulgi, Data\_ważności\_dok)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_klienta} & \cellcolor{hdrgray}\textbf{Imie\_klienta} & \cellcolor{hdrgray}\textbf{Nazwisko\_klienta} & \cellcolor{hdrgray}\textbf{PESEL\_klienta} & \cellcolor{hdrgray}\textbf{Nr\_tel\_klienta} & \cellcolor{hdrgray}\textbf{Miejsce\_zam\_klienta} & \cellcolor{hdrgray}\textbf{Data\_ur\_klienta} & \cellcolor{transhead}\textbf{Id\_ulgi} & \cellcolor{transhead}\textbf{Rodzaj\_ulgi} & \cellcolor{transhead}\textbf{Data\_ważności\_dok} \\ \hline
+\cellcolor{pkcell}KL1 & Anna & Kowalska & 98051201234 & +48600111222 & Warszawa, ul. Marszałkowska 10 & 1998-05-12 & \cellcolor{transcell}U1 & \cellcolor{transcell}Studencka & \cellcolor{transcell}2027-10-31 \\ \hline
+\cellcolor{pkcell}KL2 & Piotr & Zieliński & 75032009876 & +48501333444 & Kraków, ul. Floriańska 15 & 1975-03-20 & \cellcolor{transcell}U3 & \cellcolor{transcell}Rodzinna & \cellcolor{transcell}2028-12-31 \\ \hline
+\cellcolor{pkcell}KL3 & John & Smith & 88091401111 & +447700900077 & Londyn, Baker Street 221B & 1988-09-14 & \cellcolor{transcell}U1 & \cellcolor{transcell}Studencka & \cellcolor{transcell}2027-10-31 \\ \hline
+\cellcolor{pkcell}KL4 & Janusz & Kamiński & 55110204567 & +48604666777 & Rzeszów, al. Cieplińskiego 4 & 1955-11-02 & \cellcolor{transcell}U2 & \cellcolor{transcell}Seniora & \cellcolor{transcell}2030-01-01 \\ \hline
+\end{tabular}%
+}
+\caption{Tabela \texttt{Klient} w \texttt{2NF} -- pomarańczowe kolumny ulgi podlegają wydzieleniu do tabeli \texttt{Ulga} w \texttt{3NF}.}
+\label{tab:2nf_klient}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{gridgray}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|l|l|l|l|l|l|l|l|}
+\hline
+\multicolumn{9}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{2NF -- Tabela 3. Transfer\_lotniskowy (zależność przechodnia przez Id\_kierowcy)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_transferu\_lotniskowego} & \cellcolor{hdrgray}\textbf{Nr\_ident\_poj\_lotn} & \cellcolor{hdrgray}\textbf{Rodzaj\_poj\_lotn} & \cellcolor{hdrgray}\textbf{Adres\_pocz\_lotn} & \cellcolor{hdrgray}\textbf{Adres\_doc\_lotn} & \cellcolor{transhead}\textbf{Id\_kierowcy\_lotn} & \cellcolor{transhead}\textbf{Imie\_kier\_lotn} & \cellcolor{transhead}\textbf{Nazwisko\_kier\_lotn} & \cellcolor{transhead}\textbf{Nr\_tel\_kier\_lotn} \\ \hline
+\cellcolor{pkcell}TL1 & GR 4501X & Bus & Lotnisko Rodos-Diagoras & Hotel Lindos Princess & \cellcolor{transcell}K2 & \cellcolor{transcell}Tomasz & \cellcolor{transcell}Wójcik & \cellcolor{transcell}+48609333444 \\ \hline
+\cellcolor{pkcell}TL2 & GR 4502X & Bus & Hotel Lindos Princess & Lotnisko Rodos-Diagoras & \cellcolor{transcell}K2 & \cellcolor{transcell}Tomasz & \cellcolor{transcell}Wójcik & \cellcolor{transcell}+48609333444 \\ \hline
+\cellcolor{pkcell}TL3 & CZ 3310A & Autokar & Lotnisko Praga-Ruzyne & Hotel Panorama Praga & \cellcolor{transcell}K1 & \cellcolor{transcell}Jan & \cellcolor{transcell}Mazur & \cellcolor{transcell}+48609111222 \\ \hline
+\cellcolor{pkcell}TL4 & GR 7788A & Samochód VIP & Lotnisko Heraklion & Hotel Knossos Royal & \cellcolor{transcell}K1 & \cellcolor{transcell}Jan & \cellcolor{transcell}Mazur & \cellcolor{transcell}+48609111222 \\ \hline
+\cellcolor{pkcell}TL5 & TH 8821B & Bus & Lotnisko Bangkok-Suvarnabhumi & Hotel Siam Palace & \cellcolor{transcell}K3 & \cellcolor{transcell}Marek & \cellcolor{transcell}Dąbrowski & \cellcolor{transcell}+48609555666 \\ \hline
+\end{tabular}%
+}
+\caption{Tabela \texttt{Transfer\_lotniskowy} w \texttt{2NF} -- dane kierowcy powielają się i przechodzą do tabeli \texttt{Kierowca} w \texttt{3NF}.}
+\label{tab:2nf_transfer_lotniskowy}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{gridgray}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|l|l|l|l|l|l|l|}
+\hline
+\multicolumn{8}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{2NF -- Tabela 4. Transfer\_wycieczkowy (zależność przechodnia przez Id\_kierowcy)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_transferu\_wycieczkowego} & \cellcolor{hdrgray}\textbf{Nazwa\_tr\_wyc} & \cellcolor{hdrgray}\textbf{Typ\_tr\_wyc} & \cellcolor{hdrgray}\textbf{Rodzaj\_tr\_wyc} & \cellcolor{transhead}\textbf{Id\_kierowcy\_wyc} & \cellcolor{transhead}\textbf{Imie\_kier\_wyc} & \cellcolor{transhead}\textbf{Nazwisko\_kier\_wyc} & \cellcolor{transhead}\textbf{Nr\_tel\_kier\_wyc} \\ \hline
+\cellcolor{pkcell}TW1 & Statek Posejdon & Wodny & Statek & \cellcolor{transcell}K2 & \cellcolor{transcell}Tomasz & \cellcolor{transcell}Wójcik & \cellcolor{transcell}+48609333444 \\ \hline
+\cellcolor{pkcell}TW2 & Solaris Urbino Tourist & Lądowy & Autobus & \cellcolor{transcell}K2 & \cellcolor{transcell}Tomasz & \cellcolor{transcell}Wójcik & \cellcolor{transcell}+48609333444 \\ \hline
+\cellcolor{pkcell}TW3 & Setra S 516 HD & Lądowy & Autokar & \cellcolor{transcell}K1 & \cellcolor{transcell}Jan & \cellcolor{transcell}Mazur & \cellcolor{transcell}+48609111222 \\ \hline
+\cellcolor{pkcell}TW4 & Prom Blue Star Ferry & Wodny & Prom & \cellcolor{transcell}K3 & \cellcolor{transcell}Marek & \cellcolor{transcell}Dąbrowski & \cellcolor{transcell}+48609555666 \\ \hline
+\cellcolor{pkcell}TW5 & Statek Siam Princess & Wodny & Statek & \cellcolor{transcell}K3 & \cellcolor{transcell}Marek & \cellcolor{transcell}Dąbrowski & \cellcolor{transcell}+48609555666 \\ \hline
+\cellcolor{pkcell}TW6 & Łódź Siam Speedboat & Wodny & Łódź motorowa & \cellcolor{transcell}K3 & \cellcolor{transcell}Marek & \cellcolor{transcell}Dąbrowski & \cellcolor{transcell}+48609555666 \\ \hline
+\end{tabular}%
+}
+\caption{Tabela \texttt{Transfer\_wycieczkowy} w \texttt{2NF} -- dane kierowcy przechodzą do wspólnej tabeli \texttt{Kierowca} w \texttt{3NF}.}
+\label{tab:2nf_transfer_wycieczkowy}
+\end{table}
+
+\subsubsection{Krok 3: Przejście do trzeciej postaci normalnej (\texttt{2NF} \texorpdfstring{$\rightarrow$}{->} \texttt{3NF})}
+
+\textbf{Reguła normalizacji:} Relacja znajduje się w \texttt{3NF}, jeżeli jest w \texttt{2NF} oraz żaden atrybut niekluczowy nie zależy przechodnio od klucza głównego (brak zależności $PK \rightarrow A \rightarrow B$, gdzie $A$ nie jest kluczem kandydującym, a $B$ jest atrybutem niekluczowym).
+
+Wyeliminowano zależności przechodnie występujące w czterech tabelach etapu \texttt{2NF}:
+\begin{enumerate}
+    \item \textbf{Dekompozycja tabeli \texttt{Rezerwacja}:} wydzielono 4 niezależne encje (\texttt{Ubezpieczenie}, \texttt{Pracownik}, \texttt{Oferta} oraz z niej \texttt{Transfer\_naziemny}), pozostawiając w \texttt{Rezerwacji} klucze obce \texttt{Id\_oferty}, \texttt{Id\_pracownika}, \texttt{Id\_ubezpieczenia}, a w \texttt{Ofercie} klucz obcy \texttt{Id\_transferu\_naziemnego}:
+    {\footnotesize
+    \begin{align*}
+    \texttt{Id\_rezerwacji} &\rightarrow \texttt{Numer\_rezerwacji},\ \texttt{Data\_rezerwacji},\ \texttt{Liczba\_osób}, \\
+    &\quad \texttt{Id\_oferty},\ \texttt{Id\_pracownika},\ \texttt{Id\_ubezpieczenia} \\
+    \texttt{Id\_oferty} &\rightarrow \texttt{Cena},\ \texttt{Waluta},\ \texttt{Harmonogram}, \\
+    &\quad \texttt{Atrakcje},\ \texttt{Id\_transferu\_naziemnego} \\
+    \texttt{Id\_transferu\_naziemnego} &\rightarrow \texttt{Nazwa\_pojazdu},\ \texttt{Typ\_pojazdu} \\
+    \texttt{Id\_pracownika} &\rightarrow \texttt{Imie},\ \texttt{Nazwisko},\ \texttt{PESEL},\ \texttt{Nr\_telefonu}, \\
+    &\quad \texttt{Miejsce\_zamieszkania},\ \texttt{Data\_urodzenia}, \\
+    &\quad \texttt{Data\_zatrudnienia},\ \texttt{Typ\_pracownika} \\
+    \texttt{Id\_ubezpieczenia} &\rightarrow \texttt{Nazwa},\ \texttt{Stopień},\ \texttt{Cena},\ \texttt{Waluta}, \\
+    &\quad \texttt{Dodatkowe\_informacje}
+    \end{align*}}
+
+    \item \textbf{Dekompozycja tabeli \texttt{Klient}:} wydzielono tabelę \texttt{Ulga}, pozostawiając w \texttt{Kliencie} opcjonalny klucz obcy \texttt{Id\_ulgi}:
+    {\footnotesize
+    \begin{align*}
+    \texttt{Id\_klienta} &\rightarrow \texttt{Imie},\ \texttt{Nazwisko},\ \texttt{PESEL},\ \texttt{Nr\_telefonu}, \\
+    &\quad \texttt{Miejsce\_zamieszkania},\ \texttt{Data\_urodzenia},\ \texttt{Id\_ulgi} \\
+    \texttt{Id\_ulgi} &\rightarrow \texttt{Rodzaj},\ \texttt{Data\_ważności\_dokumentu}
+    \end{align*}}
+
+    \item \textbf{Normalizacja tabel \texttt{Transfer\_lotniskowy} i \texttt{Transfer\_wycieczkowy}:} usunięto powielone dane osobowe kierowców i zastąpiono je kluczem obcym \texttt{Id\_kierowcy} wskazującym na wspólną tabelę \texttt{Kierowca}:
+    {\footnotesize
+    \begin{align*}
+    \texttt{Id\_transferu\_lotniskowego} &\rightarrow \texttt{Numer\_identyfikacyjny\_pojazdu},\ \texttt{Rodzaj\_pojazdu}, \\
+    &\quad \texttt{Adres\_początkowy},\ \texttt{Adres\_docelowy},\ \texttt{Id\_kierowcy} \\
+    \texttt{Id\_transferu\_wycieczkowego} &\rightarrow \texttt{Nazwa},\ \texttt{Typ},\ \texttt{Rodzaj},\ \texttt{Id\_kierowcy} \\
+    \texttt{Id\_kierowcy} &\rightarrow \texttt{Imie},\ \texttt{Nazwisko},\ \texttt{PESEL},\ \texttt{Nr\_telefonu}, \\
+    &\quad \texttt{Miejsce\_zamieszkania},\ \texttt{Data\_urodzenia},\ \texttt{Data\_zatrudnienia}
+    \end{align*}}
+
+    \item \textbf{Przepięcie tabel asocjacyjnych do docelowych encji:} relacje wiele-do-wielu przepięto z \texttt{Id\_rezerwacji} na właściwe encje (\texttt{Oferta}, \texttt{Pracownik}, \texttt{Transfer\_naziemny}) oraz uwzględniono tabelę \texttt{Pracownik\_Oferta}, uzyskując komplet 11 tabel asocjacyjnych.
+\end{enumerate}
+
+
+\subsubsection{Stan wyjściowy -- pełny schemat w trzeciej postaci normalnej (\texttt{3NF})}
+
+Wynikiem normalizacji jest \textbf{27 tabel w \texttt{3NF}} (16 tabel encji głównych oraz 11 tabel asocjacyjnych). Każda dekompozycja jest \textbf{bezstratna} (wspólny atrybut podziału jest zawsze kluczem głównym jednej z tabel składowych, dzięki czemu złączenie naturalne odtwarza wszystkie 84 krotki z \texttt{1NF} bez wierszy fałszywych) oraz \textbf{zachowuje zależności funkcyjne}.
+
+\noindent\textbf{Legenda kolorów (zgodna z arkuszem \texttt{3NF} w pliku \texttt{Minimalizacja.xlsx}):} \colorbox{pkhead}{\textbf{Żółty}} -- klucz główny (\texttt{PK}),\quad \colorbox{fkhead}{\textbf{Niebieski}} -- klucz obcy (\texttt{FK}) lub złożony klucz w tabeli asocjacyjnej (\texttt{PK+FK}),\quad \colorbox{hdrgray}{\textbf{Szary}} -- atrybut niekluczowy.
+
+\par\medskip\noindent\textbf{A. 16 tabel encji głównych w \texttt{3NF}}\par\smallskip
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.075\linewidth}|>{\raggedright\arraybackslash}p{0.050\linewidth}|>{\raggedright\arraybackslash}p{0.050\linewidth}|>{\raggedright\arraybackslash}p{0.299\linewidth}|>{\raggedright\arraybackslash}p{0.199\linewidth}|>{\raggedright\arraybackslash}p{0.191\linewidth}|}
+\hline
+\multicolumn{6}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{1. Tabela Oferta (3NF - wydzielona z Rezerwacji; posiada FK Id\_transferu\_naziemnego z relacji 1:N)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Cena} & \cellcolor{hdrgray}\textbf{Waluta} & \cellcolor{hdrgray}\textbf{Harmonogram} & \cellcolor{hdrgray}\textbf{Atrakcje} & \cellcolor{fkhead}\textbf{Id\_transferu\_naziemnego} \\ \hline
+\cellcolor{pkcell}\textbf{OF1} & 4200 & PLN & 7 dni: przelot, wypoczynek, rejs na Symi & Baseny, All Inclusive & \cellcolor{fkcell}TN1 \\ \hline
+\cellcolor{pkcell}\textbf{OF2} & \cellcolor{zebrarow}2600 & \cellcolor{zebrarow}PLN & \cellcolor{zebrarow}5 dni: przelot do Pragi, objazd Praga - Wiedeń & \cellcolor{zebrarow}Zwiedzanie zamków (HB) & \cellcolor{fkcell}TN2 \\ \hline
+\cellcolor{pkcell}\textbf{OF3} & 5900 & PLN & 10 dni: Kreta + rejs promem na Santorini & SPA, Ultra All Inclusive & \cellcolor{fkcell}TN3 \\ \hline
+\cellcolor{pkcell}\textbf{OF4} & \cellcolor{zebrarow}7800 & \cellcolor{zebrarow}PLN & \cellcolor{zebrarow}12 dni: Bangkok i wyspy Zatoki Tajlandzkiej & \cellcolor{zebrarow}Świątynie, rejsy (BB) & \cellcolor{fkcell}TN1 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.381\linewidth}|>{\raggedright\arraybackslash}p{0.348\linewidth}|>{\raggedright\arraybackslash}p{0.182\linewidth}|}
+\hline
+\multicolumn{3}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{2. Tabela Transfer\_naziemny (3NF - wydzielona z Oferty; z Kierowcą łączy się przez Transfer\_naziemny\_Kierowca)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_transferu\_naziemnego} & \cellcolor{hdrgray}\textbf{Nazwa\_pojazdu} & \cellcolor{hdrgray}\textbf{Typ\_pojazdu} \\ \hline
+\cellcolor{pkcell}\textbf{TN1} & Solaris Urbino & Autobus \\ \hline
+\cellcolor{pkcell}\textbf{TN2} & \cellcolor{zebrarow}Setra S 516 HD & \cellcolor{zebrarow}Autokar \\ \hline
+\cellcolor{pkcell}\textbf{TN3} & Mercedes-Benz Klasa E & Samochód \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|l|l|l|l|c|}
+\hline
+\multicolumn{6}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{3. Tabela Transfer\_lotniskowy (3NF - usunięto dane kierowcy; pozostawiono FK Id\_kierowcy z relacji 1:N)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_transferu\_lotniskowego} & \cellcolor{hdrgray}\textbf{Numer\_identyfikacyjny\_pojazdu} & \cellcolor{hdrgray}\textbf{Rodzaj\_pojazdu} & \cellcolor{hdrgray}\textbf{Adres\_początkowy} & \cellcolor{hdrgray}\textbf{Adres\_docelowy} & \cellcolor{fkhead}\textbf{Id\_kierowcy} \\ \hline
+\cellcolor{pkcell}\textbf{TL1} & GR 4501X & Bus & Lotnisko Rodos-Diagoras & Hotel Lindos Princess & \cellcolor{fkcell}K2 \\ \hline
+\cellcolor{pkcell}\textbf{TL2} & \cellcolor{zebrarow}GR 4502X & \cellcolor{zebrarow}Bus & \cellcolor{zebrarow}Hotel Lindos Princess & \cellcolor{zebrarow}Lotnisko Rodos-Diagoras & \cellcolor{fkcell}K2 \\ \hline
+\cellcolor{pkcell}\textbf{TL3} & CZ 3310A & Autokar & Lotnisko Praga-Ruzyne & Hotel Panorama Praga & \cellcolor{fkcell}K1 \\ \hline
+\cellcolor{pkcell}\textbf{TL4} & \cellcolor{zebrarow}GR 7788A & \cellcolor{zebrarow}Samochód VIP & \cellcolor{zebrarow}Lotnisko Heraklion & \cellcolor{zebrarow}Hotel Knossos Royal & \cellcolor{fkcell}K1 \\ \hline
+\cellcolor{pkcell}\textbf{TL5} & TH 8821B & Bus & Lotnisko Bangkok-Suvarnabhumi & Hotel Siam Palace & \cellcolor{fkcell}K3 \\ \hline
+\end{tabular}
+}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.293\linewidth}|>{\raggedright\arraybackslash}p{0.248\linewidth}|>{\raggedright\arraybackslash}p{0.068\linewidth}|>{\raggedright\arraybackslash}p{0.147\linewidth}|>{\raggedright\arraybackslash}p{0.124\linewidth}|}
+\hline
+\multicolumn{5}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{4. Tabela Transfer\_wycieczkowy (3NF - usunięto dane kierowcy; pozostawiono FK Id\_kierowcy z relacji 1:N)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_transferu\_wycieczkowego} & \cellcolor{hdrgray}\textbf{Nazwa} & \cellcolor{hdrgray}\textbf{Typ} & \cellcolor{hdrgray}\textbf{Rodzaj} & \cellcolor{fkhead}\textbf{Id\_kierowcy} \\ \hline
+\cellcolor{pkcell}\textbf{TW1} & Statek Posejdon & Wodny & Statek & \cellcolor{fkcell}K2 \\ \hline
+\cellcolor{pkcell}\textbf{TW2} & \cellcolor{zebrarow}Solaris Urbino Tourist & \cellcolor{zebrarow}Lądowy & \cellcolor{zebrarow}Autobus & \cellcolor{fkcell}K2 \\ \hline
+\cellcolor{pkcell}\textbf{TW3} & Setra S 516 HD & Lądowy & Autokar & \cellcolor{fkcell}K1 \\ \hline
+\cellcolor{pkcell}\textbf{TW4} & \cellcolor{zebrarow}Prom Blue Star Ferry & \cellcolor{zebrarow}Wodny & \cellcolor{zebrarow}Prom & \cellcolor{fkcell}K3 \\ \hline
+\cellcolor{pkcell}\textbf{TW5} & Statek Siam Princess & Wodny & Statek & \cellcolor{fkcell}K3 \\ \hline
+\cellcolor{pkcell}\textbf{TW6} & \cellcolor{zebrarow}Łódź Siam Speedboat & \cellcolor{zebrarow}Wodny & \cellcolor{zebrarow}Łódź motorowa & \cellcolor{fkcell}K3 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|l|l|c|l|l|c|c|}
+\hline
+\multicolumn{8}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{5. Tabela Kierowca (3NF - wspólna tabela kierowców dla wszystkich 3 rodzajów transferów)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_kierowcy} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} & \cellcolor{hdrgray}\textbf{PESEL} & \cellcolor{hdrgray}\textbf{Nr\_telefonu} & \cellcolor{hdrgray}\textbf{Miejsce\_zamieszkania} & \cellcolor{hdrgray}\textbf{Data\_urodzenia} & \cellcolor{hdrgray}\textbf{Data\_zatrudnienia} \\ \hline
+\cellcolor{pkcell}\textbf{K1} & Jan & Mazur & 80011502345 & +48609111222 & Rzeszów, ul. Lwowska 45 & 1980-01-15 & 2018-04-01 \\ \hline
+\cellcolor{pkcell}\textbf{K2} & \cellcolor{zebrarow}Tomasz & \cellcolor{zebrarow}Wójcik & \cellcolor{zebrarow}85072206789 & \cellcolor{zebrarow}+48609333444 & \cellcolor{zebrarow}Kraków, ul. Wielicka 102 & \cellcolor{zebrarow}1985-07-22 & \cellcolor{zebrarow}2020-05-12 \\ \hline
+\cellcolor{pkcell}\textbf{K3} & Marek & Dąbrowski & 78113005432 & +48609555666 & Katowice, ul. Chorzowska 18 & 1978-11-30 & 2017-09-01 \\ \hline
+\end{tabular}
+}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.099\linewidth}|>{\raggedright\arraybackslash}p{0.288\linewidth}|>{\raggedright\arraybackslash}p{0.181\linewidth}|>{\raggedright\arraybackslash}p{0.206\linewidth}|>{\raggedright\arraybackslash}p{0.107\linewidth}|}
+\hline
+\multicolumn{5}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{6. Tabela Wycieczka (3NF)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_wycieczki} & \cellcolor{hdrgray}\textbf{Nazwa\_wycieczki} & \cellcolor{hdrgray}\textbf{Adres\_początkowy} & \cellcolor{hdrgray}\textbf{Adres\_końcowy} & \cellcolor{hdrgray}\textbf{Rodzaj} \\ \hline
+\cellcolor{pkcell}\textbf{W1} & Rejs morski na wyspę Symi & Port Mandraki (Rodos) & Wyspa Symi & Morska \\ \hline
+\cellcolor{pkcell}\textbf{W2} & \cellcolor{zebrarow}Zwiedzanie Akropolu w Lindos & \cellcolor{zebrarow}Hotel Lindos Princess & \cellcolor{zebrarow}Wzgórze Akropolu w Lindos & \cellcolor{zebrarow}Krajoznawcza \\ \hline
+\cellcolor{pkcell}\textbf{W3} & Objazd zamków Pragi i Wiednia & Praga, Hradczany & Wiedeń, Schoenbrunn & Objazdowa \\ \hline
+\cellcolor{pkcell}\textbf{W4} & \cellcolor{zebrarow}Wyprawa morska z Krety na Santorini & \cellcolor{zebrarow}Port Heraklion (Kreta) & \cellcolor{zebrarow}Wyspa Santorini (Oia) & \cellcolor{zebrarow}Międzywyspowa \\ \hline
+\cellcolor{pkcell}\textbf{W5} & Rejs po wyspach Zatoki Tajlandzkiej & Port Bangkok & Wyspa Koh Samet & Egzotyczna \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.079\linewidth}|>{\raggedright\arraybackslash}p{0.157\linewidth}|>{\raggedright\arraybackslash}p{0.236\linewidth}|>{\raggedright\arraybackslash}p{0.123\linewidth}|>{\raggedright\arraybackslash}p{0.146\linewidth}|>{\raggedright\arraybackslash}p{0.123\linewidth}|}
+\hline
+\multicolumn{6}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{7. Tabela Lot (3NF)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_lotu} & \cellcolor{hdrgray}\textbf{Nazwa\_samolotu} & \cellcolor{hdrgray}\textbf{Rodzaj\_samolotu} & \cellcolor{hdrgray}\textbf{Data\_odlotu} & \cellcolor{hdrgray}\textbf{Data\_przylotu} & \cellcolor{hdrgray}\textbf{Klasa} \\ \hline
+\cellcolor{pkcell}\textbf{L1} & SP-LWA & Boeing 737-800 & 2026-07-10 & 2026-07-10 & Ekonomiczna \\ \hline
+\cellcolor{pkcell}\textbf{L2} & \cellcolor{zebrarow}SP-LWC & \cellcolor{zebrarow}Embraer 195 & \cellcolor{zebrarow}2026-07-15 & \cellcolor{zebrarow}2026-07-15 & \cellcolor{zebrarow}Ekonomiczna \\ \hline
+\cellcolor{pkcell}\textbf{L3} & SP-LWB & Airbus A321neo & 2026-08-05 & 2026-08-05 & Biznesowa \\ \hline
+\cellcolor{pkcell}\textbf{L4} & \cellcolor{zebrarow}SP-LRF & \cellcolor{zebrarow}Boeing 787 Dreamliner & \cellcolor{zebrarow}2026-09-12 & \cellcolor{zebrarow}2026-09-13 & \cellcolor{zebrarow}Ekonomiczna \\ \hline
+\cellcolor{pkcell}\textbf{L5} & SP-LRG & Boeing 787 Dreamliner & 2026-09-24 & 2026-09-25 & Ekonomiczna \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.115\linewidth}|>{\raggedright\arraybackslash}p{0.375\linewidth}|>{\raggedright\arraybackslash}p{0.344\linewidth}|>{\raggedright\arraybackslash}p{0.063\linewidth}|}
+\hline
+\multicolumn{4}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{8. Tabela Lotniska (3NF)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_lotniska} & \cellcolor{hdrgray}\textbf{Nazwa} & \cellcolor{hdrgray}\textbf{Adres} & \cellcolor{hdrgray}\textbf{Numer} \\ \hline
+\cellcolor{pkcell}\textbf{LOT1} & Lotnisko Chopina w Warszawie & Warszawa, ul. Żwirki i Wigury 1 & 101 \\ \hline
+\cellcolor{pkcell}\textbf{LOT2} & \cellcolor{zebrarow}Port Lotniczy Rodos-Diagoras & \cellcolor{zebrarow}Rodos, Paradisi 85106 & \cellcolor{zebrarow}202 \\ \hline
+\cellcolor{pkcell}\textbf{LOT3} & Port Lotniczy Kraków-Balice & Balice, ul. Kpt. M. Medweckiego 1 & 103 \\ \hline
+\cellcolor{pkcell}\textbf{LOT4} & \cellcolor{zebrarow}Port Lotniczy Heraklion & \cellcolor{zebrarow}Kreta, Heraklion 71601 & \cellcolor{zebrarow}204 \\ \hline
+\cellcolor{pkcell}\textbf{LOT5} & Port Lotniczy Bangkok-Suvarnabhumi & Bangkok, Racha Thewa 10540 & 501 \\ \hline
+\cellcolor{pkcell}\textbf{LOT6} & \cellcolor{zebrarow}Port Lotniczy Praga im. Vaclava Havla & \cellcolor{zebrarow}Praga, Aviaticka 16108 & \cellcolor{zebrarow}106 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.199\linewidth}|>{\raggedright\arraybackslash}p{0.179\linewidth}|>{\raggedright\arraybackslash}p{0.179\linewidth}|>{\raggedright\arraybackslash}p{0.338\linewidth}|}
+\hline
+\multicolumn{4}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{9. Tabela Miejsce\_pobytu (3NF)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_miejsca} & \cellcolor{hdrgray}\textbf{Kontynent} & \cellcolor{hdrgray}\textbf{Kraj} & \cellcolor{hdrgray}\textbf{Miejscowość} \\ \hline
+\cellcolor{pkcell}\textbf{M1} & Europa & Grecja & Rodos \\ \hline
+\cellcolor{pkcell}\textbf{M2} & \cellcolor{zebrarow}Europa & \cellcolor{zebrarow}Czechy & \cellcolor{zebrarow}Praga \\ \hline
+\cellcolor{pkcell}\textbf{M3} & Europa & Austria & Wiedeń \\ \hline
+\cellcolor{pkcell}\textbf{M4} & \cellcolor{zebrarow}Europa & \cellcolor{zebrarow}Grecja & \cellcolor{zebrarow}Heraklion (Kreta) \\ \hline
+\cellcolor{pkcell}\textbf{M5} & Europa & Grecja & Santorini \\ \hline
+\cellcolor{pkcell}\textbf{M6} & \cellcolor{zebrarow}Azja & \cellcolor{zebrarow}Tajlandia & \cellcolor{zebrarow}Bangkok \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.106\linewidth}|>{\raggedright\arraybackslash}p{0.223\linewidth}|>{\raggedright\arraybackslash}p{0.307\linewidth}|>{\raggedright\arraybackslash}p{0.138\linewidth}|>{\raggedright\arraybackslash}p{0.106\linewidth}|}
+\hline
+\multicolumn{5}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{10. Tabela Nocleg (3NF)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_noclegu} & \cellcolor{hdrgray}\textbf{Nazwa} & \cellcolor{hdrgray}\textbf{Adres} & \cellcolor{hdrgray}\textbf{Doba\_hotelowa} & \cellcolor{hdrgray}\textbf{Standard} \\ \hline
+\cellcolor{pkcell}\textbf{N1} & Hotel Lindos Princess & Rodos, Lardos Beach 1 & 14:00 - 11:00 & 4 gwiazdki \\ \hline
+\cellcolor{pkcell}\textbf{N2} & \cellcolor{zebrarow}Hotel Panorama Praga & \cellcolor{zebrarow}Praga, Milevska 7 & \cellcolor{zebrarow}15:00 - 10:00 & \cellcolor{zebrarow}3 gwiazdki \\ \hline
+\cellcolor{pkcell}\textbf{N3} & Hotel Sacher Wiedeń & Wiedeń, Philharmoniker Str. 4 & 15:00 - 12:00 & 5 gwiazdek \\ \hline
+\cellcolor{pkcell}\textbf{N4} & \cellcolor{zebrarow}Hotel Knossos Royal & \cellcolor{zebrarow}Kreta, Hersonissos 12 & \cellcolor{zebrarow}14:00 - 11:00 & \cellcolor{zebrarow}5 gwiazdek \\ \hline
+\cellcolor{pkcell}\textbf{N5} & Hotel Siam Palace & Bangkok, Sukhumvit Rd 88 & 14:00 - 12:00 & 4 gwiazdki \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|l|c|c|c|c|c|}
+\hline
+\multicolumn{7}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{11. Tabela Rezerwacja (3NF - posiada 3 klucze obce: Id\_oferty, Id\_pracownika, Id\_ubezpieczenia)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_rezerwacji} & \cellcolor{hdrgray}\textbf{Numer\_rezerwacji} & \cellcolor{hdrgray}\textbf{Data\_rezerwacji} & \cellcolor{hdrgray}\textbf{Liczba\_osób} & \cellcolor{fkhead}\textbf{Id\_oferty} & \cellcolor{fkhead}\textbf{Id\_pracownika} & \cellcolor{fkhead}\textbf{Id\_ubezpieczenia} \\ \hline
+\cellcolor{pkcell}\textbf{R101} & 202601 & 2026-06-01 & 2 & \cellcolor{fkcell}OF1 & \cellcolor{fkcell}P1 & \cellcolor{fkcell}UB2 \\ \hline
+\cellcolor{pkcell}\textbf{R102} & \cellcolor{zebrarow}202602 & \cellcolor{zebrarow}2026-06-03 & \cellcolor{zebrarow}4 & \cellcolor{fkcell}OF2 & \cellcolor{fkcell}P3 & \cellcolor{fkcell}UB1 \\ \hline
+\cellcolor{pkcell}\textbf{R103} & 202603 & 2026-06-05 & 2 & \cellcolor{fkcell}OF3 & \cellcolor{fkcell}P1 & \cellcolor{fkcell}UB3 \\ \hline
+\cellcolor{pkcell}\textbf{R104} & \cellcolor{zebrarow}202604 & \cellcolor{zebrarow}2026-06-08 & \cellcolor{zebrarow}1 & \cellcolor{fkcell}OF4 & \cellcolor{fkcell}P2 & \cellcolor{fkcell}UB1 \\ \hline
+\cellcolor{pkcell}\textbf{R105} & 202605 & 2026-06-10 & 1 & \cellcolor{fkcell}OF1 & \cellcolor{fkcell}P3 & \cellcolor{fkcell}UB1 \\ \hline
+\end{tabular}
+}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.167\linewidth}|>{\raggedright\arraybackslash}p{0.125\linewidth}|>{\raggedright\arraybackslash}p{0.073\linewidth}|>{\raggedright\arraybackslash}p{0.062\linewidth}|>{\raggedright\arraybackslash}p{0.062\linewidth}|>{\raggedright\arraybackslash}p{0.375\linewidth}|}
+\hline
+\multicolumn{6}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{12. Tabela Ubezpieczenie (3NF - wydzielona z Rezerwacji)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_ubezpieczenia} & \cellcolor{hdrgray}\textbf{Nazwa} & \cellcolor{hdrgray}\textbf{Stopień} & \cellcolor{hdrgray}\textbf{Cena} & \cellcolor{hdrgray}\textbf{Waluta} & \cellcolor{hdrgray}\textbf{Dodatkowe\_informacje} \\ \hline
+\cellcolor{pkcell}\textbf{UB1} & Standard & 1 & 120 & PLN & KL + NNW podstawowe \\ \hline
+\cellcolor{pkcell}\textbf{UB2} & \cellcolor{zebrarow}Komfort & \cellcolor{zebrarow}2 & \cellcolor{zebrarow}250 & \cellcolor{zebrarow}PLN & \cellcolor{zebrarow}KL + NNW + Bagaż \\ \hline
+\cellcolor{pkcell}\textbf{UB3} & VIP All-Risk & 3 & 480 & PLN & Pełne + koszty rezygnacji i sporty wodne \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|l|l|c|l|l|c|c|}
+\hline
+\multicolumn{8}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{13. Tabela Klient (3NF - posiada opcjonalny klucz obcy Id\_ulgi)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_klienta} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} & \cellcolor{hdrgray}\textbf{PESEL} & \cellcolor{hdrgray}\textbf{Nr\_telefonu} & \cellcolor{hdrgray}\textbf{Miejsce\_zamieszkania} & \cellcolor{hdrgray}\textbf{Data\_urodzenia} & \cellcolor{fkhead}\textbf{Id\_ulgi} \\ \hline
+\cellcolor{pkcell}\textbf{KL1} & Anna & Kowalska & 98051201234 & +48600111222 & Warszawa, ul. Marszałkowska 10 & 1998-05-12 & \cellcolor{fkcell}U1 \\ \hline
+\cellcolor{pkcell}\textbf{KL2} & \cellcolor{zebrarow}Piotr & \cellcolor{zebrarow}Zieliński & \cellcolor{zebrarow}75032009876 & \cellcolor{zebrarow}+48501333444 & \cellcolor{zebrarow}Kraków, ul. Floriańska 15 & \cellcolor{zebrarow}1975-03-20 & \cellcolor{fkcell}U3 \\ \hline
+\cellcolor{pkcell}\textbf{KL3} & John & Smith & 88091401111 & +447700900077 & Londyn, Baker Street 221B & 1988-09-14 & \cellcolor{fkcell}U1 \\ \hline
+\cellcolor{pkcell}\textbf{KL4} & \cellcolor{zebrarow}Janusz & \cellcolor{zebrarow}Kamiński & \cellcolor{zebrarow}55110204567 & \cellcolor{zebrarow}+48604666777 & \cellcolor{zebrarow}Rzeszów, al. Cieplińskiego 4 & \cellcolor{zebrarow}1955-11-02 & \cellcolor{fkcell}U2 \\ \hline
+\end{tabular}
+}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.164\linewidth}|>{\raggedright\arraybackslash}p{0.210\linewidth}|>{\raggedright\arraybackslash}p{0.538\linewidth}|}
+\hline
+\multicolumn{3}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{14. Tabela Ulga (3NF - wydzielona z Klienta)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_ulgi} & \cellcolor{hdrgray}\textbf{Rodzaj} & \cellcolor{hdrgray}\textbf{Data\_ważności\_dokumentu} \\ \hline
+\cellcolor{pkcell}\textbf{U1} & Studencka & 2027-10-31 \\ \hline
+\cellcolor{pkcell}\textbf{U2} & \cellcolor{zebrarow}Seniora & \cellcolor{zebrarow}2030-01-01 \\ \hline
+\cellcolor{pkcell}\textbf{U3} & Rodzinna & 2028-12-31 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|l|l|c|l|l|c|c|l|}
+\hline
+\multicolumn{9}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{15. Tabela Pracownik (3NF - wydzielona z Rezerwacji)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_pracownika} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} & \cellcolor{hdrgray}\textbf{PESEL} & \cellcolor{hdrgray}\textbf{Nr\_telefonu} & \cellcolor{hdrgray}\textbf{Miejsce\_zamieszkania} & \cellcolor{hdrgray}\textbf{Data\_urodzenia} & \cellcolor{hdrgray}\textbf{Data\_zatrudnienia} & \cellcolor{hdrgray}\textbf{Typ\_pracownika} \\ \hline
+\cellcolor{pkcell}\textbf{P1} & Katarzyna & Nowak & 92041507890 & +48601100200 & Rzeszów, ul. Rejtana 20 & 1992-04-15 & 2021-03-01 & Specjalista ds. sprzedaży \\ \hline
+\cellcolor{pkcell}\textbf{P2} & \cellcolor{zebrarow}Michał & \cellcolor{zebrarow}Krawczyk & \cellcolor{zebrarow}89121003456 & \cellcolor{zebrarow}+48602300400 & \cellcolor{zebrarow}Rzeszów, ul. Dąbrowskiego 8 & \cellcolor{zebrarow}1989-12-10 & \cellcolor{zebrarow}2019-06-15 & \cellcolor{zebrarow}Konsultant wyjazdów objazdowych \\ \hline
+\cellcolor{pkcell}\textbf{P3} & Aleksandra & Sikora & 01220501122 & +48603500600 & Łańcut, ul. Rynek 3 & 2001-02-05 & 2026-01-10 & Młodszy doradca klienta \\ \hline
+\end{tabular}
+}
+\end{minipage}
+\par\vspace{4pt}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.232\linewidth}|>{\raggedright\arraybackslash}p{0.696\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{16. Tabela Szkolenie (3NF)}} \\ \hline
+\cellcolor{pkhead}\textbf{Id\_szkolenia} & \cellcolor{hdrgray}\textbf{Temat} \\ \hline
+\cellcolor{pkcell}\textbf{SZ1} & Obsługa systemów rezerwacyjnych GDS Amadeus \\ \hline
+\cellcolor{pkcell}\textbf{SZ2} & \cellcolor{zebrarow}Prawo turystyczne i RODO w biurze podróży \\ \hline
+\cellcolor{pkcell}\textbf{SZ3} & Standardy obsługi klienta VIP \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+\newpage
+\noindent\textbf{B. 11 tabel asocjacyjnych w \texttt{3NF} (rozbicie wszystkich związków $M:N$)}\par\smallskip
+
+\vspace{3pt}\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.386\linewidth}|>{\centering\arraybackslash}p{0.514\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A1. Oferta\_Wycieczka}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_oferty} & \cellcolor{fkhead}\textbf{Id\_wycieczki} \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}W1 \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}W2 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}W3 \\ \hline
+\cellcolor{fkcell}OF3 & \cellcolor{fkcell}W4 \\ \hline
+\cellcolor{fkcell}OF4 & \cellcolor{fkcell}W5 \\ \hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.284\linewidth}|>{\centering\arraybackslash}p{0.616\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A2. Wycieczka\_Transfer\_wycieczkowy}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_wycieczki} & \cellcolor{fkhead}\textbf{Id\_transferu\_wycieczkowego} \\ \hline
+\cellcolor{fkcell}W1 & \cellcolor{fkcell}TW1 \\ \hline
+\cellcolor{fkcell}W2 & \cellcolor{fkcell}TW1 \\ \hline
+\cellcolor{fkcell}W2 & \cellcolor{fkcell}TW2 \\ \hline
+\cellcolor{fkcell}W3 & \cellcolor{fkcell}TW3 \\ \hline
+\cellcolor{fkcell}W4 & \cellcolor{fkcell}TW4 \\ \hline
+\cellcolor{fkcell}W5 & \cellcolor{fkcell}TW5 \\ \hline
+\cellcolor{fkcell}W5 & \cellcolor{fkcell}TW6 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{5pt}
+\vspace{3pt}\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.238\linewidth}|>{\centering\arraybackslash}p{0.662\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A3. Oferta\_Transfer\_lotniskowy}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_oferty} & \cellcolor{fkhead}\textbf{Id\_transferu\_lotniskowego} \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}TL1 \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}TL2 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}TL3 \\ \hline
+\cellcolor{fkcell}OF3 & \cellcolor{fkcell}TL4 \\ \hline
+\cellcolor{fkcell}OF4 & \cellcolor{fkcell}TL5 \\ \hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.609\linewidth}|>{\centering\arraybackslash}p{0.291\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A4. Transfer\_naziemny\_Kierowca}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_transferu\_naziemnego} & \cellcolor{fkhead}\textbf{Id\_kierowcy} \\ \hline
+\cellcolor{fkcell}TN1 & \cellcolor{fkcell}K2 \\ \hline
+\cellcolor{fkcell}TN2 & \cellcolor{fkcell}K1 \\ \hline
+\cellcolor{fkcell}TN2 & \cellcolor{fkcell}K3 \\ \hline
+\cellcolor{fkcell}TN3 & \cellcolor{fkcell}K1 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{5pt}
+\vspace{3pt}\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.476\linewidth}|>{\centering\arraybackslash}p{0.424\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A5. Oferta\_Lot}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_oferty} & \cellcolor{fkhead}\textbf{Id\_lotu} \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}L1 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}L2 \\ \hline
+\cellcolor{fkcell}OF3 & \cellcolor{fkcell}L3 \\ \hline
+\cellcolor{fkcell}OF4 & \cellcolor{fkcell}L4 \\ \hline
+\cellcolor{fkcell}OF4 & \cellcolor{fkcell}L5 \\ \hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.222\linewidth}|>{\centering\arraybackslash}p{0.305\linewidth}|>{\centering\arraybackslash}p{0.333\linewidth}|}
+\hline
+\multicolumn{3}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A6. Lot\_Lotnisko (Wylot / Przylot)}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_lotu} & \cellcolor{fkhead}\textbf{Id\_lotniska} & \cellcolor{hdrgray}\textbf{Typ\_operacji} \\ \hline
+\cellcolor{fkcell}L1 & \cellcolor{fkcell}LOT1 & Wylot \\ \hline
+\cellcolor{fkcell}L1 & \cellcolor{fkcell}LOT2 & \cellcolor{zebrarow}Przylot \\ \hline
+\cellcolor{fkcell}L2 & \cellcolor{fkcell}LOT3 & Wylot \\ \hline
+\cellcolor{fkcell}L2 & \cellcolor{fkcell}LOT6 & \cellcolor{zebrarow}Przylot \\ \hline
+\cellcolor{fkcell}L3 & \cellcolor{fkcell}LOT3 & Wylot \\ \hline
+\cellcolor{fkcell}L3 & \cellcolor{fkcell}LOT4 & \cellcolor{zebrarow}Przylot \\ \hline
+\cellcolor{fkcell}L4 & \cellcolor{fkcell}LOT1 & Wylot \\ \hline
+\cellcolor{fkcell}L4 & \cellcolor{fkcell}LOT5 & \cellcolor{zebrarow}Przylot \\ \hline
+\cellcolor{fkcell}L5 & \cellcolor{fkcell}LOT5 & Wylot \\ \hline
+\cellcolor{fkcell}L5 & \cellcolor{fkcell}LOT1 & \cellcolor{zebrarow}Przylot \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{5pt}
+\vspace{3pt}\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.426\linewidth}|>{\centering\arraybackslash}p{0.474\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A7. Oferta\_Miejsce\_pobytu}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_oferty} & \cellcolor{fkhead}\textbf{Id\_miejsca} \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}M1 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}M2 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}M3 \\ \hline
+\cellcolor{fkcell}OF3 & \cellcolor{fkcell}M4 \\ \hline
+\cellcolor{fkcell}OF3 & \cellcolor{fkcell}M5 \\ \hline
+\cellcolor{fkcell}OF4 & \cellcolor{fkcell}M6 \\ \hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.426\linewidth}|>{\centering\arraybackslash}p{0.474\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A8. Oferta\_Nocleg}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_oferty} & \cellcolor{fkhead}\textbf{Id\_noclegu} \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}N1 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}N2 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}N3 \\ \hline
+\cellcolor{fkcell}OF3 & \cellcolor{fkcell}N4 \\ \hline
+\cellcolor{fkcell}OF4 & \cellcolor{fkcell}N5 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{5pt}
+\vspace{3pt}\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.391\linewidth}|>{\centering\arraybackslash}p{0.509\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A9. Klient\_Rezerwacja}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_klienta} & \cellcolor{fkhead}\textbf{Id\_rezerwacji} \\ \hline
+\cellcolor{fkcell}KL1 & \cellcolor{fkcell}R101 \\ \hline
+\cellcolor{fkcell}KL2 & \cellcolor{fkcell}R102 \\ \hline
+\cellcolor{fkcell}KL1 & \cellcolor{fkcell}R103 \\ \hline
+\cellcolor{fkcell}KL3 & \cellcolor{fkcell}R103 \\ \hline
+\cellcolor{fkcell}KL4 & \cellcolor{fkcell}R104 \\ \hline
+\cellcolor{fkcell}KL1 & \cellcolor{fkcell}R105 \\ \hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.432\linewidth}|>{\centering\arraybackslash}p{0.468\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A10. Szkolenie\_Pracownik}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_szkolenia} & \cellcolor{fkhead}\textbf{Id\_pracownika} \\ \hline
+\cellcolor{fkcell}SZ1 & \cellcolor{fkcell}P1 \\ \hline
+\cellcolor{fkcell}SZ2 & \cellcolor{fkcell}P1 \\ \hline
+\cellcolor{fkcell}SZ2 & \cellcolor{fkcell}P2 \\ \hline
+\cellcolor{fkcell}SZ3 & \cellcolor{fkcell}P2 \\ \hline
+\cellcolor{fkcell}SZ1 & \cellcolor{fkcell}P3 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{5pt}
+\vspace{3pt}\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.368\linewidth}|>{\centering\arraybackslash}p{0.532\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{A11. Pracownik\_Oferta}} \\ \hline
+\cellcolor{fkhead}\textbf{Id\_oferty} & \cellcolor{fkhead}\textbf{Id\_pracownika} \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}P1 \\ \hline
+\cellcolor{fkcell}OF1 & \cellcolor{fkcell}P3 \\ \hline
+\cellcolor{fkcell}OF2 & \cellcolor{fkcell}P3 \\ \hline
+\cellcolor{fkcell}OF3 & \cellcolor{fkcell}P1 \\ \hline
+\cellcolor{fkcell}OF4 & \cellcolor{fkcell}P2 \\ \hline
+\end{tabular}
+\end{minipage}
+\par\vspace{5pt}
+
+% ==============================================================================
+\subsection{Diagram relacyjnej bazy danych po normalizacji do 3NF}
+% ==============================================================================
+
+Zgodnie z wytycznymi projektu po przeprowadzeniu analizy zależności funkcyjnych zweryfikowano zgodność docelowego schematu relacyjnego (27 tabel w \texttt{3NF}) ze schematem uzyskanym z surowej transformacji diagramu ERD (Rys.~\ref{fig:model_relacyjny}). Ponieważ model konceptualny ERD został od początku zaprojektowany jako rozbity na 16 rozłącznych encji i 18 związków, już sama jego transformacja wygenerowała 27 tabel. Przeprowadzona następnie pełna normalizacja \texttt{0NF} $\rightarrow$ \texttt{1NF} $\rightarrow$ \texttt{2NF} $\rightarrow$ \texttt{3NF} (arkusz \texttt{Minimalizacja.xlsx}) potwierdziła spełnienie warunków trzeciej postaci normalnej (\texttt{3NF}) przez wszystkie 27 tabel -- bez konieczności wydzielania dodatkowych tabel.
+
+Jednocześnie analiza zależności w \texttt{2NF} i \texttt{3NF} ujawniła trzy konkretne braki w surowym schemacie wygenerowanym w narzędziu Oracle SQL Developer Data Modeler (Rys.~\ref{fig:model_relacyjny}): brak atrybutu \texttt{Typ\_operacji} w tabeli \texttt{Lot-Lotnisko} (wynikającego bezpośrednio z zależności $(\texttt{Id\_lotu}, \texttt{Id\_lotniska}) \rightarrow \texttt{Typ\_operacji}$ wyznaczonej na etapie \texttt{2NF}), niespójny typ kolumny \texttt{Pracownik.PESEL} (\texttt{VARCHAR2(11 CHAR)} zamiast stałego \texttt{CHAR(11)}) oraz błędnie oznaczoną obowiązkowość klucza obcego \texttt{Ubezpieczenie\_Id\_ubezpieczenia} w tabeli \texttt{Rezerwacja}. Zestawienie wszystkich trzech doprecyzowań przedstawia Tabela~\ref{tab:weryfikacja_3nf}.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.23\linewidth}|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.35\linewidth}|}
+\hline
+\multicolumn{3}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Podsumowanie weryfikacji schematu relacyjnego po normalizacji do 3NF}} \\ \hline
+\cellcolor{hdrgray}\textbf{Element schematu} & \cellcolor{hdrgray}\textbf{Stan przed weryfikacją (transformacja ERD)} & \cellcolor{hdrgray}\textbf{Stan docelowy po normalizacji do 3NF} \\ \hline
+Liczba tabel i kluczy obcych & 27 tabel (16 encji + 11 asocjacyjnych), 29 kluczy \texttt{FK} & Bez zmian: \textbf{27 tabel} w \texttt{3NF}, \textbf{29 kluczy \texttt{FK}} \\ \hline
+\rowcolor{zebrarow} Tabela \texttt{Lot\_Lotnisko} (\texttt{Lot-Lotnisko}) & Tylko para kluczy \texttt{(Lot\_Id\_lotu, Lotniska\_Id\_lotniska)} & Dodany obowiązkowy atrybut \texttt{Typ\_operacji} (\texttt{VARCHAR2(20 CHAR)}: \texttt{'Wylot'} / \texttt{'Przylot'}) zależny w pełni od całego klucza złożonego \\ \hline
+Kolumna \texttt{Pracownik.PESEL} & Typ \texttt{VARCHAR2(11 CHAR)} & Ujednolicony stały typ \texttt{CHAR(11)} (jak w \texttt{Klient} i \texttt{Kierowca}) \\ \hline
+\rowcolor{zebrarow} Związek \texttt{Ubezpieczenie -- Rezerwacja} & Klucz obcy oznaczony jako obowiązkowy & Opcjonalny klucz obcy \texttt{Ubezpieczenie\_Id\_ubezpieczenia} (\texttt{NULL}, gdy klient nie wykupuje ubezpieczenia) \\ \hline
+\end{tabular}
+\caption{Zestawienie zmian i doprecyzowań schematu relacyjnego wynikających z normalizacji do \texttt{3NF}.}
+\label{tab:weryfikacja_3nf}
+\end{table}
+
+\noindent Końcowy, zweryfikowany schemat relacyjny w \texttt{3NF} po naniesieniu powyższych poprawek -- w tej samej notacji Barkera/Oracle co na Rys.~\ref{fig:model_relacyjny} -- przedstawia Rys.~\ref{fig:model_relacyjny_po}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{"Diagram relacyjny po.png"}
+    \caption{Zweryfikowany schemat relacyjny bazy danych biura podróży po normalizacji do \texttt{3NF} (27 tabel, 29 kluczy obcych).}
+    \label{fig:model_relacyjny_po}
+\end{figure}
+
+
+% ==============================================================================
+\subsection{Propozycje operacji na danych (algebra relacyjna)}
+% ==============================================================================
+
+Dla zaprojektowanej bazy danych w \texttt{3NF} (27 tabel) przygotowano \textbf{12 kwerend} w notacji algebry relacyjnej, pokrywających kluczowe przypadki użycia klientów i pracowników (wyszukiwanie, łączenie relacji $1:N$ i $M:N$, operacje teoriomnogościowe oraz agregację). W zapisie zastosowano standardowe operatory:
+\begin{itemize}
+    \item $\sigma_{\text{warunek}}(R)$ -- selekcja wierszy spełniających warunek,
+    \item $\pi_{\text{kolumny}}(R)$ -- projekcja (wybór wskazanych kolumn),
+    \item $R \bowtie S$ -- złączenie naturalne ($R \bowtie_{\text{warunek}} S$ -- złączenie warunkowe),
+    \item $\rho_{\text{NowaNazwa}}(R)$ -- przemianowanie relacji lub jej atrybutów,
+    \item $\cup$ (suma zbiorów) oraz $\setminus$ (różnica zbiorów),
+    \item ${}_{G}\gamma_{F}(R)$ -- grupowanie względem kolumn $G$ z obliczeniem funkcji agregujących $F$ (\texttt{COUNT}, \texttt{SUM}, \texttt{AVG}, \texttt{MAX}).
+\end{itemize}
+
+\begin{enumerate}
+    \item \textbf{Kwerenda K1 (Selekcja i projekcja):} Wyświetlenie identyfikatorów, cen i harmonogramów ofert rozliczanych w walucie \texttt{PLN}, których cena nie przekracza 5000.
+    {\small
+    \[
+    \pi_{\texttt{Id\_oferty},\ \texttt{Cena},\ \texttt{Harmonogram}}\Big(\sigma_{\texttt{Waluta} = \text{'PLN'} \ \wedge\ \texttt{Cena} \le 5000}(\texttt{Oferta})\Big)
+    \]}
+
+    \item \textbf{Kwerenda K2 (Złączenie $1:N$ z selekcją):} Lista klientów (imię, nazwisko, PESEL) korzystających z ulgi typu \texttt{'Studencka'} wraz z datą ważności dokumentu.
+    {\small
+    \begin{multline*}
+    \pi_{\texttt{Imie},\ \texttt{Nazwisko},\ \texttt{PESEL},\ \texttt{Data\_ważności\_dokumentu}}\Big( \\
+    \texttt{Klient} \bowtie \sigma_{\texttt{Rodzaj} = \text{'Studencka'}}(\texttt{Ulga})\Big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K3 (Wielokrotne złączenie przez tabelę asocjacyjną):} Zestawienie wszystkich rezerwacji klientki Anny Kowalskiej wraz z numerem i datą rezerwacji, ceną oferty oraz nazwą wybranego ubezpieczenia.
+    {\footnotesize
+    \begin{multline*}
+    \pi_{\texttt{Numer\_rezerwacji},\ \texttt{Data\_rezerwacji},\ \texttt{Oferta.Cena},\ \texttt{Ubezpieczenie.Nazwa}}\Big( \\
+    \sigma_{\texttt{Imie}=\text{'Anna'} \wedge \texttt{Nazwisko}=\text{'Kowalska'}}(\texttt{Klient})
+    \bowtie \texttt{Klient\_Rezerwacja} \\
+    \bowtie \texttt{Rezerwacja} \bowtie \texttt{Oferta} \bowtie \texttt{Ubezpieczenie}\Big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K4 (Złączenie ofert z lokalizacją i noclegiem):} Wyszukanie ofert obejmujących pobyt w Grecji z noclegiem o standardzie \texttt{'5 gwiazdek'} (identyfikator oferty, miejscowość, nazwa hotelu i cena).
+    {\footnotesize
+    \begin{multline*}
+    \pi_{\texttt{Id\_oferty},\ \texttt{Miejscowość},\ \texttt{Nocleg.Nazwa},\ \texttt{Cena}}\Big( \\
+    \texttt{Oferta} \bowtie \texttt{Oferta\_Miejsce\_pobytu} \bowtie \sigma_{\texttt{Kraj}=\text{'Grecja'}}(\texttt{Miejsce\_pobytu}) \\
+    \bowtie \texttt{Oferta\_Nocleg} \bowtie \sigma_{\texttt{Standard}=\text{'5 gwiazdek'}}(\texttt{Nocleg})\Big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K5 (Różnica zbiorów -- antyzłączenie):} Wyznaczenie pracowników (identyfikator, imię, nazwisko), którzy nie ukończyli jeszcze żadnego szkolenia.
+    {\footnotesize
+    \begin{multline*}
+    \pi_{\texttt{Id\_pracownika},\ \texttt{Imie},\ \texttt{Nazwisko}}\Big(\texttt{Pracownik} \bowtie \\
+    \big(\pi_{\texttt{Id\_pracownika}}(\texttt{Pracownik}) \setminus \pi_{\texttt{Id\_pracownika}}(\texttt{Szkolenie\_Pracownik})\big)\Big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K6 (Różnica zbiorów -- oferty bez rezerwacji):} Wskazanie ofert (identyfikator, cena, harmonogram), na które nie złożono jeszcze żadnej rezerwacji.
+    {\footnotesize
+    \begin{multline*}
+    \pi_{\texttt{Id\_oferty},\ \texttt{Cena},\ \texttt{Harmonogram}}\Big(\texttt{Oferta} \bowtie \\
+    \big(\pi_{\texttt{Id\_oferty}}(\texttt{Oferta}) \setminus \pi_{\texttt{Id\_oferty}}(\texttt{Rezerwacja})\big)\Big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K7 (Przemianowanie $\rho$ i samozłączenie tabeli asocjacyjnej):} Zestawienie wszystkich lotów wraz z nazwą samolotu, datą odlotu oraz nazwami lotniska wylotu i lotniska przylotu.
+    {\footnotesize
+    \begin{align*}
+    W &\leftarrow \rho_{W(\texttt{Id\_lotu},\ \texttt{Lotn\_wylotu})}\Big(\pi_{\texttt{Id\_lotu},\ \texttt{Nazwa}}\big(\sigma_{\texttt{Typ\_operacji}=\text{'Wylot'}}(\texttt{Lot\_Lotnisko}) \bowtie \texttt{Lotniska}\big)\Big) \\
+    P &\leftarrow \rho_{P(\texttt{Id\_lotu},\ \texttt{Lotn\_przylotu})}\Big(\pi_{\texttt{Id\_lotu},\ \texttt{Nazwa}}\big(\sigma_{\texttt{Typ\_operacji}=\text{'Przylot'}}(\texttt{Lot\_Lotnisko}) \bowtie \texttt{Lotniska}\big)\Big) \\
+    \text{Wynik} &= \pi_{\texttt{Id\_lotu},\ \texttt{Nazwa\_samolotu},\ \texttt{Data\_odlotu},\ \texttt{Lotn\_wylotu},\ \texttt{Lotn\_przylotu}}\big(\texttt{Lot} \bowtie W \bowtie P\big)
+    \end{align*}}
+
+    \item \textbf{Kwerenda K8 (Łańcuch relacji wycieczek i kierowców):} Lista wycieczek rodzaju \texttt{'Morska'} wraz z nazwą jednostki transferu wycieczkowego oraz imieniem i nazwiskiem odpowiedzialnego kierowcy.
+    {\footnotesize
+    \begin{multline*}
+    \pi_{\texttt{Nazwa\_wycieczki},\ \texttt{Transfer\_wycieczkowy.Nazwa},\ \texttt{Imie},\ \texttt{Nazwisko}}\Big( \\
+    \sigma_{\texttt{Wycieczka.Rodzaj}=\text{'Morska'}}(\texttt{Wycieczka}) \bowtie \texttt{Wycieczka\_Transfer\_wycieczkowy} \\
+    \bowtie \texttt{Transfer\_wycieczkowy} \bowtie \texttt{Kierowca}\Big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K9 (Suma zbiorów $\cup$):} Wykaz kierowców (identyfikator, imię, nazwisko), którzy obsługują transfer lotniskowy \textbf{lub} transfer naziemny.
+    {\small
+    \begin{multline*}
+    \pi_{\texttt{Id\_kierowcy},\ \texttt{Imie},\ \texttt{Nazwisko}}\big(\texttt{Kierowca} \bowtie \texttt{Transfer\_lotniskowy}\big) \\
+    \cup\ \pi_{\texttt{Id\_kierowcy},\ \texttt{Imie},\ \texttt{Nazwisko}}\big(\texttt{Kierowca} \bowtie \texttt{Transfer\_naziemny\_Kierowca}\big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K10 (Agregacja -- popularność ofert):} Obliczenie dla każdej oferty liczby złożonych rezerwacji oraz łącznej liczby zarezerwowanych osób.
+    {\small
+    \[
+    {}_{\texttt{Id\_oferty}}\gamma_{\texttt{COUNT}(\texttt{Id\_rezerwacji}) \rightarrow \texttt{Liczba\_rez},\ \texttt{SUM}(\texttt{Liczba\_osób}) \rightarrow \texttt{Suma\_osób}}(\texttt{Rezerwacja})
+    \]}
+
+    \item \textbf{Kwerenda K11 (Agregacja z filtrowaniem po grupowaniu i złączeniem):} Wskazanie pracowników (imię, nazwisko, typ pracownika), którzy obsłużyli więcej niż jedną rezerwację.
+    {\footnotesize
+    \begin{multline*}
+    \pi_{\texttt{Imie},\ \texttt{Nazwisko},\ \texttt{Typ\_pracownika},\ \texttt{Liczba\_rez}}\Big(\texttt{Pracownik} \bowtie \\
+    \sigma_{\texttt{Liczba\_rez} > 1}\big({}_{\texttt{Id\_pracownika}}\gamma_{\texttt{COUNT}(\texttt{Id\_rezerwacji}) \rightarrow \texttt{Liczba\_rez}}(\texttt{Rezerwacja})\big)\Big)
+    \end{multline*}}
+
+    \item \textbf{Kwerenda K12 (Agregacja po relacji $M:N$):} Obliczenie średniej oraz maksymalnej ceny oferty dla każdego kraju dostępnego w katalogu miejsc pobytu.
+    {\footnotesize
+    \begin{multline*}
+    {}_{\texttt{Kraj}}\gamma_{\texttt{AVG}(\texttt{Cena}) \rightarrow \texttt{Średnia\_cena},\ \texttt{MAX}(\texttt{Cena}) \rightarrow \texttt{Maks\_cena}}\Big( \\
+    \texttt{Oferta} \bowtie \texttt{Oferta\_Miejsce\_pobytu} \bowtie \texttt{Miejsce\_pobytu}\Big)
+    \end{multline*}}
+\end{enumerate}
+
+% ==============================================================================
+\subsection{Analiza zaawansowanych mechanizmów -- zakleszczenia i izolacja transakcji}
+% ==============================================================================
+
+W systemie biura podróży wielu pracowników i klientów może równocześnie modyfikować te same dane (np. aktualizować ceny ofert lub modyfikować rezerwacje). Poniżej przedstawiono przykładowy scenariusz powstawania zakleszczenia (\textit{deadlock}), sposób jego wykrywania przez SZBD Oracle oraz zasady zapobiegania.
+
+\subsubsection{Scenariusz zakleszczenia (\textit{deadlock}) na tabeli \texttt{Oferta}}
+
+Załóżmy, że dwóch pracowników uruchamia równolegle dwie transakcje aktualizujące ceny dwóch popularnych ofert (\texttt{OF1} -- Rodos oraz \texttt{OF2} -- Praga i Wiedeń) w odwrotnej kolejności (Tabela~\ref{tab:deadlock}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{c >{\raggedright\arraybackslash}p{0.42\linewidth} >{\raggedright\arraybackslash}p{0.42\linewidth}}
+\toprule
+\textbf{Krok} & \textbf{Transakcja $T_1$ (Sesja 1)} & \textbf{Transakcja $T_2$ (Sesja 2)} \\
+\midrule
+1 & \texttt{UPDATE Oferta SET Cena = 4350 WHERE Id\_oferty = 1;} \newline \textit{(uzyskuje blokadę wyłączną na wierszu \texttt{OF1})} & \texttt{UPDATE Oferta SET Cena = 2750 WHERE Id\_oferty = 2;} \newline \textit{(uzyskuje blokadę wyłączną na wierszu \texttt{OF2})} \\
+\midrule
+2 & \texttt{UPDATE Oferta SET Cena = 2700 WHERE Id\_oferty = 2;} \newline \textit{(czeka na zwolnienie blokady \texttt{OF2} przez $T_2$)} & -- \\
+\midrule
+3 & \textit{(nadal oczekuje na $T_2$)} & \texttt{UPDATE Oferta SET Cena = 4400 WHERE Id\_oferty = 1;} \newline \textit{(czeka na zwolnienie blokady \texttt{OF1} przez $T_1$ $\rightarrow$ \textbf{cykl})} \\
+\midrule
+4 & \textit{Nadal posiada blokadę \texttt{OF1}} & \textbf{Oracle wykrywa cykl w grafie oczekiwań} ($T_1 \rightarrow T_2 \rightarrow T_1$) i przerywa instrukcję z błędem \texttt{ORA-00060: deadlock detected}. \\
+\bottomrule
+\end{tabular}
+\caption{Przykładowy scenariusz powstania zakleszczenia (\textit{deadlock}) w bazie danych biura podróży.}
+\label{tab:deadlock}
+\end{table}
+
+\newpage
+\noindent\textbf{Wykrywanie, rozwiązywanie i zapobieganie zakleszczeniom:}
+\begin{itemize}
+    \item \textbf{Wykrywanie i rozwiązywanie w Oracle:} System Oracle utrzymuje wewnętrzny \textit{graf oczekiwań} (\textit{wait-for graph}) i po wykryciu cyklu (zazwyczaj po ok. 3 sekundach) wycofuje pojedynczą instrukcję jednej z transakcji, zwracając błąd \texttt{ORA-00060}. Aplikacja powinna przechwycić ten błąd, wycofać przerwaną transakcję (\texttt{ROLLBACK}) i ponowić ją po krótkim czasie.
+    \item \textbf{Zapobieganie:} Najskuteczniejszą metodą unikania zakleszczeń w aplikacji biura podróży jest wymuszenie \textbf{stałej kolejności blokowania zasobów} (np. zawsze według rosnącego \texttt{Id\_oferty}), utrzymywanie krótkiego czasu trwania transakcji (nieprzetrzymywanie otwartej transakcji podczas oczekiwania na decyzję użytkownika w interfejsie) oraz stosowanie indeksów na kluczach obcych (w Oracle brak indeksu na kolumnie \texttt{FK} w tabeli podrzędnej może powodować blokowanie całej tabeli przy modyfikacji lub usuwaniu rekordu nadrzędnego).
+\end{itemize}
+
+\subsubsection{Poziomy izolacji transakcji i spójność danych}
+
+Domyślnym poziomem izolacji w Oracle Database jest \textbf{\texttt{READ COMMITTED}} realizowany w oparciu o mechanizm wielowersyjności (\textit{MVCC -- Multi-Version Concurrency Control}):
+\begin{itemize}
+    \item Wyeliminowano całkowicie zjawisko \textbf{brudnego odczytu} (\textit{dirty read}) -- klient przeglądający katalog nigdy nie zobaczy niezatwierdzonej zmiany ceny oferty, a operacje odczytu nie blokują zapisów i odwrotnie.
+    \item Dla krytycznych operacji raportowych (np. rozliczenia finansowe na koniec dnia) lub transakcji wymagających pełnej powtarzalności odczytów w obrębie jednej sesji Oracle udostępnia poziom \textbf{\texttt{SERIALIZABLE}} (eliminujący odczyt niepowtarzalny oraz zjawisko fantomów; przy konflikcie zapisu zgłaszany jest błąd \texttt{ORA-08177}).
+\end{itemize}
+
+\end{document}

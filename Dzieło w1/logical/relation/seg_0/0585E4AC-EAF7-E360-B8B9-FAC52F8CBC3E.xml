@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Rezerwacja- ubezpiecznie" directorySegmentName="seg_0" id="0585E4AC-EAF7-E360-B8B9-FAC52F8CBC3E">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 10:07:58 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<targetPk>D49365C6-986A-EA3F-09CB-52244F3FB6C0</targetPk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>657C7496-DF7A-3D6C-1BC8-2DF66A589FEC</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>B8C3FD22-B26B-8315-0667-5033AC9B81D3</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

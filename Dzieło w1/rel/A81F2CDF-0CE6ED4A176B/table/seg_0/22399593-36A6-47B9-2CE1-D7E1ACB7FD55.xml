@@ -1,0 +1,95 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="22399593-36A6-47B9-2CE1-D7E1ACB7FD55" name="Lot">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>34CF63FC-F254-584C-0E60-3230CD2AF640</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id_lotu" id="FE7D14DA-C1CB-F671-920E-1AF243B0832F">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>2ACFB618-B05C-1CCD-A882-2C75852ED290</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nazwa_samolotu" id="8FB34875-488D-CB36-E81D-F13A3F6D5EF3">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>F413813F-63FB-8CDF-1928-C4A13F23D004</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Rodzaj_samolotu" id="09F22D08-9D25-BA4B-8069-CD3F96120477">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>F368A2B1-5383-E4C2-7FF2-044421FE21AC</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Data_odlotu" id="700D83D5-F204-2C22-DC84-4682A4BE4987">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>30B897CF-9E03-608E-B31B-D8BC84466E75</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Data_przylotu" id="66C01EFD-4A70-7C29-9B80-B74C07B2EB8D">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>1DF02F53-894B-1EA1-5BCE-5D2D711D5B04</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Klasa" id="83B79FCD-893A-A4B4-51E2-21A02687105D">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>D1F2BB9A-E9BA-6DE4-B5DE-BCEE93E9EB62</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="33A8DD0D-7261-9009-1491-60278B745834" name="Lot_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>B6E63C54-3825-C43A-4BE1-872A18662C78</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FE7D14DA-C1CB-F671-920E-1AF243B0832F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

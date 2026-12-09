@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D4DE4847-4F68-DB7E-6A3E-6B5820F75F4A" name="T_naziemny_kierowca">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<ordsAlias>relation_19</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id_transferu_naziemnego" id="7DA0653B-755C-0550-9813-B7D4A3F331D5">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="8A90FA60-A818-2755-0E5A-590A7CFCA8D3" referredColumn="2A866953-A333-C7AA-FC4F-F7B4093E3563"/>
+</associations>
+</Column>
+<Column name="Kierowca_Id_kierowcy" id="E92B104A-0DF6-8DA8-C61E-2C154C30EA9E">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="90EFC666-A11D-42E3-ED6B-539C80438939" referredColumn="FD38B06D-9180-64D8-F2E0-8191C57BE8A8"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="56C30914-ECB7-D637-9ABE-9D34FD1ABBA1" name="Relation_19_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7DA0653B-755C-0550-9813-B7D4A3F331D5"/>
+<colUsage columnID="E92B104A-0DF6-8DA8-C61E-2C154C30EA9E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BC333B44-BA07-9081-DBAD-CDB9AF8E0F28" name="Relation_19_Trans_naz_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>4B2C2690-1325-EB18-FB82-993430FF3746</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7DA0653B-755C-0550-9813-B7D4A3F331D5"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="4C4B029B-BE28-323C-2600-73DDCCE465D9" name="Relation_19_Kierowca_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>4B2C2690-1325-EB18-FB82-993430FF3746</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E92B104A-0DF6-8DA8-C61E-2C154C30EA9E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

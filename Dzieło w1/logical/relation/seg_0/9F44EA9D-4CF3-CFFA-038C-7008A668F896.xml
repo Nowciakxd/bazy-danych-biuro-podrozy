@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Oferta-miejsce_pobytu" directorySegmentName="seg_0" id="9F44EA9D-4CF3-CFFA-038C-7008A668F896">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 10:11:11 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>16C07018-EB2B-6BC4-18BB-3BB60B527EDA</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>F90F4AE6-AA82-6350-ADBE-9367A368DB10</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

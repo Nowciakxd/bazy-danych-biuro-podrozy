@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0B169129-F1EE-DA57-E8A8-D8B14BFFC91A" name="Oferta-lot">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Oferta_Id_oferty" id="663A313E-14F2-7B2F-6D54-633E951CF017">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="BCCCDDE5-0E74-03F2-F606-E5E14D154D77" referredColumn="145A9E6C-811A-ED64-23EE-73016DD6412C"/>
+</associations>
+</Column>
+<Column name="Lot_Id_lotu" id="E97440D6-E161-6062-12C8-16AE082518F3">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="14557D93-534E-2706-1DB2-516442C9C08E" referredColumn="FE7D14DA-C1CB-F671-920E-1AF243B0832F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D0A861D1-C3BD-B180-7FE1-E1C1FAC08F63" name="Oferta-lot_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="663A313E-14F2-7B2F-6D54-633E951CF017"/>
+<colUsage columnID="E97440D6-E161-6062-12C8-16AE082518F3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="385E21F2-3552-5B3A-1764-8B12FA92A57B" name="Oferta-lot_Oferta_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>903A641A-A82D-D01D-9924-982B80132A1F</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="663A313E-14F2-7B2F-6D54-633E951CF017"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3112C646-4EDD-51EA-8EA7-FEC2201BA312" name="Oferta-lot_Lot_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>903A641A-A82D-D01D-9924-982B80132A1F</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E97440D6-E161-6062-12C8-16AE082518F3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="412B89FD-A3BF-3A75-C407-FA3CDFCBD654" name="Oferta_wycieczka">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<ordsAlias>relation_17</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Oferta_Id_oferty" id="CFFEFED3-A94A-3A5A-C46D-F2E6955BFD5E">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="3BBED5C9-4F40-408E-5038-8D50D799B802" referredColumn="145A9E6C-811A-ED64-23EE-73016DD6412C"/>
+</associations>
+</Column>
+<Column name="Wycieczka_Id_wycieczki" id="9CB39378-6D61-446A-77B0-087696B46E45">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9A80A189-AD29-8345-9BF2-924B0F6AD4B8" referredColumn="F843E554-D495-DC66-868C-8E21BC0111C5"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A561F338-2119-3551-6ADA-89B73DBF1D48" name="Relation_17_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CFFEFED3-A94A-3A5A-C46D-F2E6955BFD5E"/>
+<colUsage columnID="9CB39378-6D61-446A-77B0-087696B46E45"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="30C8AE09-2AD7-D0B5-8CF3-B43D67D4C36B" name="Relation_17_Oferta_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>878E7EAE-AB42-875C-BD9D-AD8BFE3E6965</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CFFEFED3-A94A-3A5A-C46D-F2E6955BFD5E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E599B547-D2BF-AE96-9754-4EA654CBF72D" name="Relation_17_Wycieczka_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>878E7EAE-AB42-875C-BD9D-AD8BFE3E6965</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9CB39378-6D61-446A-77B0-087696B46E45"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,77 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="7634B487-4734-3E9F-FD4A-80E26EB69D12" name="Oferta-Transfer_lotniskowy">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<ordsAlias>ofertatransferlotniskowy</ordsAlias>
+<adequatelyNormalized>YES</adequatelyNormalized>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Oferta_Id_oferty" id="6037FC8F-568B-104F-18BF-AE51F2C0AFBE">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="D0DA3032-3A4F-B0F9-939B-7DC2811887DC" referredColumn="145A9E6C-811A-ED64-23EE-73016DD6412C"/>
+</associations>
+</Column>
+<Column name="Id_transferu_lotniskowego" id="77BA1E76-A99B-769C-0E45-9B6A3D696792">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="D7311A88-950C-3964-904C-D002DE70E256" referredColumn="DABF945D-844E-5FED-DE8B-7297B85CD5CB"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="5F1D87B2-97AF-71AC-33E5-68B5268F8762" name="Oferta-Transfer_lotniskowy_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6037FC8F-568B-104F-18BF-AE51F2C0AFBE"/>
+<colUsage columnID="77BA1E76-A99B-769C-0E45-9B6A3D696792"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A5A0F9CB-5432-FF4D-C3ED-765E8579C885" name="Oferta_Trans_lotn_Oferta_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>91206298-1E69-8061-0E14-373B640FB22E</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6037FC8F-568B-104F-18BF-AE51F2C0AFBE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C99D5790-AF72-D327-1C95-2357F70D704F" name="Oferta_TL_Transfer_lotn_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>91206298-1E69-8061-0E14-373B640FB22E</generatorID>
+<ownerDesignName>Dzieło w1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="77BA1E76-A99B-769C-0E45-9B6A3D696792"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

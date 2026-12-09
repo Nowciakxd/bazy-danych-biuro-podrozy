@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="ED31DD2A-6EDD-147A-6F9C-A778F3282339" containerWithKeyObject="1F18BCA9-A6E2-8FEA-E08C-B71B8589D5E6" localFKIndex="0F71F478-C3B0-946F-1287-FD83BD02EB01" name="Transfer_lotn_Kierowca_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>0BBFFE02-C2CA-D9EE-6B3F-D6E910026BD4</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Kierowca</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>91131184-7203-97CF-A195-52A2C6D63747</referredTableID>
+<keyObject>2D6346E8-42A0-7713-4742-85C2BA99F7B1</keyObject>
+<referredKeyID>2D6346E8-42A0-7713-4742-85C2BA99F7B1</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id_kierowcy</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

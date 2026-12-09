@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="9A80A189-AD29-8345-9BF2-924B0F6AD4B8" containerWithKeyObject="412B89FD-A3BF-3A75-C407-FA3CDFCBD654" localFKIndex="E599B547-D2BF-AE96-9754-4EA654CBF72D" name="Relation_17_Wycieczka_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>878E7EAE-AB42-875C-BD9D-AD8BFE3E6965</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Wycieczka</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>CAFFC6C4-F074-ECEB-28AE-B5CD333D849F</referredTableID>
+<keyObject>C3848993-6158-8AC3-31A6-904F7ED97248</keyObject>
+<referredKeyID>C3848993-6158-8AC3-31A6-904F7ED97248</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id_wycieczki</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

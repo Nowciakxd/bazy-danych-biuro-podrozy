@@ -1,0 +1,135 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6BCAAFE7-6E9B-5AF0-2260-40B5D8FF7053" name="Klient">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>C81835D6-2113-6FD6-ACE6-B8BC5C04A51F</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id_klienta" id="DF5675E0-90FD-C49A-992A-10C5BC4B62C7">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>BEEF7971-1576-FC14-EB93-E187E178DFE3</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Imie" id="9A075817-66BF-9DC2-6482-5B0445CAC6E0">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>B35412BF-6D4B-45D2-005E-E83D943056B1</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nazwisko" id="5A91D885-7D88-5996-B134-AD3E4BE97D11">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>1BB37811-A140-0E8C-544D-803EF715FA9D</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PESEL" id="C01E3B94-A98F-FCA7-A46C-099982832DE2">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>6CB6DA9F-1860-DA3F-58FB-7635CD6108A7</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>11 CHAR</dataTypeSize>
+<ownDataTypeParameters>11 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nr_telefonu" id="7A35ECCA-1B83-1435-AF2B-61CA4C6F819A">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>2DE16E0F-02EF-D56E-1083-CA1F16C4FD03</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Miejsce_zamieszkania" id="435CF7D5-0C9A-08B7-E8FA-13151FA81A96">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>5ADBA686-8DB9-87A3-E619-685AEEF5BC0B</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Data_urodzenia" id="A4F045A0-641D-020A-7B3B-BE43B412CF9F">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>04D4F80D-F818-D685-C89C-959F81A73FA8</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Ulga_Id_ulgi" id="A922AB24-6CCE-0F54-9CA1-53B7D9978B80">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>B5B308E3-8B47-F0A5-A339-9A006D29DA02</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="546D55C5-1E29-86CD-F713-C528BD97179C" referredColumn="B8FF19AD-B03A-FD77-7C4E-1B1FB5370BC3"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="9F294667-2819-4E41-E9C7-A52962D303C2" name="Klient_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>B76B970D-DB25-0BFB-4304-6635EBDCE777</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DF5675E0-90FD-C49A-992A-10C5BC4B62C7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FCC7FF90-0882-1CEC-0F51-75BB35C437BA" name="Klient_Ulga_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>5A4BDBFD-0E16-F211-C24D-D319289571CC</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A922AB24-6CCE-0F54-9CA1-53B7D9978B80"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

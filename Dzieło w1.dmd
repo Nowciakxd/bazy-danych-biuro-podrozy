@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="Dzieło_poprawione" id="9AFDC157-E547-24FB-5D1F-98C76A831B43" version="3.5">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 09:28:23 UTC</createdTime>
+<ownerDesignName>Dzieło </ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>9AFDC157-E547-24FB-5D1F-98C76A831B43</designId>
+</OSDM_Design>

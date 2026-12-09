@@ -1,0 +1,86 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="FD5B76A2-1F2C-D5EB-5ED9-DE90381E42B2" name="Lot-Lotnisko">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Lot_Id_lotu" id="0F2F235A-9DAD-FFF3-ADA1-0DA845BB2A0D">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="26FFFF36-8469-80D6-4D31-A30B2A5166C6" referredColumn="FE7D14DA-C1CB-F671-920E-1AF243B0832F"/>
+</associations>
+</Column>
+<Column name="Lotniska_Id_lotniska" id="D803C9BF-AE5A-56B6-82FA-28A7E59439D9">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FDD8E33D-077B-B7C8-4EAB-1194F9DD3999" referredColumn="21C47724-4A87-8D53-B3A7-887CDA1B142A"/>
+</associations>
+</Column>
+<Column name="Typ_operacji" id="E1A47B92-8C3D-4F10-A9B5-72D1C6E83F41">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-09 20:55:00 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 CHAR</dataTypeSize>
+<ownDataTypeParameters>20 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="5FC84C72-FBC1-7A92-D6EA-BFA8484DF9BC" name="Lot-Lotnisko_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0F2F235A-9DAD-FFF3-ADA1-0DA845BB2A0D"/>
+<colUsage columnID="D803C9BF-AE5A-56B6-82FA-28A7E59439D9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9EE4E3DA-800B-F297-1EF0-7F0E5B944BA2" name="Lot-Lotnisko_Lot_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>450EBB67-1997-E832-FCB2-37E5C3BE542D</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0F2F235A-9DAD-FFF3-ADA1-0DA845BB2A0D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E83893FD-79C9-E087-5571-50DDDA2F2682" name="Lot-Lotnisko_Lotniska_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>450EBB67-1997-E832-FCB2-37E5C3BE542D</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D803C9BF-AE5A-56B6-82FA-28A7E59439D9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

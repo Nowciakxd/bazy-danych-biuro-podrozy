@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="A8E1863A-E98C-D37D-F319-BC571809F790" containerWithKeyObject="A26EC27C-E781-F21A-7887-E415C3B5C330" localFKIndex="E4EEF192-52B7-66BF-6D15-FF7270F623D2" name="Relation_18_Trans_wyc_FK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:35 UTC</createdTime>
+<generatorID>3483FE3F-6DE6-0093-CEA2-4BE61DC60460</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<referredTableLongName>Transfer_wycieczkowy</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>CF1A7C7D-CD68-B998-0F7D-3601247B5842</referredTableID>
+<keyObject>02FEE522-186D-25C8-14FB-362813A4851C</keyObject>
+<referredKeyID>02FEE522-186D-25C8-14FB-362813A4851C</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id_transferu_wycieczkowego</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

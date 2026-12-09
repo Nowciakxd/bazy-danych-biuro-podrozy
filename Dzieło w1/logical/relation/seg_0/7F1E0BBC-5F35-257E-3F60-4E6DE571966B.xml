@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Klient-Rezerwacja" directorySegmentName="seg_0" id="7F1E0BBC-5F35-257E-3F60-4E6DE571966B">
+<createdBy>Maciek</createdBy>
+<createdTime>2026-11-03 10:04:56 UTC</createdTime>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<engineerTo>
+<item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
+</engineerTo>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>C81835D6-2113-6FD6-ACE6-B8BC5C04A51F</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>657C7496-DF7A-3D6C-1BC8-2DF66A589FEC</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

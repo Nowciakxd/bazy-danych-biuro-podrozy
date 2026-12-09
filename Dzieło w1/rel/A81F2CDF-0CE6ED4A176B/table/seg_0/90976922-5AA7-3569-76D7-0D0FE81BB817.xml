@@ -1,0 +1,72 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="90976922-5AA7-3569-76D7-0D0FE81BB817" name="Lotniska">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>76938B26-C6AF-7F33-4785-086D556628CD</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id_lotniska" id="21C47724-4A87-8D53-B3A7-887CDA1B142A">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>A52DD11F-EB0F-C40A-A947-C27DD78EEF9D</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nazwa" id="C0684080-0209-08A8-BBE1-B35EA8EF8D54">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>B61248B2-DAF4-D59F-2B06-BD2F6CC9E806</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Adres" id="6E7BAF2C-D021-84F7-8A74-94BCA69E5370">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>EF4D01C2-E91B-6004-530C-B248AF3F702F</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255 CHAR</dataTypeSize>
+<ownDataTypeParameters>255 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Numer" id="6265B2E8-496D-35FB-999C-4DF1409B8BB5">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>2BC2E138-4232-21EB-3BAA-F55FAC725EC1</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BFEB4B15-AAAB-BAA6-D61C-785F282A91F5" name="Lotniska_PK">
+<createdBy>Kacper Nowak</createdBy>
+<createdTime>2026-12-04 08:06:34 UTC</createdTime>
+<generatorID>85FF8A64-EE18-A8ED-4B11-B469C39AD239</generatorID>
+<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="21C47724-4A87-8D53-B3A7-887CDA1B142A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
