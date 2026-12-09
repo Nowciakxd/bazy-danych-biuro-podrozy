@@ -24,10 +24,10 @@ Projekt relacyjnej bazy danych wspomagającej obsługę biura podróży realizow
 | `Rozszerzona_wersja_projektu_umlet.uxf` | Diagram przypadków użycia (UMLet) |
 | `Diagram_hierarchi_procesów.uxf` | Diagram hierarchii procesów (UMLet) |
 | `Pierwszy_projekt_umleta.uxf` | Wstępny diagram UMLet (wersja archiwalna) |
-| `Diagram logiczny.png`, `Diagram relacyjny po.png`, `Diagram hierarchi procesów.png`, `Diagram którego nazwy zawsze nie pamiętam.png` | Wyeksportowane diagramy do dokumentacji |
-| `main_v4.tex` + `Dokumentacja_v4_podglad.pdf` | Aktualny kod dokumentacji LaTeX (uproszczony język, pełne Części I i II) + podgląd PDF |
-| `main_v3.tex` + `Dokumentacja_v3_podglad.pdf` | Wcześniejsza pełna wersja dokumentacji (Części I i II) |
-| `main_v2.tex` + `Dokumentacja_v2_podglad.pdf` | Wersja dokumentacji zakończona na etapie normalizacji (`I.1–II.4`) |
+| `Zdjęcia w overleaf/` | Wyeksportowane diagramy PNG do Overleaf (`Diagram przypadków użycia.png`, `Diagram hierarchi procesów.png`, `Diagram logiczny.png`, `Diagram relacyjny.png`, `Diagram relacyjny po.png`) |
+| `main_v4.tex` | Aktualny kod dokumentacji LaTeX (uproszczony język, pełne Części I i II) |
+| `main_v3.tex` | Wcześniejsza pełna wersja dokumentacji (Części I i II) |
+| `main_v2.tex` | Wersja dokumentacji zakończona na etapie normalizacji (`I.1–II.4`) |
 
 ## Szybka ściągawka pracy z Git (dla zespołu)
 ```bash
