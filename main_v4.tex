@@ -93,7 +93,7 @@ System bazy danych obsługuje dwie główne grupy użytkowników o odmiennych up
 \textbf{Klient (ogólny)} & Odczyt katalogu ofert & Przeglądanie dostępnych ofert, wgląd w szczegóły wybranej oferty (harmonogram, atrakcje, nocleg, miejsce pobytu, transport) oraz oznaczanie ofert jako ulubione. \\ \hline
 \textbf{Klient niezarejestrowany} & Odczyt ofert + utworzenie własnego konta & Dziedziczy wszystkie uprawnienia klienta ogólnego; dodatkowo ma możliwość rejestracji w systemie w celu utworzenia rekordu klienta. \\ \hline
 \textbf{Klient zarejestrowany} & Odczyt ofert + zapis/modyfikacja własnych rezerwacji & Wymaga uwierzytelnienia (logowania) przed operacjami transakcyjnymi. Składa nowe rezerwacje (z wymaganym potwierdzeniem rezerwacji) oraz anuluje istniejące rezerwacje (z wymaganym potwierdzeniem rezygnacji). \\ \hline
-\textbf{Pracownik} & Pełny dostęp administracyjno-operacyjny (CRUD) & Zarządzanie ofertami (tworzenie, edycja, usuwanie, sprawdzanie dostępności, potwierdzanie operacji) wraz ze wszystkimi składowymi: lotami, transferami (naziemnym, lotniskowym, wycieczkowym), miejscami pobytu, noclegami i wycieczkami. Zarządzanie rezerwacjami (przeglądanie, edycja, usuwanie, potwierdzanie operacji) oraz ich realizacja, w tym pozyskiwanie danych kontaktowych obiektów noclegowych. \\ \hline
+\textbf{Pracownik} & Pełny dostęp administracyjno-operacyjny (CRUD) & Zarządzanie ofertami (tworzenie, edycja, usuwanie, sprawdzanie dostępności, potwierdzanie operacji) wraz z edycją ich składowych (lotu, transferu, miejsca pobytu, noclegu, wycieczki), a także niezależne zarządzanie wycieczkami oraz transferami (lotami i transferami naziemnymi, lotniskowymi, wycieczkowymi). Zarządzanie rezerwacjami (edycja, usuwanie, potwierdzanie operacji) oraz ich realizacja (przeglądanie rezerwacji i kontakt z obiektem noclegowym). \\ \hline
 \end{tabular}
 \caption{Związek poszczególnych ról użytkowników z bazą danych.}
 \label{tab:wymagania_uzytkownika}
@@ -109,31 +109,31 @@ System bazy danych obsługuje dwie główne grupy użytkowników o odmiennych up
 
 \subsection{Scenariusze użycia oraz diagram przypadków użycia UML}
 
-Na podstawie opisanych wyżej ról przygotowaliśmy cztery główne scenariusze użycia, które pokazują typową pracę z systemem biura podróży, oraz odpowiadający im diagram przypadków użycia UML (Rys.~\ref{fig:use_case}).
+Na podstawie opisanych wyżej ról przygotowaliśmy cztery główne scenariusze użycia oraz diagram przypadków użycia UML podzielony na cztery obszary: \texttt{Oferta}, \texttt{Rezerwacja}, \texttt{Wycieczka} i \texttt{Transfer} (Rys.~\ref{fig:use_case}).
 
 \begin{enumerate}
     \item \textbf{Scenariusz 1: Przeglądanie ofert i złożenie rezerwacji przez klienta.}
     \begin{itemize}
         \item \textit{Aktor:} Klient (niezarejestrowany $\rightarrow$ zarejestrowany).
-        \item \textit{Przebieg:} Klient przegląda listę ofert, sprawdza szczegóły wyjazdu (miejsce pobytu, nocleg, loty, transfery, wycieczki, cenę) i może dodać ofertę do ulubionych. Jeśli nie ma jeszcze konta, rejestruje się w systemie (tworzony jest nowy wiersz w tabeli \texttt{Klient}, opcjonalnie z wybraną ulgą), a potem się loguje. Po zalogowaniu wybiera ofertę, podaje liczbę osób, opcjonalnie dobiera ubezpieczenie i zatwierdza wybór (\textit{Potwierdź rezerwację}), co zapisuje rezerwację w tabelach \texttt{Rezerwacja} i \texttt{Klient\_Rezerwacja}.
+        \item \textit{Przebieg:} Klient przegląda listę ofert (\textit{Przeglądaj oferty}), sprawdza szczegóły wyjazdu (\textit{Przeglądaj szczegóły oferty}) i może dodać ofertę do ulubionych (\textit{Dodaj ofertę do ulubionych}). Jeśli nie ma jeszcze konta, rejestruje się (\textit{Zarejestruj się} -- nowy wiersz w tabeli \texttt{Klient}), a potem się loguje (\textit{Zaloguj się}). Po zalogowaniu składa rezerwację (\textit{Złóż rezerwację}) i zatwierdza wybór (\textit{Potwierdź rezerwację}), co zapisuje dane w tabelach \texttt{Rezerwacja} i \texttt{Klient\_Rezerwacja}.
     \end{itemize}
 
     \item \textbf{Scenariusz 2: Anulowanie rezerwacji przez klienta.}
     \begin{itemize}
         \item \textit{Aktor:} Klient zarejestrowany.
-        \item \textit{Przebieg:} Klient loguje się na konto i otwiera listę swoich rezerwacji. Wybiera rezerwację, z której chce zrezygnować, i klika opcję anulowania. System prosi o potwierdzenie (\textit{Potwierdź rezygnację}), po czym usuwa rezerwację z bazy danych.
+        \item \textit{Przebieg:} Klient loguje się (\textit{Zaloguj się}), wybiera swoją rezerwację i uruchamia jej anulowanie (\textit{Anuluj rezerwację}). System wymaga potwierdzenia (\textit{Potwierdź rezygnację}), po czym usuwa rezerwację z bazy danych.
     \end{itemize}
 
-    \item \textbf{Scenariusz 3: Tworzenie i edycja oferty wyjazdowej.}
+    \item \textbf{Scenariusz 3: Zarządzanie ofertami, wycieczkami i transferami.}
     \begin{itemize}
         \item \textit{Aktor:} Pracownik.
-        \item \textit{Przebieg:} Pracownik dodaje nową ofertę albo otwiera istniejącą do edycji w module \textit{Zarządzaj ofertami}. Wpisuje cenę, walutę, harmonogram i atrakcje, a następnie podpina do niej pozostałe elementy: miejsce pobytu, noclegi, loty z lotniskami wylotu i przylotu, transfer naziemny, transfery lotniskowe oraz wycieczki z ich transferami i kierowcami. Przed zapisem sprawdza dostępność zasobów i potwierdza zmiany (\textit{Potwierdź operację}).
+        \item \textit{Przebieg:} Pracownik może bezpośrednio zarządzać bazą wycieczek (\textit{Zarządzaj wycieczkami}) oraz transportem (\textit{Zarządzaj transferami}: lotami oraz transferami naziemnymi, lotniskowymi i wycieczkowymi), a w module \textit{Zarządzaj ofertami} tworzy nową ofertę, usuwa starą lub edytuje istniejącą (\textit{Edytuj ofertę} wraz z edycją informacji o locie, transferze, miejscu pobytu, noclegu i wycieczce). Przed zapisem może sprawdzić dostępność zasobów (\textit{Sprawdź dostępność}) i zatwierdza zmiany (\textit{Potwierdź operację}).
     \end{itemize}
 
-    \item \textbf{Scenariusz 4: Obsługa i realizacja rezerwacji.}
+    \item \textbf{Scenariusz 4: Zarządzanie rezerwacjami i ich realizacja.}
     \begin{itemize}
         \item \textit{Aktor:} Pracownik.
-        \item \textit{Przebieg:} Pracownik przegląda złożone rezerwacje, sprawdza dane klientów, wybrane ubezpieczenie i szczegóły oferty. Przy realizacji wyjazdu pobiera z tabeli \texttt{Nocleg} dane obiektu i kontaktuje się z hotelem, żeby potwierdzić nocleg. Jeśli klient zgłasza zmiany, pracownik edytuje lub usuwa rezerwację po potwierdzeniu operacji.
+        \item \textit{Przebieg:} W obszarze \texttt{Rezerwacja} pracownik realizuje bieżące zamówienia (\textit{Realizuj rezerwację}, co obejmuje \textit{Przeglądaj rezerwacje} oraz opcjonalny kontakt z hotelem -- \textit{Skontaktuj się z noclegiem} w celu potwierdzenia pobytu). W razie zmian zgłaszanych przez klienta pracownik przechodzi do \textit{Zarządzaj rezerwacjami}, gdzie edytuje lub usuwa rezerwację i zatwierdza zmianę (\textit{Potwierdź operację}).
     \end{itemize}
 \end{enumerate}
 
@@ -223,131 +223,131 @@ Na podstawie wymagań i funkcji wyodrębniliśmy \textbf{16 encji} oraz \textbf{
 \endlastfoot
 
 \textbf{Szkolenie} \newline \textit{Szkolenie dla pracownika} &
-\texttt{Id\_szkolenia} (INTEGER) -- unikalny identyfikator szkolenia; \newline
-\texttt{Temat} (VARCHAR 255) -- temat danego szkolenia. \\
+\texttt{Id\_szkolenia} (INTEGER) -- unikalny identyfikator szkolenia \newline
+\texttt{Temat} (VARCHAR 255) -- temat danego szkolenia \\
 \midrule
 
 \textbf{Pracownik} \newline \textit{Pracownik biura podróży} &
-\texttt{Id\_pracownika} (INTEGER) -- unikalny identyfikator pracownika; \newline
-\texttt{Imie} (VARCHAR 255) -- imię pracownika; \newline
-\texttt{Nazwisko} (VARCHAR 255) -- nazwisko pracownika; \newline
-\texttt{PESEL} (CHAR 11) -- numer PESEL pracownika (stała długość 11 znaków); \newline
-\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu pracownika (typ VARCHAR ze względu na możliwość użycia znaku \texttt{+} dla numerów zagranicznych); \newline
-\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania pracownika; \newline
-\texttt{Data\_urodzenia} (DATE) -- data urodzenia pracownika; \newline
-\texttt{Data\_zatrudnienia} (DATE) -- data zatrudnienia pracownika; \newline
-\texttt{Typ\_pracownika} (VARCHAR 255) -- typ/stanowisko pracownika. \\
+\texttt{Id\_pracownika} (INTEGER) -- unikalny identyfikator pracownika \newline
+\texttt{Imie} (VARCHAR 255) -- imię pracownika \newline
+\texttt{Nazwisko} (VARCHAR 255) -- nazwisko pracownika \newline
+\texttt{PESEL} (CHAR 11) -- numer PESEL pracownika (stała długość 11 znaków) \newline
+\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu pracownika (typ VARCHAR ze względu na możliwość użycia znaku \texttt{+} dla numerów zagranicznych) \newline
+\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania pracownika \newline
+\texttt{Data\_urodzenia} (DATE) -- data urodzenia pracownika \newline
+\texttt{Data\_zatrudnienia} (DATE) -- data zatrudnienia pracownika \newline
+\texttt{Typ\_pracownika} (VARCHAR 255) -- typ/stanowisko pracownika \\
 \midrule
 
 \textbf{Oferta} \newline \textit{Oferty podróżnicze w biurze podróży} &
-\texttt{Id\_oferty} (INTEGER) -- unikalny identyfikator oferty; \newline
-\texttt{Cena} (INTEGER) -- cena oferty; \newline
-\texttt{Waluta} (VARCHAR 255) -- waluta podanej ceny; \newline
-\texttt{Harmonogram} (VARCHAR 255) -- harmonogram danej oferty; \newline
-\texttt{Atrakcje} (VARCHAR 255) -- atrakcje dostępne w ramach oferty. \\
+\texttt{Id\_oferty} (INTEGER) -- unikalny identyfikator oferty \newline
+\texttt{Cena} (INTEGER) -- cena oferty \newline
+\texttt{Waluta} (VARCHAR 255) -- waluta podanej ceny \newline
+\texttt{Harmonogram} (VARCHAR 255) -- harmonogram danej oferty \newline
+\texttt{Atrakcje} (VARCHAR 255) -- atrakcje dostępne w ramach oferty \\
 \midrule
 
 \textbf{Ulga} \newline \textit{Ulga przysługująca klientowi z określonych tytułów} &
-\texttt{Id\_ulgi} (INTEGER) -- unikalny identyfikator ulgi; \newline
-\texttt{Rodzaj} (VARCHAR 255) -- rodzaj ulgi; \newline
-\texttt{Data\_ważności\_dokumentu} (DATE) -- data ważności dokumentu potwierdzającego ulgę. \\
+\texttt{Id\_ulgi} (INTEGER) -- unikalny identyfikator ulgi \newline
+\texttt{Rodzaj} (VARCHAR 255) -- rodzaj ulgi \newline
+\texttt{Data\_ważności\_dokumentu} (DATE) -- data ważności dokumentu potwierdzającego ulgę \\
 \midrule
 
 \textbf{Ubezpieczenie} \newline \textit{Opcjonalne ubezpieczenie do rezerwacji} &
-\texttt{Id\_ubezpieczenia} (INTEGER) -- unikalny numer ubezpieczenia; \newline
-\texttt{Cena} (INTEGER) -- cena ubezpieczenia; \newline
-\texttt{Waluta} (VARCHAR 255) -- waluta; \newline
-\texttt{Nazwa} (VARCHAR 255) -- nazwa danego ubezpieczenia; \newline
-\texttt{Dodatkowe\_informacje} (VARCHAR 255) -- dodatkowe informacje o typie ubezpieczenia; \newline
-\texttt{Stopień} (INTEGER) -- stopień ubezpieczenia (w skali od 1 do 3). \\
+\texttt{Id\_ubezpieczenia} (INTEGER) -- unikalny numer ubezpieczenia \newline
+\texttt{Cena} (INTEGER) -- cena ubezpieczenia \newline
+\texttt{Waluta} (VARCHAR 255) -- waluta \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa danego ubezpieczenia \newline
+\texttt{Dodatkowe\_informacje} (VARCHAR 255) -- dodatkowe informacje o typie ubezpieczenia \newline
+\texttt{Stopień} (INTEGER) -- stopień ubezpieczenia (w skali od 1 do 3) \\
 \midrule
 
 \textbf{Klient} \newline \textit{Klient korzystający z ofert biura podróży} &
-\texttt{Id\_klienta} (INTEGER) -- unikalny identyfikator klienta; \newline
-\texttt{Imie} (VARCHAR 255) -- imię klienta; \newline
-\texttt{Nazwisko} (VARCHAR 255) -- nazwisko klienta; \newline
-\texttt{PESEL} (CHAR 11) -- numer PESEL klienta; \newline
-\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu klienta (typ VARCHAR ze względu na znak \texttt{+} przy numerach zagranicznych); \newline
-\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania klienta; \newline
-\texttt{Data\_urodzenia} (DATE) -- data urodzenia klienta. \\
+\texttt{Id\_klienta} (INTEGER) -- unikalny identyfikator klienta \newline
+\texttt{Imie} (VARCHAR 255) -- imię klienta \newline
+\texttt{Nazwisko} (VARCHAR 255) -- nazwisko klienta \newline
+\texttt{PESEL} (CHAR 11) -- numer PESEL klienta \newline
+\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu klienta (typ VARCHAR ze względu na znak \texttt{+} przy numerach zagranicznych) \newline
+\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania klienta \newline
+\texttt{Data\_urodzenia} (DATE) -- data urodzenia klienta \\
 \midrule
 
 \textbf{Rezerwacja} \newline \textit{Rezerwacja składana przez klienta i przyjmowana przez pracownika} &
-\texttt{Id\_rezerwacji} (INTEGER) -- unikalny identyfikator rezerwacji; \newline
-\texttt{Data\_rezerwacji} (DATE) -- data złożenia rezerwacji; \newline
-\texttt{Numer\_rezerwacji} (INTEGER) -- numer rezerwacji (pozwalający klientowi na łatwą identyfikację, np. na stronie lub w hotelu, niezależnie od wewnętrznego ID w bazie); \newline
-\texttt{Liczba\_osób} (INTEGER) -- liczba osób objętych rezerwacją (np. 2 osoby lub cała rodzina na jedno nazwisko). \\
+\texttt{Id\_rezerwacji} (INTEGER) -- unikalny identyfikator rezerwacji \newline
+\texttt{Data\_rezerwacji} (DATE) -- data złożenia rezerwacji \newline
+\texttt{Numer\_rezerwacji} (INTEGER) -- numer rezerwacji (pozwalający klientowi na łatwą identyfikację, np. na stronie lub w hotelu, niezależnie od wewnętrznego ID w bazie) \newline
+\texttt{Liczba\_osób} (INTEGER) -- liczba osób objętych rezerwacją (np. 2 osoby lub cała rodzina na jedno nazwisko) \\
 \midrule
 
 \textbf{Nocleg} \newline \textit{Miejsce noclegowe} &
-\texttt{Id\_noclegu} (INTEGER) -- unikalny identyfikator noclegu; \newline
-\texttt{Nazwa} (VARCHAR 255) -- nazwa obiektu noclegowego; \newline
-\texttt{Adres} (VARCHAR 255) -- adres obiektu noclegowego; \newline
-\texttt{Doba\_hotelowa} (VARCHAR 255) -- godziny obowiązywania doby hotelowej; \newline
-\texttt{Standard} (VARCHAR 255) -- standard danego noclegu. \\
+\texttt{Id\_noclegu} (INTEGER) -- unikalny identyfikator noclegu \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa obiektu noclegowego \newline
+\texttt{Adres} (VARCHAR 255) -- adres obiektu noclegowego \newline
+\texttt{Doba\_hotelowa} (VARCHAR 255) -- godziny obowiązywania doby hotelowej \newline
+\texttt{Standard} (VARCHAR 255) -- standard danego noclegu \\
 \midrule
 
 \textbf{Miejsce\_pobytu} \newline \textit{Lokalizacja docelowa wyjazdu} &
-\texttt{Id\_miejsca} (INTEGER) -- unikalny identyfikator miejsca pobytu; \newline
-\texttt{Kontynent} (VARCHAR 255) -- kontynent, na którym odbywają się wczasy; \newline
-\texttt{Kraj} (VARCHAR 255) -- kraj pobytu; \newline
-\texttt{Miejscowość} (VARCHAR 255) -- miejscowość, w której odbywają się wczasy. \\
+\texttt{Id\_miejsca} (INTEGER) -- unikalny identyfikator miejsca pobytu \newline
+\texttt{Kontynent} (VARCHAR 255) -- kontynent, na którym odbywają się wczasy \newline
+\texttt{Kraj} (VARCHAR 255) -- kraj pobytu \newline
+\texttt{Miejscowość} (VARCHAR 255) -- miejscowość, w której odbywają się wczasy \\
 \midrule
 
 \textbf{Kierowca} \newline \textit{Dane kierowcy odpowiedzialnego za transfer} &
-\texttt{Id\_kierowcy} (INTEGER) -- unikalny identyfikator kierowcy; \newline
-\texttt{Imie} (VARCHAR 255) -- imię kierowcy; \newline
-\texttt{Nazwisko} (VARCHAR 255) -- nazwisko kierowcy; \newline
-\texttt{PESEL} (CHAR 11) -- numer PESEL kierowcy; \newline
-\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu kierowcy (typ VARCHAR ze względu na znak \texttt{+} dla numerów zagranicznych); \newline
-\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania kierowcy; \newline
-\texttt{Data\_urodzenia} (DATE) -- data urodzenia kierowcy; \newline
-\texttt{Data\_zatrudnienia} (DATE) -- data zatrudnienia kierowcy. \\
+\texttt{Id\_kierowcy} (INTEGER) -- unikalny identyfikator kierowcy \newline
+\texttt{Imie} (VARCHAR 255) -- imię kierowcy \newline
+\texttt{Nazwisko} (VARCHAR 255) -- nazwisko kierowcy \newline
+\texttt{PESEL} (CHAR 11) -- numer PESEL kierowcy \newline
+\texttt{Nr\_telefonu} (VARCHAR 255) -- numer telefonu kierowcy (typ VARCHAR ze względu na znak \texttt{+} dla numerów zagranicznych) \newline
+\texttt{Miejsce\_zamieszkania} (VARCHAR 255) -- miejsce zamieszkania kierowcy \newline
+\texttt{Data\_urodzenia} (DATE) -- data urodzenia kierowcy \newline
+\texttt{Data\_zatrudnienia} (DATE) -- data zatrudnienia kierowcy \\
 \midrule
 
 \textbf{Lot} \newline \textit{Informacje dotyczące lotu} &
-\texttt{Id\_lotu} (INTEGER) -- unikalny numer identyfikacyjny lotu; \newline
-\texttt{Nazwa\_samolotu} (VARCHAR 255) -- nazwa samolotu; \newline
-\texttt{Rodzaj\_samolotu} (VARCHAR 255) -- rodzaj samolotu; \newline
-\texttt{Data\_odlotu} (DATE) -- data odlotu; \newline
-\texttt{Data\_przylotu} (DATE) -- data przylotu; \newline
-\texttt{Klasa} (VARCHAR 255) -- klasa lotu (np. ekonomiczna, biznesowa). \\
+\texttt{Id\_lotu} (INTEGER) -- unikalny numer identyfikacyjny lotu \newline
+\texttt{Nazwa\_samolotu} (VARCHAR 255) -- nazwa samolotu \newline
+\texttt{Rodzaj\_samolotu} (VARCHAR 255) -- rodzaj samolotu \newline
+\texttt{Data\_odlotu} (DATE) -- data odlotu \newline
+\texttt{Data\_przylotu} (DATE) -- data przylotu \newline
+\texttt{Klasa} (VARCHAR 255) -- klasa lotu (np. ekonomiczna, biznesowa) \\
 \midrule
 
 \textbf{Lotniska} \newline \textit{Porty lotnicze obsługujące loty} &
-\texttt{Id\_lotniska} (INTEGER) -- unikalny numer identyfikacyjny lotniska; \newline
-\texttt{Nazwa} (VARCHAR 255) -- nazwa lotniska; \newline
-\texttt{Adres} (VARCHAR 255) -- adres lotniska; \newline
-\texttt{Numer} (INTEGER) -- numer przypisany do lotniska. \\
+\texttt{Id\_lotniska} (INTEGER) -- unikalny numer identyfikacyjny lotniska \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa lotniska \newline
+\texttt{Adres} (VARCHAR 255) -- adres lotniska \newline
+\texttt{Numer} (INTEGER) -- numer przypisany do lotniska \\
 \midrule
 
 \textbf{Wycieczka} \newline \textit{Wycieczka dostępna w ofercie} &
-\texttt{Id\_wycieczki} (INTEGER) -- unikalny numer identyfikacyjny wycieczki; \newline
-\texttt{Nazwa\_wycieczki} (VARCHAR 255) -- nazwa wycieczki; \newline
-\texttt{Adres\_początkowy} (VARCHAR 255) -- adres początkowy; \newline
-\texttt{Adres\_końcowy} (VARCHAR 255) -- adres końcowy; \newline
-\texttt{Rodzaj} (VARCHAR 255) -- rodzaj wycieczki. \\
+\texttt{Id\_wycieczki} (INTEGER) -- unikalny numer identyfikacyjny wycieczki \newline
+\texttt{Nazwa\_wycieczki} (VARCHAR 255) -- nazwa wycieczki \newline
+\texttt{Adres\_początkowy} (VARCHAR 255) -- adres początkowy \newline
+\texttt{Adres\_końcowy} (VARCHAR 255) -- adres końcowy \newline
+\texttt{Rodzaj} (VARCHAR 255) -- rodzaj wycieczki \\
 \midrule
 
 \textbf{Transfer\_lotniskowy} \newline \textit{Transfer z lotniska do hotelu lub odwrotnie} &
-\texttt{Id\_transferu\_lotniskowego} (INTEGER) -- unikalny identyfikator transferu lotniskowego; \newline
-\texttt{Numer\_identyfikacyjny\_pojazdu} (VARCHAR 255) -- numer identyfikacyjny pojazdu (może zawierać litery); \newline
-\texttt{Rodzaj\_pojazdu} (VARCHAR 255) -- rodzaj pojazdu; \newline
-\texttt{Adres\_początkowy} (VARCHAR 255) -- adres początkowy; \newline
-\texttt{Adres\_docelowy} (VARCHAR 255) -- adres docelowy. \\
+\texttt{Id\_transferu\_lotniskowego} (INTEGER) -- unikalny identyfikator transferu lotniskowego \newline
+\texttt{Numer\_identyfikacyjny\_pojazdu} (VARCHAR 255) -- numer identyfikacyjny pojazdu (może zawierać litery) \newline
+\texttt{Rodzaj\_pojazdu} (VARCHAR 255) -- rodzaj pojazdu \newline
+\texttt{Adres\_początkowy} (VARCHAR 255) -- adres początkowy \newline
+\texttt{Adres\_docelowy} (VARCHAR 255) -- adres docelowy \\
 \midrule
 
 \textbf{Transfer\_naziemny} \newline \textit{Główny transfer do miejsca w ofercie} &
-\texttt{Id\_transferu\_naziemnego} (INTEGER) -- unikalny identyfikator transferu naziemnego; \newline
-\texttt{Nazwa\_pojazdu} (VARCHAR 255) -- nazwa pojazdu; \newline
-\texttt{Typ\_pojazdu} (VARCHAR 255) -- typ pojazdu. \\
+\texttt{Id\_transferu\_naziemnego} (INTEGER) -- unikalny identyfikator transferu naziemnego \newline
+\texttt{Nazwa\_pojazdu} (VARCHAR 255) -- nazwa pojazdu \newline
+\texttt{Typ\_pojazdu} (VARCHAR 255) -- typ pojazdu \\
 \midrule
 
 \textbf{Transfer\_wycieczkowy} \newline \textit{Transfer oferowany w ramach wycieczki} &
-\texttt{Id\_transferu\_wycieczkowego} (INTEGER) -- unikalny numer identyfikacyjny transferu wycieczkowego; \newline
-\texttt{Nazwa} (VARCHAR 255) -- nazwa transferu lub jednostki pływającej; \newline
-\texttt{Typ} (VARCHAR 255) -- typ transferu wycieczkowego (np. lądowy, wodny); \newline
-\texttt{Rodzaj} (VARCHAR 255) -- rodzaj środka transportu (np. autokar, statek, prom). \\
+\texttt{Id\_transferu\_wycieczkowego} (INTEGER) -- unikalny numer identyfikacyjny transferu wycieczkowego \newline
+\texttt{Nazwa} (VARCHAR 255) -- nazwa transferu lub jednostki pływającej \newline
+\texttt{Typ} (VARCHAR 255) -- typ transferu wycieczkowego (np. lądowy, wodny) \newline
+\texttt{Rodzaj} (VARCHAR 255) -- rodzaj środka transportu (np. autokar, statek, prom) \\
 \end{longtable}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.29\linewidth} c >{\raggedright\arraybackslash}p{0.57\linewidth}}
@@ -421,9 +421,9 @@ Diagram logiczny ERD (16 encji i 18 związków) zamieniliśmy na schemat tabel d
     \item \textbf{Encje stają się tabelami (klucze główne \texttt{PK}):} Każda z 16 encji stała się osobną tabelą z własnym kluczem głównym (\texttt{PK}) typu \texttt{INTEGER} (np. \texttt{Id\_oferty}, \texttt{Id\_rezerwacji}, \texttt{Id\_klienta}). Dzięki temu każdy wiersz ma swój unikalny numer, a Oracle automatycznie tworzy dla klucza głównego indeks przyspieszający wyszukiwanie.
     \item \textbf{7 związków $1:N$ zamienionych na klucze obce (\texttt{FK}):} Klucz główny tabeli po stronie ,,1'' dodaliśmy jako klucz obcy (\texttt{FK}) do tabeli po stronie ,,N'':
     \begin{itemize}
-        \item w tabeli \texttt{Rezerwacja} dodano 3 klucze obce: \texttt{Oferta\_Id\_oferty}, \texttt{Pracownik\_Id\_pracownika} oraz opcjonalny \texttt{Ubezpieczenie\_Id\_ubezpieczenia} (może być pusty -- \texttt{NULL}, gdy klient nie bierze ubezpieczenia);
-        \item w tabeli \texttt{Klient} dodano opcjonalny klucz obcy \texttt{Ulga\_Id\_ulgi} (może być \texttt{NULL}, gdy klient nie ma ulgi);
-        \item w tabeli \texttt{Oferta} dodano klucz obcy \texttt{Id\_transferu\_naziemnego};
+        \item w tabeli \texttt{Rezerwacja} dodano 3 klucze obce: \texttt{Oferta\_Id\_oferty}, \texttt{Pracownik\_Id\_pracownika} oraz opcjonalny \texttt{Ubezpieczenie\_Id\_ubezpieczenia} (może być pusty -- \texttt{NULL}, gdy klient nie bierze ubezpieczenia),
+        \item w tabeli \texttt{Klient} dodano opcjonalny klucz obcy \texttt{Ulga\_Id\_ulgi} (może być \texttt{NULL}, gdy klient nie ma ulgi),
+        \item w tabeli \texttt{Oferta} dodano klucz obcy \texttt{Id\_transferu\_naziemnego},
         \item w tabelach \texttt{Transfer\_lotniskowy} oraz \texttt{Transfer\_wycieczkowy} dodano klucz obcy \texttt{Kierowca\_Id\_kierowcy}.
     \end{itemize}
     \item \textbf{11 związków $M:N$ rozbitych na tabele łączące (asocjacyjne):} Każdy z 11 związków wiele-do-wielu rozbiliśmy na osobną tabelę łączącą, której klucz główny (\texttt{PK}) składa się z dwóch kluczy obcych (\texttt{FK}) z łączonych tabel (Tabela~\ref{tab:tabele_asocjacyjne_map}). W tabeli \texttt{Lot\_Lotnisko} dodaliśmy jeszcze kolumnę \texttt{Typ\_operacji} (\texttt{'Wylot'} albo \texttt{'Przylot'}), żeby było jasne, z którego lotniska samolot startuje, a na którym ląduje.
@@ -1214,7 +1214,7 @@ Kolumna \texttt{Pracownik.PESEL} & Typ \texttt{VARCHAR2(11 CHAR)} & Stały typ \
 \subsection{Propozycje operacji na danych (algebra relacyjna)}
 % ==============================================================================
 
-Dla gotowej bazy w \texttt{3NF} (27 tabel) przygotowaliśmy \textbf{12 przykładowych zapytań} w algebrze relacyjnej, które odpowiadają typowym operacjom klientów i pracowników (filtrowanie, łączenie tabel, porównywanie zbiorów oraz liczenie statystyk). Użyliśmy standardowych symboli:
+Dla gotowej bazy w \texttt{3NF} (27 tabel) przygotowaliśmy \textbf{12 przykładowych zapytań} w algebrze relacyjnej, które odpowiadają typowym operacjom klientów i pracowników (filtrowanie, łączenie tabel, porównywanie zbiorów oraz liczenie statystyk). W zapisie stosujemy logiczne nazwy tabel i kluczy z sekcji~\ref{subsec:normalizacja_3nf} (\texttt{Minimalizacja.xlsx}, np. \texttt{Id\_oferty}, \texttt{Id\_ulgi}, \texttt{Id\_kierowcy}), dzięki czemu złączenie naturalne działa bezpośrednio po wspólnych nazwach kluczy. Użyliśmy standardowych symboli:
 \begin{itemize}
     \item $\sigma_{\text{warunek}}(R)$ -- selekcja (wybór wierszy spełniających warunek),
     \item $\pi_{\text{kolumny}}(R)$ -- projekcja (wybór potrzebnych kolumn),
@@ -1241,10 +1241,10 @@ Dla gotowej bazy w \texttt{3NF} (27 tabel) przygotowaliśmy \textbf{12 przykład
     \item \textbf{Kwerenda K3 (Połączenie kilku tabel przez tabelę łączącą):} Wszystkie rezerwacje klientki Anny Kowalskiej z numerem i datą rezerwacji, ceną oferty oraz nazwą ubezpieczenia.
     {\footnotesize
     \begin{multline*}
-    \pi_{\texttt{Numer\_rezerwacji},\ \texttt{Data\_rezerwacji},\ \texttt{Oferta.Cena},\ \texttt{Ubezpieczenie.Nazwa}}\Big( \\
+    \pi_{\texttt{Numer\_rezerwacji},\ \texttt{Data\_rezerwacji},\ \texttt{Cena},\ \texttt{Nazwa}}\Big( \\
     \sigma_{\texttt{Imie}=\text{'Anna'} \wedge \texttt{Nazwisko}=\text{'Kowalska'}}(\texttt{Klient})
     \bowtie \texttt{Klient\_Rezerwacja} \\
-    \bowtie \texttt{Rezerwacja} \bowtie \texttt{Oferta} \bowtie \texttt{Ubezpieczenie}\Big)
+    \bowtie \texttt{Rezerwacja} \bowtie \texttt{Oferta} \bowtie \pi_{\texttt{Id\_ubezpieczenia},\ \texttt{Nazwa}}(\texttt{Ubezpieczenie})\Big)
     \end{multline*}}
 
     \item \textbf{Kwerenda K4 (Wyszukanie ofert po kraju i hotelu):} Oferty w Grecji z noclegiem o standardzie \texttt{'5 gwiazdek'} (ID oferty, miejscowość, nazwa hotelu i cena).
@@ -1280,8 +1280,8 @@ Dla gotowej bazy w \texttt{3NF} (27 tabel) przygotowaliśmy \textbf{12 przykład
     \item \textbf{Kwerenda K8 (Połączenie wycieczek, transferów i kierowców):} Wycieczki rodzaju \texttt{'Morska'} wraz z nazwą statku/pojazdu oraz imieniem i nazwiskiem kierowcy.
     {\footnotesize
     \begin{multline*}
-    \pi_{\texttt{Nazwa\_wycieczki},\ \texttt{Transfer\_wycieczkowy.Nazwa},\ \texttt{Imie},\ \texttt{Nazwisko}}\Big( \\
-    \sigma_{\texttt{Wycieczka.Rodzaj}=\text{'Morska'}}(\texttt{Wycieczka}) \bowtie \texttt{Wycieczka\_Transfer\_wycieczkowy} \\
+    \pi_{\texttt{Nazwa\_wycieczki},\ \texttt{Nazwa},\ \texttt{Imie},\ \texttt{Nazwisko}}\Big( \\
+    \pi_{\texttt{Id\_wycieczki},\ \texttt{Nazwa\_wycieczki}}\big(\sigma_{\texttt{Rodzaj}=\text{'Morska'}}(\texttt{Wycieczka})\big) \bowtie \texttt{Wycieczka\_Transfer\_wycieczkowy} \\
     \bowtie \texttt{Transfer\_wycieczkowy} \bowtie \texttt{Kierowca}\Big)
     \end{multline*}}
 
@@ -1321,7 +1321,7 @@ W bazie biura podróży z tych samych tabel może korzystać kilka osób naraz (
 
 \subsubsection{Przykład zakleszczenia (\textit{deadlock}) na tabeli \texttt{Oferta}}
 
-Załóżmy, że dwóch pracowników w tym samym czasie zmienia ceny dwóch ofert (\texttt{OF1} -- Rodos oraz \texttt{OF2} -- Praga i Wiedeń), ale w odwrotnej kolejności (Tabela~\ref{tab:deadlock}).
+Załóżmy, że dwóch pracowników w tym samym czasie zmienia ceny dwóch ofert (\texttt{OF1} -- Rodos, w bazie \texttt{Id\_oferty = 1}, oraz \texttt{OF2} -- Praga i Wiedeń, w bazie \texttt{Id\_oferty = 2}), ale w odwrotnej kolejności (Tabela~\ref{tab:deadlock}).
 
 \begin{table}[H]
 \centering

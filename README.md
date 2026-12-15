@@ -17,17 +17,15 @@ Projekt relacyjnej bazy danych wspomagającej obsługę biura podróży realizow
 ## Zawartość repozytorium
 | Plik / folder | Opis |
 |---|---|
-| `Dzieło w1.dmd` + `Dzieło w1/` | Projekt w Oracle SQL Developer Data Modeler (model logiczny ERD oraz poprawiony model relacyjny w 3NF) |
+| `Logiczny_i_relacyjny.dmd` + `Logiczny_i_relacyjny/` | Projekt w Oracle SQL Developer Data Modeler (model logiczny ERD oraz poprawiony model relacyjny w 3NF) |
 | `Minimalizacja.xlsx` | Pełna normalizacja bazy danych: `0NF -> 1NF -> 2NF -> 3NF` |
 | `Diagram_opis_i_zaleznosci_3_Transfery.xlsx` | Opis tabel, kluczy i zależności funkcyjnych |
-| `Diagram opis.xlsx` | Roboczy opis encji i atrybutów |
-| `Rozszerzona_wersja_projektu_umlet.uxf` | Diagram przypadków użycia (UMLet) |
+| `Opisy_encji_i_atrybutów.xlsx` | Opis wszystkich 16 encji, atrybutów i 18 związków ERD |
+| `Wytyczne projektu.pdf` | Wytyczne projektowe z przedmiotu Bazy danych |
+| `Diagram_przypadków_użycia.uxf` | Diagram przypadków użycia (UMLet) |
 | `Diagram_hierarchi_procesów.uxf` | Diagram hierarchii procesów (UMLet) |
-| `Pierwszy_projekt_umleta.uxf` | Wstępny diagram UMLet (wersja archiwalna) |
 | `Zdjęcia w overleaf/` | Wyeksportowane diagramy PNG do Overleaf (`Diagram przypadków użycia.png`, `Diagram hierarchi procesów.png`, `Diagram logiczny.png`, `Diagram relacyjny.png`, `Diagram relacyjny po.png`) |
 | `main_v4.tex` | Aktualny kod dokumentacji LaTeX (uproszczony język, pełne Części I i II) |
-| `main_v3.tex` | Wcześniejsza pełna wersja dokumentacji (Części I i II) |
-| `main_v2.tex` | Wersja dokumentacji zakończona na etapie normalizacji (`I.1–II.4`) |
 
 ## Szybka ściągawka pracy z Git (dla zespołu)
 ```bash
