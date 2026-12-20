@@ -1,0 +1,14 @@
+services:
+  oracle-biuro:
+    image: gvenzl/oracle-free:slim-faststart
+    container_name: oracle-biuro
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Biuro123}
+    volumes:
+      - oracle_biuro_data:/opt/oracle/oradata
+    restart: unless-stopped
+
+volumes:
+  oracle_biuro_data:

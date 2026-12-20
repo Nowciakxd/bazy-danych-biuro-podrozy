@@ -26,6 +26,23 @@ Projekt relacyjnej bazy danych wspomagającej obsługę biura podróży realizow
 | `Diagram_hierarchi_procesów.uxf` | Diagram hierarchii procesów (UMLet) |
 | `Zdjęcia w overleaf/` | Wyeksportowane diagramy PNG do Overleaf (`Diagram przypadków użycia.png`, `Diagram hierarchi procesów.png`, `Diagram logiczny.png`, `Diagram relacyjny.png`, `Diagram relacyjny po.png`) |
 | `main_v4.tex` | Aktualny kod dokumentacji LaTeX (uproszczony język, pełne Części I i II) |
+| `docker-compose.yml` | Konfiguracja kontenera Oracle Database Free (`oracle-biuro`) do uruchomienia bazy lokalnie |
+
+## Uruchomienie bazy danych (Docker + DBeaver)
+1. Włącz **Docker Desktop** i uruchom kontener z głównego folderu projektu:
+   ```bash
+   docker compose up -d
+   ```
+   *(Sprawdzenie gotowości bazy: `docker ps` — status `healthy` lub `docker logs -f oracle-biuro` do komunikatu `DATABASE IS READY TO USE!`.)*
+2. Połącz się w **DBeaverze** (`New Database Connection -> Oracle`):
+   - **Host:** `localhost`, **Port:** `1521`
+   - **Database (Service Name):** `FREEPDB1`
+   - **Username:** `SYSTEM`, **Password:** `Biuro123`
+3. Utwórz konto robocze projektu `biuro` (w edytorze SQL):
+   ```sql
+   CREATE USER biuro IDENTIFIED BY Biuro123;
+   GRANT CONNECT, RESOURCE, UNLIMITED TABLESPACE TO biuro;
+   ```
 
 ## Szybka ściągawka pracy z Git (dla zespołu)
 ```bash
