@@ -24,7 +24,8 @@ Projekt relacyjnej bazy danych wspomagającej obsługę biura podróży realizow
 | `Wytyczne projektu.pdf` | Wytyczne projektowe z przedmiotu Bazy danych |
 | `Diagram_przypadków_użycia.uxf` | Diagram przypadków użycia (UMLet) |
 | `Diagram_hierarchi_procesów.uxf` | Diagram hierarchii procesów (UMLet) |
-| `Zdjęcia w overleaf/` | Wyeksportowane diagramy PNG do Overleaf (`Diagram przypadków użycia.png`, `Diagram hierarchi procesów.png`, `Diagram logiczny.png`, `Diagram relacyjny.png`, `Diagram relacyjny po.png`) |
+| `Diagram_DFD.drawio` | Edytowalny plik źródłowy diagramów DFD (Poziom 0 i 1 — draw.io) |
+| `Zdjęcia w overleaf/` | Wyeksportowane diagramy PNG do Overleaf (`Diagram przypadków użycia.png`, `Diagram hierarchi procesów.png`, `Diagram DFD poziom 0.png`, `Diagram DFD poziom 1.png`, `Diagram logiczny.png`, `Diagram relacyjny.png`, `Diagram relacyjny po.png`) |
 | `main_v4.tex` | Aktualny kod dokumentacji LaTeX (uproszczony język, pełne Części I i II) |
 | `docker-compose.yml` | Konfiguracja kontenera Oracle Database Free (`oracle-biuro`) do uruchomienia bazy lokalnie |
 

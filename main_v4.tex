@@ -190,9 +190,96 @@ Proces został rozbity na zarządzanie poszczególnymi komponentami składowymi 
     \item \textbf{Usuwanie informacji o rezerwacji} -- usuwanie lub anulowanie wpisu rezerwacyjnego.
 \end{itemize}
 
+\subsection{Budowa i analiza diagramu przepływu danych (DFD)}
+
+Przed przejściem do szczegółowego diagramu encji (ERD) przygotowaliśmy \textbf{diagram przepływu danych (DFD)} w \textbf{notacji Gane'a-Sarsona}, złożony z dwóch poziomów: prostego diagramu kontekstowego (Poziom~0) oraz diagramu ogólnego systemu (Poziom~1). Diagram opiera się wyłącznie na założeniach z Rozdziału~1 (analizie stanu wyjściowego, wymaganiach użytkowników, przypadkach użycia i hierarchii procesów) -- nie zakłada jeszcze gotowych tabel relacyjnych ani tabel łączących.
+
+\noindent\textbf{Elementy wykorzystane na diagramie:}
+\begin{itemize}
+    \item \textbf{Encje zewnętrzne (\texttt{E1}--\texttt{E4}):} osoby i podmioty spoza systemu, które przekazują mu dane lub odbierają wyniki: \texttt{E1} (\textit{Klient niezarejestrowany}), \texttt{E2} (\textit{Klient zarejestrowany}), \texttt{E3} (\textit{Pracownik}) oraz \texttt{E4} (\textit{Obiekt noclegowy -- Hotel}), z którym pracownik kontaktuje się przy realizacji rezerwacji w celu potwierdzenia pobytu (Scenariusz~4).
+    \item \textbf{Procesy (\texttt{0} oraz \texttt{1}--\texttt{4}):} proces \texttt{0} to cały system biura podróży (\texttt{ZARZĄDZANIE\_BIUREM\_PODRÓŻY}), a procesy \texttt{1}--\texttt{4} na Poziomie~1 odpowiadają dokładnie czterem modułom z diagramu hierarchii procesów (Rys.~\ref{fig:hierarchia_procesow}).
+    \item \textbf{Magazyny danych (\texttt{D1}--\texttt{D5}):} pięć prostych zbiorów danych, które wprost odpowiadają pięciu obszarom informacyjnym opisanym wcześniej w analizie stanu wyjściowego (podrozdział~1.2).
+\end{itemize}
+
+\subsubsection{Poziom 0 -- Diagram kontekstowy}
+
+Diagram kontekstowy (Rys.~\ref{fig:dfd_poziom0}) pokazuje cały system jako jeden proces \texttt{0} i wyznacza, kto i jak z niego korzysta. Widać na nim wyraźny podział ról: klient niezarejestrowany może jedynie przeglądać oferty i założyć konto, klient zarejestrowany dodatkowo loguje się, zapisuje ulubione oraz składa lub anuluje rezerwacje, pracownik zarządza wszystkimi danymi biura, a hotel otrzymuje zgłoszenia pobytu i odsyła potwierdzenia noclegu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{"Diagram DFD poziom 0.png"}
+    \caption{Diagram przepływu danych (DFD) -- Poziom 0 (diagram kontekstowy) w notacji Gane'a-Sarsona.}
+    \label{fig:dfd_poziom0}
+\end{figure}
+
+\subsubsection{Poziom 1 -- Podział na główne procesy i magazyny danych}
+
+Na Poziomie~1 (Rys.~\ref{fig:dfd_poziom1}) otwarto system na cztery główne procesy oraz pięć magazynów danych (\texttt{D1}--\texttt{D5}):
+\begin{enumerate}
+    \item \textbf{Proces \texttt{1} -- Obsługa klientów (\texttt{KLIENCI}):} zajmuje się rejestracją nowych klientów (\texttt{E1}), logowaniem klientów zarejestrowanych (\texttt{E2}) oraz aktualizacją danych klientów i ulg przez pracownika (\texttt{E3}). Informacja o zalogowaniu (\textit{Klient zalogowany}) jest przekazywana do procesu \texttt{4}, dzięki czemu rezerwacje mogą składać i anulować tylko zalogowani użytkownicy.
+    \item \textbf{Proces \texttt{2} -- Obsługa pracowników (\texttt{PRACOWNICY}):} pozwala pracownikowi przeglądać, dodawać, edytować i usuwać dane pracowników oraz odbytych przez nich szkoleń w magazynie \texttt{D2}.
+    \item \textbf{Proces \texttt{3} -- Obsługa ofert i transportu (\texttt{OFERTY}):} udostępnia klientom listę i szczegóły ofert, a pracownikowi pozwala tworzyć, edytować i usuwać oferty, noclegi, miejsca pobytu i wycieczki (\texttt{D3}) oraz loty, lotniska, transfery i kierowców (\texttt{D4}). Dodatkowo sprawdza aktywne rezerwacje w \texttt{D5} (weryfikacja dostępności) oraz pobiera z \texttt{D2} dane pracownika przygotowującego ofertę.
+    \item \textbf{Proces \texttt{4} -- Obsługa rezerwacji (\texttt{REZERWACJE}):} obsługuje składanie i anulowanie rezerwacji przez zalogowanego klienta (\texttt{E2}), ich edycję, usuwanie i realizację przez pracownika (\texttt{E3}) oraz kontakt z obiektem noclegowym (\texttt{E4}). Korzysta z danych klienta i ulgi (\texttt{D1}), obsługującego pracownika (\texttt{D2}), oferty i hotelu (\texttt{D3}) oraz zapisuje i odczytuje rezerwacje wraz z ubezpieczeniami w \texttt{D5}.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.07\linewidth}|>{\raggedright\arraybackslash}p{0.24\linewidth}|>{\raggedright\arraybackslash}p{0.36\linewidth}|>{\raggedright\arraybackslash}p{0.25\linewidth}|}
+\hline
+\multicolumn{4}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Zestawienie magazynów danych na diagramie DFD (Poziom 1)}} \\ \hline
+\cellcolor{hdrgray}\textbf{Kod} & \cellcolor{hdrgray}\textbf{Nazwa magazynu} & \cellcolor{hdrgray}\textbf{Jakie dane przechowuje} & \cellcolor{hdrgray}\textbf{Które procesy korzystają} \\ \hline
+\textbf{D1} & Klienci i ulgi & Dane osobowe i kontaktowe klientów oraz przypisane im ulgi. & Zapis: \texttt{1} \newline Odczyt: \texttt{1}, \texttt{4} \\ \hline
+\rowcolor{zebrarow} \textbf{D2} & Pracownicy i szkolenia & Dane pracowników biura, ich stanowiska oraz ukończone szkolenia. & Zapis: \texttt{2} \newline Odczyt: \texttt{2}, \texttt{3}, \texttt{4} \\ \hline
+\textbf{D3} & Oferty, noclegi i wycieczki & Oferty wyjazdów (cena, harmonogram, atrakcje), miejsca pobytu, hotele i wycieczki. & Zapis: \texttt{3} \newline Odczyt: \texttt{3}, \texttt{4} \\ \hline
+\rowcolor{zebrarow} \textbf{D4} & Transport i kierowcy & Loty, lotniska, transfery (naziemne, lotniskowe, wycieczkowe) i dane kierowców. & Zapis: \texttt{3} \newline Odczyt: \texttt{3} \\ \hline
+\textbf{D5} & Rezerwacje i ubezpieczenia & Złożone rezerwacje klientów wraz z opcjonalnymi ubezpieczeniami. & Zapis: \texttt{4} \newline Odczyt: \texttt{3}, \texttt{4} \\ \hline
+\end{tabular}
+\caption{Charakterystyka pięciu magazynów danych wyodrębnionych na diagramie DFD Poziomu~1.}
+\label{tab:dfd_magazyny}
+\end{table}
+
+\begin{landscape}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\linewidth,height=0.82\textheight,keepaspectratio]{"Diagram DFD poziom 1.png"}
+    \caption{Diagram przepływu danych (DFD) -- Poziom 1 (4 procesy główne i 5 magazynów danych).}
+    \label{fig:dfd_poziom1}
+\end{figure}
+\end{landscape}
+
+\subsubsection{Analiza diagramu i wnioski dla modelu ERD}
+
+Po zbudowaniu obu poziomów diagramu sprawdziliśmy jego poprawność oraz wyciągnęliśmy wnioski przydatne w kolejnym kroku (przy tworzeniu diagramu ERD):
+\begin{itemize}
+    \item \textbf{Brak brakujących lub ,,martwych'' danych:} każdy z czterech procesów (\texttt{1}--\texttt{4}) ma zarówno dane wejściowe, jak i wyjściowe, a każdy z pięciu magazynów (\texttt{D1}--\texttt{D5}) jest jednocześnie zapisywany i odczytywany (Tabela~\ref{tab:dfd_magazyny}). Żaden użytkownik ani obiekt zewnętrzny nie sięga do magazynów z pominięciem procesu.
+    \item \textbf{Zgodność między Poziomem~0 a Poziomem~1:} wszystkie informacje wymieniane między systemem a otoczeniem na Poziomie~0 zostały zachowane na Poziomie~1 -- przepływy klienta niezarejestrowanego (\texttt{E1}), klienta zarejestrowanego (\texttt{E2}) i hotelu (\texttt{E4}) przeniesiono wprost do właściwych procesów, natomiast zbiorcze przepływy pracownika (\texttt{E3}) rozbito na cztery odpowiadające im obszary (Tabela~\ref{tab:dfd_bilansowanie}).
+    \item \textbf{Przejście od 5 magazynów do 16 encji ERD:} magazyny \texttt{D1}--\texttt{D5} bezpośrednio wyznaczają grupy obiektów w kolejnym podrozdziale (np. z \texttt{D1} powstają encje \texttt{Klient} i \texttt{Ulga}, z \texttt{D2} -- \texttt{Pracownik} i \texttt{Szkolenie}, z \texttt{D3} -- \texttt{Oferta}, \texttt{Miejsce\_pobytu}, \texttt{Nocleg} i \texttt{Wycieczka}, z \texttt{D4} -- \texttt{Lot}, \texttt{Lotniska}, trzy rodzaje transferów i \texttt{Kierowca}, a z \texttt{D5} -- \texttt{Rezerwacja} i \texttt{Ubezpieczenie}).
+    \item \textbf{Centralna rola ofert i rezerwacji:} na Poziomie~1 widać, że proces \texttt{4} (\textit{Obsługa rezerwacji}) łączy informacje aż z czterech magazynów (\texttt{D1}, \texttt{D2}, \texttt{D3}, \texttt{D5}), a \texttt{D3} jest najczęściej czytanym zbiorem -- zapowiada to, że na diagramie ERD centralnymi encjami będą właśnie \texttt{Oferta} oraz \texttt{Rezerwacja}.
+    \item \textbf{Rozdzielenie logiki aplikacji od bazy danych:} elementy takie jak sesja logowania (\textit{Klient zalogowany}), lista ulubionych ofert czy okna potwierdzania operacji są częścią przepływu pracy w aplikacji, więc nie wymagają osobnych encji w bazie danych.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.21\linewidth}|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.37\linewidth}|}
+\hline
+\multicolumn{3}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Zgodność przepływów między Poziomem 0 a Poziomem 1 (bilansowanie)}} \\ \hline
+\cellcolor{hdrgray}\textbf{Encja zewnętrzna} & \cellcolor{hdrgray}\textbf{Przepływy na Poziomie 0} & \cellcolor{hdrgray}\textbf{Rozbicie na Poziomie 1} \\ \hline
+\textbf{E1} Klient niezarejestrowany & Dane / potwierdzenie rejestracji; Wyszukiwanie / lista i szczegóły ofert & Proces \texttt{1} (rejestracja) oraz Proces \texttt{3} (przeglądanie ofert). \\ \hline
+\rowcolor{zebrarow} \textbf{E2} Klient zarejestrowany & Dane / potwierdzenie logowania; Wyszukiwanie i ulubione / lista ofert; Złożenie lub anulowanie / potwierdzenie & Proces \texttt{1} (logowanie), Proces \texttt{3} (oferty i ulubione) oraz Proces \texttt{4} (rezerwacje). \\ \hline
+\textbf{E3} Pracownik & Dane ofert, noclegów, wycieczek i transportu; Dane klientów, pracowników i rezerwacji; Dostępność i potwierdzenia; Listy danych & Rozbite na 4 procesy: \texttt{1} (klienci i ulgi), \texttt{2} (pracownicy i szkolenia), \texttt{3} (oferty, transport, dostępność), \texttt{4} (rezerwacje). \\ \hline
+\rowcolor{zebrarow} \textbf{E4} Obiekt noclegowy & Zapytanie i zgłoszenie pobytu; Potwierdzenie noclegu & Ta sama para przepływów podłączona do Procesu \texttt{4} (realizacja rezerwacji). \\ \hline
+\end{tabular}
+\caption{Sprawdzenie zgodności (bilansowania) przepływów granicznych między Poziomem~0 i Poziomem~1.}
+\label{tab:dfd_bilansowanie}
+\end{table}
+
 \subsection{Propozycja encji, atrybutów i powiązań (diagram ERD)}
 
-Na podstawie wymagań i funkcji wyodrębniliśmy \textbf{16 encji} oraz \textbf{18 związków} na diagramie logicznym ERD w notacji Barkera (Rys.~\ref{fig:model_logiczny}). Poniżej zebrano wszystkie encje z atrybutami i typami danych (Tabela~\ref{tab:encje_atrybuty}) oraz wszystkie 18 związków wraz z wyjaśnieniem (Tabela~\ref{tab:zwiazki_encje}).
+Na podstawie wymagań, zidentyfikowanych funkcji oraz magazynów danych z diagramu DFD wyodrębniliśmy \textbf{16 encji} oraz \textbf{18 związków} na diagramie logicznym ERD w notacji Barkera (Rys.~\ref{fig:model_logiczny}). Poniżej zebrano wszystkie encje z atrybutami i typami danych (Tabela~\ref{tab:encje_atrybuty}) oraz wszystkie 18 związków wraz z wyjaśnieniem (Tabela~\ref{tab:zwiazki_encje}).
 
 \begin{figure}[H]
     \centering
