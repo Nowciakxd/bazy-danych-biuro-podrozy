@@ -1446,4 +1446,597 @@ Domyślny poziom izolacji w Oracle to \textbf{\texttt{READ COMMITTED}}. Oracle p
     \item Gdy potrzebna jest pełna stałość danych podczas jednego długiego zestawienia (np. raport finansowy z całego dnia), Oracle pozwala włączyć poziom \textbf{\texttt{SERIALIZABLE}} -- wtedy cała transakcja widzi stan bazy dokładnie z chwili jej startu (a przy konflikcie zapisu dwóch osób na tym samym wierszu zwraca błąd \texttt{ORA-08177}).
 \end{itemize}
 
+\newpage
+
+% ==============================================================================
+\section{Projekt implementacyjny}
+% ==============================================================================
+
+\subsection{Środowisko uruchomieniowe i repozytorium projektu}
+
+Zaprojektowaną bazę danych w trzeciej postaci normalnej (\texttt{3NF}) wdrożono w systemie zarządzania relacyjną bazą danych \textbf{Oracle Database Free} uruchamianym lokalnie w kontenerze \textbf{Docker} (obraz \texttt{gvenzl/oracle-free:slim-faststart}, usługa \texttt{FREEPDB1}, port \texttt{1521}). Do codziennej pracy z bazą, wykonywania skryptów SQL, podglądu wyników kwerend oraz testowania współbieżnych sesji wykorzystano środowisko \textbf{DBeaver}.
+
+Po uruchomieniu kontenera poleceniem \texttt{docker compose up -d} (na podstawie pliku \texttt{docker-compose.yml}) utworzono dedykowane konto robocze projektu \texttt{biuro}:
+{\footnotesize
+\begin{verbatim}
+CREATE USER biuro IDENTIFIED BY Biuro123;
+GRANT CONNECT, RESOURCE, UNLIMITED TABLESPACE TO biuro;
+\end{verbatim}}
+
+Cały kod projektu -- w tym komplet skryptów SQL, dane testowe, scenariusze testowe, model Data Modeler, arkusze normalizacji oraz źródła diagramów -- jest przechowywany z zachowaniem pełnej historii zmian w repozytorium systemu kontroli wersji GitHub:
+\begin{center}
+\url{https://github.com/Nowciakxd/bazy-danych-biuro-podrozy}
+\end{center}
+
+Wszystkie skrypty SQL niezbędne do odtworzenia i przetestowania bazy umieszczono w katalogu \texttt{Wymagane pliki sql/} w kolejności ich uruchamiania (Tabela~\ref{tab:skrypty_sql}).
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.06\linewidth}|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.52\linewidth}|}
+\hline
+\multicolumn{3}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Zestawienie skryptów SQL w katalogu \texttt{Wymagane pliki sql/}}} \\ \hline
+\cellcolor{hdrgray}\textbf{Krok} & \cellcolor{hdrgray}\textbf{Nazwa pliku} & \cellcolor{hdrgray}\textbf{Przeznaczenie skryptu} \\ \hline
+1 & \texttt{01\_Utworzenie\_bazy\_danych.sql} & Skrypt DDL tworzący 27 tabel w \texttt{3NF}, 29 kluczy obcych, ograniczenia \texttt{PK}, \texttt{UNIQUE}, \texttt{NOT NULL}, \texttt{CHECK} oraz 9 jawnych indeksów. \\ \hline
+\rowcolor{zebrarow} 2 & \texttt{02\_Wprowadzenie\_wartości.sql} & Skrypt DML zasilający wszystkie 27 tabel spójnym zestawem danych testowych (z rozszerzeniami pod przypadki brzegowe kwerend i testów). \\ \hline
+3 & \texttt{03\_Kwerendy.sql} & Implementacja wszystkich 12 kwerend SQL (\texttt{K1}--\texttt{K12}) odpowiadających zapytaniom z algebry relacyjnej (wybierające, złączenia, operacje na zbiorach, agregacje). \\ \hline
+\rowcolor{zebrarow} 4 & \texttt{04\_testy\_integralności.sql} & Zestaw testów ograniczeń integralności (przypadki poprawne wycofywane przez \texttt{ROLLBACK} oraz celowe próby naruszenia \texttt{PK}, \texttt{FK}, \texttt{UNIQUE}, \texttt{NOT NULL} i \texttt{CHECK}). \\ \hline
+5 & \texttt{05\_deadlock.sql} & Scenariusze współbieżnego wykonywania transakcji w dwóch sesjach Oracle: demonstracja zakleszczenia (\texttt{ORA-00060}), zapobieganie oraz weryfikacja \texttt{READ COMMITTED}. \\ \hline
+\end{tabular}
+\caption{Wykaz skryptów SQL i kolejność odtwarzania bazy danych w środowisku Oracle.}
+\label{tab:skrypty_sql}
+\end{table}
+
+\subsection{Utworzenie struktury bazy danych (skrypt DDL)}
+
+Strukturę bazy danych tworzy skrypt \texttt{01\_Utworzenie\_bazy\_danych.sql} (uruchamiany na schemacie \texttt{biuro}). Zaimplementowano w nim dokładnie \textbf{27 tabel} wynikających z normalizacji do \texttt{3NF} (16 tabel głównych oraz 11 tabel asocjacyjnych) i \textbf{29 kluczy obcych}. Dla zapewnienia pełnej przenośności i uniknięcia problemów z kodowaniem oraz cytowaniem identyfikatorów w Oracle przyjęto następujące konwencje techniczne:
+\begin{itemize}
+    \item W nazwach tabel i kolumn pominięto polskie znaki diakrytyczne (np. \texttt{Liczba\_osob}, \texttt{Miejscowosc}, \texttt{Data\_waznosci\_dokumentu}, \texttt{Stopien}, \texttt{Adres\_poczatkowy}) oraz zastąpiono myślniki z diagramu Data Modelera podkreślnikami (np. \texttt{Lot\_Lotnisko}, \texttt{Klient\_Rezerwacja}, \texttt{Oferta\_Lot}).
+    \item W tabelach podrzędnych zastosowano krótkie, spójne nazwy kluczy obcych (np. \texttt{Id\_oferty}, \texttt{Id\_klienta}, \texttt{Id\_kierowcy}), zgodne z zapisem z normalizacji (\texttt{Minimalizacja.xlsx}) oraz z kwerendami algebry relacyjnej.
+    \item Wszystkie ograniczenia otrzymały czytelne, jednoznaczne nazwy z prefiksami \texttt{pk\_}, \texttt{fk\_}, \texttt{uq\_}, \texttt{nn\_} oraz \texttt{ck\_}, co ułatwia diagnozowanie komunikatów błędów Oracle (\texttt{ORA-*}).
+\end{itemize}
+
+Zestawienie zaimplementowanych ograniczeń integralności oraz indeksów przedstawiono w Tabeli~\ref{tab:ddl_ograniczenia}. Oprócz 9 jawnie utworzonych indeksów (\texttt{ix\_*}) Oracle automatycznie zakłada unikalne indeksy dla wszystkich 27 kluczy głównych oraz 5 ograniczeń \texttt{UNIQUE} (w tym m.in. na \texttt{Klient.PESEL} i \texttt{Rezerwacja.Numer\_rezerwacji}).
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.21\linewidth}|>{\raggedright\arraybackslash}p{0.71\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Zestawienie ograniczeń integralności i indeksów w skrypcie DDL}} \\ \hline
+\cellcolor{hdrgray}\textbf{Kategoria} & \cellcolor{hdrgray}\textbf{Zaimplementowane elementy w \texttt{01\_Utworzenie\_bazy\_danych.sql}} \\ \hline
+\textbf{Klucze główne (\texttt{PK})} & 16 prostych kluczy głównych (typ \texttt{INTEGER}) w tabelach encji głównych oraz 11 złożonych kluczy głównych (pary kolumn \texttt{PK+FK}) w tabelach asocjacyjnych. \\ \hline
+\rowcolor{zebrarow} \textbf{Klucze obce (\texttt{FK})} & 29 kluczy obcych (7 z relacji $1:N$ + 22 w 11 tabelach asocjacyjnych $M:N$). Opcjonalne (dopuszczające \texttt{NULL}): \texttt{Klient.Id\_ulgi}, \texttt{Oferta.Id\_transferu\_naziemnego}, \texttt{Rezerwacja.Id\_ubezpieczenia}. \\ \hline
+\textbf{Unikalność (\texttt{UNIQUE})} & 5 ograniczeń: \texttt{uq\_kl\_pesel} (\texttt{Klient.PESEL}), \texttt{uq\_prac\_pesel} (\texttt{Pracownik.PESEL}), \texttt{uq\_kier\_pesel} (\texttt{Kierowca.PESEL}), \texttt{uq\_lotniska\_numer} (\texttt{Lotniska.Numer}), \texttt{uq\_rez\_nr} (\texttt{Rezerwacja.Numer\_rezerwacji}). \\ \hline
+\rowcolor{zebrarow} \textbf{Wymagalność (\texttt{NOT NULL})} & Wszystkie kolumny wymagane biznesowo posiadają nazwane ograniczenia \texttt{nn\_*}; puste wartości dopuszczono wyłącznie dla opcjonalnych kluczy obcych oraz pola \texttt{Ubezpieczenie.Dodatkowe\_informacje}. \\ \hline
+\textbf{Reguły domenowe (\texttt{CHECK})} & 8 ograniczeń: \texttt{ck\_ubezp\_stopien} (\texttt{Stopien BETWEEN 1 AND 3}), \texttt{ck\_ubezp\_cena} (\texttt{Cena >= 0}), \texttt{ck\_lot\_daty} (\texttt{Data\_przylotu >= Data\_odlotu}), \texttt{ck\_kier\_zatr} oraz \texttt{ck\_prac\_zatr} (\texttt{Data\_zatrudnienia >= Data\_urodzenia}), \texttt{ck\_oferta\_cena} (\texttt{Cena > 0}), \texttt{ck\_rez\_osob} (\texttt{Liczba\_osob > 0}), \texttt{ck\_ll\_typ} (\texttt{Typ\_operacji IN ('Wylot','Przylot')}). \\ \hline
+\rowcolor{zebrarow} \textbf{Indeksy jawne (\texttt{INDEX})} & 9 indeksów B-drzewa przyspieszających złączenia i wyszukiwanie: \texttt{ix\_klient\_ulga}, \texttt{ix\_klient\_nazwisko}, \texttt{ix\_oferta\_cena}, \texttt{ix\_oferta\_tn}, \texttt{ix\_rez\_oferta}, \texttt{ix\_rez\_pracownik}, \texttt{ix\_rez\_ubezpieczen}, \texttt{ix\_tl\_kierowca}, \texttt{ix\_tw\_kierowca}. \\ \hline
+\end{tabular}
+\caption{Podsumowanie ograniczeń integralności i indeksów zdefiniowanych w skrypcie DDL.}
+\label{tab:ddl_ograniczenia}
+\end{table}
+
+Poniżej zaprezentowano reprezentatywne fragmenty skryptu \texttt{01\_Utworzenie\_bazy\_danych.sql} ilustrujące definicję tabeli głównej z wieloma ograniczeniami (\texttt{Rezerwacja}), tabeli asocjacyjnej z dodatkowym atrybutem i kluczem złożonym (\texttt{Lot\_Lotnisko}) oraz tworzenie indeksów (pełny skrypt znajduje się w repozytorium projektu).
+
+{\scriptsize
+\begin{verbatim}
+CREATE TABLE Rezerwacja (
+    Id_rezerwacji    INTEGER CONSTRAINT pk_rez PRIMARY KEY,
+    Numer_rezerwacji INTEGER CONSTRAINT nn_rez_nr NOT NULL,
+    Data_rezerwacji  DATE    CONSTRAINT nn_rez_data NOT NULL,
+    Liczba_osob      INTEGER CONSTRAINT nn_rez_osob NOT NULL,
+    Id_oferty        INTEGER CONSTRAINT nn_rez_oferta NOT NULL,
+    Id_pracownika    INTEGER CONSTRAINT nn_rez_prac NOT NULL,
+    Id_ubezpieczenia INTEGER, -- opcjonalne (NULL = brak ubezpieczenia)
+    CONSTRAINT uq_rez_nr     UNIQUE (Numer_rezerwacji),
+    CONSTRAINT ck_rez_osob   CHECK (Liczba_osob > 0),
+    CONSTRAINT fk_rez_oferta FOREIGN KEY (Id_oferty)
+        REFERENCES Oferta (Id_oferty),
+    CONSTRAINT fk_rez_prac   FOREIGN KEY (Id_pracownika)
+        REFERENCES Pracownik (Id_pracownika),
+    CONSTRAINT fk_rez_ubezp  FOREIGN KEY (Id_ubezpieczenia)
+        REFERENCES Ubezpieczenie (Id_ubezpieczenia)
+);
+
+CREATE TABLE Lot_Lotnisko (
+    Id_lotu      INTEGER           NOT NULL,
+    Id_lotniska  INTEGER           NOT NULL,
+    Typ_operacji VARCHAR2(20 CHAR) CONSTRAINT nn_ll_typ NOT NULL,
+    CONSTRAINT pk_lot_lotn PRIMARY KEY (Id_lotu, Id_lotniska),
+    CONSTRAINT ck_ll_typ   CHECK (Typ_operacji IN ('Wylot', 'Przylot')),
+    CONSTRAINT fk_ll_lot   FOREIGN KEY (Id_lotu) REFERENCES Lot (Id_lotu),
+    CONSTRAINT fk_ll_lotn  FOREIGN KEY (Id_lotniska)
+        REFERENCES Lotniska (Id_lotniska)
+);
+
+-- Przykladowe indeksy na kluczach obcych i kolumnach wyszukiwania
+CREATE INDEX ix_klient_nazwisko ON Klient (Nazwisko);
+CREATE INDEX ix_oferta_cena     ON Oferta (Cena);
+CREATE INDEX ix_rez_oferta      ON Rezerwacja (Id_oferty);
+\end{verbatim}}
+
+\subsection{Wprowadzenie danych testowych (skrypt DML)}
+
+Dane testowe wprowadzane są skryptem \texttt{02\_Wprowadzenie\_wartości.sql}. Zawiera on instrukcje \texttt{INSERT} dla wszystkich 27 tabel, ułożone w kolejności uwzględniającej zależności kluczy obcych (najpierw tabele słownikowe i niezależne encje główne, następnie encje z kluczami obcymi, a na końcu 11 tabel asocjacyjnych) i zatwierdzone poleceniem \texttt{COMMIT}.
+
+Podstawą danych testowych są dokładnie te same obiekty i relacje, które wykorzystano w arkuszu \texttt{Minimalizacja.xlsx} (identyfikatory zamieniono z prefiksów tekstowych typu \texttt{OF1}, \texttt{R101} na liczby całkowite \texttt{1}, \texttt{101} zgodnie z typem \texttt{INTEGER}). Aby umożliwić pełną weryfikację przypadków brzegowych w kwerendach oraz testach integralności, dane testowe świadomie rozszerzono o trzy przypadki:
+\begin{enumerate}
+    \item Dodano pracownika nr~4 (\texttt{Jan Testowy}, stanowisko \texttt{Stazysta}) bez żadnego przypisanego szkolenia -- pozwala to pozytywnie zweryfikować kwerendę \texttt{K5} (różnica zbiorów \texttt{MINUS}).
+    \item Dodano ofertę nr~5 (cena \texttt{3100 PLN}, \texttt{Id\_transferu\_naziemnego = NULL}) bez żadnej złożonej rezerwacji -- pozwala to zweryfikować kwerendę \texttt{K6} (\texttt{MINUS}), opcjonalność klucza obcego w \texttt{Oferta} oraz złączenie zewnętrzne \texttt{LEFT JOIN} w kwerendzie \texttt{K10}.
+    \item W rezerwacji nr~105 ustawiono \texttt{Id\_ubezpieczenia = NULL} -- pozwala to zweryfikować opcjonalność ubezpieczenia przy rezerwacji oraz poprawne działanie złączenia \texttt{LEFT JOIN} w kwerendzie \texttt{K3} (klientka Anna Kowalska nie traci rezerwacji bez ubezpieczenia).
+\end{enumerate}
+
+Liczbę wierszy załadowanych do wszystkich 27 tabel podsumowuje Tabela~\ref{tab:dane_testowe}.
+
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.31\linewidth}|>{\centering\arraybackslash}p{0.09\linewidth}|>{\raggedright\arraybackslash}p{0.41\linewidth}|>{\centering\arraybackslash}p{0.09\linewidth}|}
+\hline
+\multicolumn{4}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Liczba rekordów wprowadzonych skryptem \texttt{02\_Wprowadzenie\_wartości.sql} (łącznie 134 wiersze w 27 tabelach)}} \\ \hline
+\cellcolor{hdrgray}\textbf{Tabela główna} & \cellcolor{hdrgray}\textbf{Wiersze} & \cellcolor{hdrgray}\textbf{Tabela asocjacyjna / główna} & \cellcolor{hdrgray}\textbf{Wiersze} \\ \hline
+\texttt{Ulga} & 3 & \texttt{Oferta} & 5 \\ \hline
+\rowcolor{zebrarow} \texttt{Ubezpieczenie} & 3 & \texttt{Rezerwacja} & 5 \\ \hline
+\texttt{Szkolenie} & 3 & \texttt{Oferta\_Wycieczka} & 5 \\ \hline
+\rowcolor{zebrarow} \texttt{Miejsce\_pobytu} & 6 & \texttt{Wycieczka\_Transfer\_wycieczkowy} & 7 \\ \hline
+\texttt{Nocleg} & 5 & \texttt{Oferta\_Transfer\_lotniskowy} & 5 \\ \hline
+\rowcolor{zebrarow} \texttt{Lotniska} & 6 & \texttt{Transfer\_naziemny\_Kierowca} & 4 \\ \hline
+\texttt{Lot} & 5 & \texttt{Oferta\_Lot} & 5 \\ \hline
+\rowcolor{zebrarow} \texttt{Kierowca} & 3 & \texttt{Lot\_Lotnisko} & 10 \\ \hline
+\texttt{Pracownik} & 4 & \texttt{Oferta\_Miejsce\_pobytu} & 6 \\ \hline
+\rowcolor{zebrarow} \texttt{Klient} & 4 & \texttt{Oferta\_Nocleg} & 5 \\ \hline
+\texttt{Transfer\_naziemny} & 3 & \texttt{Klient\_Rezerwacja} & 6 \\ \hline
+\rowcolor{zebrarow} \texttt{Transfer\_lotniskowy} & 5 & \texttt{Szkolenie\_Pracownik} & 5 \\ \hline
+\texttt{Transfer\_wycieczkowy} & 6 & \texttt{Pracownik\_Oferta} & 5 \\ \hline
+\rowcolor{zebrarow} \texttt{Wycieczka} & 5 & \textbf{Razem (27 tabel)} & \textbf{134} \\ \hline
+\end{tabular}
+\caption{Zestawienie liczby rekordów testowych wprowadzonych do bazy danych.}
+\label{tab:dane_testowe}
+\end{table}
+
+\subsection{Implementacja i wyniki kwerend SQL (\texttt{K1}--\texttt{K12})}
+
+Wszystkie 12 zapytań zaprojektowanych w części logicznej w algebrze relacyjnej (podrozdział~2.5) zaimplementowano w dialekcie Oracle SQL w skrypcie \texttt{03\_Kwerendy.sql}. Zbiór obejmuje kwerendy wybierające, wielotabelowe złączenia wewnętrzne i zewnętrzne, operacje na zbiorach (\texttt{MINUS}, \texttt{UNION}) oraz zapytania agregujące (\texttt{GROUP BY}, \texttt{HAVING}, \texttt{COUNT}, \texttt{SUM}, \texttt{AVG}, \texttt{MAX}).
+
+W dwóch przypadkach względem podstawowego zapisu algebry relacyjnej celowo zastosowano w SQL złączenie zewnętrzne \texttt{LEFT JOIN}:
+\begin{itemize}
+    \item w kwerendzie \texttt{K3} -- aby w wyniku pojawiła się także rezerwacja nr~\texttt{202605} Anny Kowalskiej bez wykupionego ubezpieczenia (\texttt{NULL}),
+    \item w kwerendzie \texttt{K10} -- aby uwzględnić również ofertę nr~\texttt{5}, dla której nie złożono jeszcze żadnej rezerwacji (funkcja \texttt{NVL} zamienia pustą sumę osób na \texttt{0}).
+\end{itemize}
+
+Poniżej przedstawiono kod SQL każdej z 12 kwerend wraz z wynikami uzyskanymi na danych testowych.
+
+\subsubsection*{Kwerenda K1 -- Oferty w walucie \texttt{PLN} w cenie do 5000}
+{\scriptsize
+\begin{verbatim}
+SELECT Id_oferty, Cena, Harmonogram
+FROM Oferta
+WHERE Waluta = 'PLN' AND Cena <= 5000;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|c|r|l|}
+\hline
+\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Cena} & \cellcolor{hdrgray}\textbf{Harmonogram} \\ \hline
+1 & 4200 & 7 dni: przelot, wypoczynek, rejs na Symi \\ \hline
+\rowcolor{zebrarow} 2 & 2600 & 5 dni: przelot do Pragi, objazd Praga-Wieden \\ \hline
+5 & 3100 & 4 dni: oferta testowa bez rezerwacji \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K1} (3 wiersze).}
+\end{table}
+
+\subsubsection*{Kwerenda K2 -- Klienci z ulgą \texttt{'Studencka'} i datą ważności dokumentu}
+{\scriptsize
+\begin{verbatim}
+SELECT k.Imie, k.Nazwisko, k.PESEL, u.Data_waznosci_dokumentu
+FROM Klient k
+JOIN Ulga u ON k.Id_ulgi = u.Id_ulgi
+WHERE u.Rodzaj = 'Studencka';
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|l|l|c|c|}
+\hline
+\cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} & \cellcolor{hdrgray}\textbf{PESEL} & \cellcolor{hdrgray}\textbf{Data\_waznosci\_dokumentu} \\ \hline
+Anna & Kowalska & 98051201234 & 2027-10-31 \\ \hline
+\rowcolor{zebrarow} John & Smith & 88091401111 & 2027-10-31 \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K2} (2 wiersze).}
+\end{table}
+
+\subsubsection*{Kwerenda K3 -- Rezerwacje Anny Kowalskiej z ceną oferty i ubezpieczeniem}
+{\scriptsize
+\begin{verbatim}
+SELECT r.Numer_rezerwacji, r.Data_rezerwacji,
+       o.Cena AS Cena_oferty, ub.Nazwa AS Nazwa_ubezpieczenia
+FROM Klient k
+JOIN Klient_Rezerwacja kr ON k.Id_klienta = kr.Id_klienta
+JOIN Rezerwacja r ON kr.Id_rezerwacji = r.Id_rezerwacji
+JOIN Oferta o ON r.Id_oferty = o.Id_oferty
+LEFT JOIN Ubezpieczenie ub ON r.Id_ubezpieczenia = ub.Id_ubezpieczenia
+WHERE k.Imie = 'Anna' AND k.Nazwisko = 'Kowalska';
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|c|c|r|l|}
+\hline
+\cellcolor{hdrgray}\textbf{Numer\_rezerwacji} & \cellcolor{hdrgray}\textbf{Data\_rezerwacji} & \cellcolor{hdrgray}\textbf{Cena\_oferty} & \cellcolor{hdrgray}\textbf{Nazwa\_ubezpieczenia} \\ \hline
+202601 & 2026-06-01 & 4200 & Komfort \\ \hline
+\rowcolor{zebrarow} 202603 & 2026-06-05 & 5900 & VIP All-Risk \\ \hline
+202605 & 2026-06-10 & 4200 & \textit{NULL} \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K3} (3 wiersze; widoczny brak ubezpieczenia przy rezerwacji \texttt{202605}).}
+\end{table}
+
+\subsubsection*{Kwerenda K4 -- Oferty w Grecji z noclegiem o standardzie \texttt{'5 gwiazdek'}}
+{\scriptsize
+\begin{verbatim}
+SELECT DISTINCT o.Id_oferty, mp.Miejscowosc,
+       n.Nazwa AS Nazwa_hotelu, o.Cena
+FROM Oferta o
+JOIN Oferta_Miejsce_pobytu omp ON o.Id_oferty = omp.Id_oferty
+JOIN Miejsce_pobytu mp ON omp.Id_miejsca = mp.Id_miejsca
+JOIN Oferta_Nocleg onocl ON o.Id_oferty = onocl.Id_oferty
+JOIN Nocleg n ON onocl.Id_noclegu = n.Id_noclegu
+WHERE mp.Kraj = 'Grecja' AND n.Standard = '5 gwiazdek';
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|c|l|l|r|}
+\hline
+\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Miejscowosc} & \cellcolor{hdrgray}\textbf{Nazwa\_hotelu} & \cellcolor{hdrgray}\textbf{Cena} \\ \hline
+3 & Heraklion (Kreta) & Hotel Knossos Royal & 5900 \\ \hline
+\rowcolor{zebrarow} 3 & Santorini & Hotel Knossos Royal & 5900 \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K4} (2 wiersze).}
+\end{table}
+
+\subsubsection*{Kwerenda K5 -- Pracownicy bez żadnego szkolenia (różnica zbiorów \texttt{MINUS})}
+{\scriptsize
+\begin{verbatim}
+SELECT Id_pracownika, Imie, Nazwisko
+FROM Pracownik
+MINUS
+SELECT p.Id_pracownika, p.Imie, p.Nazwisko
+FROM Pracownik p
+JOIN Szkolenie_Pracownik sp ON p.Id_pracownika = sp.Id_pracownika;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|c|l|l|}
+\hline
+\cellcolor{hdrgray}\textbf{Id\_pracownika} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} \\ \hline
+4 & Jan & Testowy \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K5} (1 wiersz).}
+\end{table}
+
+\subsubsection*{Kwerenda K6 -- Oferty bez żadnej rezerwacji (różnica zbiorów \texttt{MINUS})}
+{\scriptsize
+\begin{verbatim}
+SELECT Id_oferty, Cena, Harmonogram
+FROM Oferta
+MINUS
+SELECT DISTINCT o.Id_oferty, o.Cena, o.Harmonogram
+FROM Oferta o
+JOIN Rezerwacja r ON o.Id_oferty = r.Id_oferty;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|c|r|l|}
+\hline
+\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Cena} & \cellcolor{hdrgray}\textbf{Harmonogram} \\ \hline
+5 & 3100 & 4 dni: oferta testowa bez rezerwacji \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K6} (1 wiersz).}
+\end{table}
+
+\subsubsection*{Kwerenda K7 -- Loty z lotniskiem wylotu i przylotu w jednym wierszu}
+{\scriptsize
+\begin{verbatim}
+SELECT l.Id_lotu, l.Nazwa_samolotu, l.Data_odlotu,
+       lw.Nazwa AS Lotn_wylotu, lp.Nazwa AS Lotn_przylotu
+FROM Lot l
+JOIN Lot_Lotnisko llw
+     ON l.Id_lotu = llw.Id_lotu AND llw.Typ_operacji = 'Wylot'
+JOIN Lotniska lw ON llw.Id_lotniska = lw.Id_lotniska
+JOIN Lot_Lotnisko llp
+     ON l.Id_lotu = llp.Id_lotu AND llp.Typ_operacji = 'Przylot'
+JOIN Lotniska lp ON llp.Id_lotniska = lp.Id_lotniska;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|l|c|l|l|}
+\hline
+\cellcolor{hdrgray}\textbf{Id\_lotu} & \cellcolor{hdrgray}\textbf{Nazwa\_samolotu} & \cellcolor{hdrgray}\textbf{Data\_odlotu} & \cellcolor{hdrgray}\textbf{Lotn\_wylotu} & \cellcolor{hdrgray}\textbf{Lotn\_przylotu} \\ \hline
+1 & SP-LWA & 2026-07-10 & Lotnisko Chopina w Warszawie & Port Lotniczy Rodos-Diagoras \\ \hline
+\rowcolor{zebrarow} 2 & SP-LWC & 2026-07-15 & Port Lotniczy Krakow-Balice & Port Lotniczy Praga im. Vaclava Havla \\ \hline
+3 & SP-LWB & 2026-08-05 & Port Lotniczy Krakow-Balice & Port Lotniczy Heraklion \\ \hline
+\rowcolor{zebrarow} 4 & SP-LRF & 2026-09-12 & Lotnisko Chopina w Warszawie & Port Lotniczy Bangkok-Suvarnabhumi \\ \hline
+5 & SP-LRG & 2026-09-24 & Port Lotniczy Bangkok-Suvarnabhumi & Lotnisko Chopina w Warszawie \\ \hline
+\end{tabular}%
+}
+\caption{Wynik wykonania kwerendy \texttt{K7} (5 wierszy).}
+\end{table}
+
+\subsubsection*{Kwerenda K8 -- Wycieczki rodzaju \texttt{'Morska'} z transferem i kierowcą}
+{\scriptsize
+\begin{verbatim}
+SELECT w.Nazwa_wycieczki, tw.Nazwa AS Nazwa_transferu,
+       k.Imie, k.Nazwisko
+FROM Wycieczka w
+JOIN Wycieczka_Transfer_wycieczkowy wtw
+     ON w.Id_wycieczki = wtw.Id_wycieczki
+JOIN Transfer_wycieczkowy tw
+     ON wtw.Id_transferu_wycieczkowego = tw.Id_transferu_wycieczkowego
+JOIN Kierowca k ON tw.Id_kierowcy = k.Id_kierowcy
+WHERE w.Rodzaj = 'Morska';
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\cellcolor{hdrgray}\textbf{Nazwa\_wycieczki} & \cellcolor{hdrgray}\textbf{Nazwa\_transferu} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} \\ \hline
+Rejs morski na wyspe Symi & Statek Posejdon & Tomasz & Wojcik \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K8} (1 wiersz).}
+\end{table}
+
+\subsubsection*{Kwerenda K9 -- Kierowcy obsługujący transfer lotniskowy lub naziemny (\texttt{UNION})}
+{\scriptsize
+\begin{verbatim}
+SELECT k.Id_kierowcy, k.Imie, k.Nazwisko
+FROM Kierowca k
+JOIN Transfer_lotniskowy tl ON k.Id_kierowcy = tl.Id_kierowcy
+UNION
+SELECT k.Id_kierowcy, k.Imie, k.Nazwisko
+FROM Kierowca k
+JOIN Transfer_naziemny_Kierowca tnk ON k.Id_kierowcy = tnk.Id_kierowcy;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|c|l|l|}
+\hline
+\cellcolor{hdrgray}\textbf{Id\_kierowcy} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} \\ \hline
+1 & Jan & Mazur \\ \hline
+\rowcolor{zebrarow} 2 & Tomasz & Wojcik \\ \hline
+3 & Marek & Dabrowski \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K9} (3 wiersze -- bez duplikatów dzięki \texttt{UNION}).}
+\end{table}
+
+\subsubsection*{Kwerenda K10 -- Popularność ofert (liczba rezerwacji i suma osób)}
+{\scriptsize
+\begin{verbatim}
+SELECT o.Id_oferty,
+       COUNT(r.Id_rezerwacji) AS Liczba_rez,
+       NVL(SUM(r.Liczba_osob), 0) AS Suma_osob
+FROM Oferta o
+LEFT JOIN Rezerwacja r ON o.Id_oferty = r.Id_oferty
+GROUP BY o.Id_oferty;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|c|c|c|}
+\hline
+\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Liczba\_rez} & \cellcolor{hdrgray}\textbf{Suma\_osob} \\ \hline
+1 & 2 & 3 \\ \hline
+\rowcolor{zebrarow} 2 & 1 & 4 \\ \hline
+3 & 1 & 2 \\ \hline
+\rowcolor{zebrarow} 4 & 1 & 1 \\ \hline
+5 & 0 & 0 \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K10} (5 wierszy).}
+\end{table}
+
+\subsubsection*{Kwerenda K11 -- Pracownicy z więcej niż jedną obsłużoną rezerwacją}
+{\scriptsize
+\begin{verbatim}
+SELECT p.Imie, p.Nazwisko, p.Typ_pracownika,
+       COUNT(r.Id_rezerwacji) AS Liczba_rez
+FROM Pracownik p
+JOIN Rezerwacja r ON p.Id_pracownika = r.Id_pracownika
+GROUP BY p.Id_pracownika, p.Imie, p.Nazwisko, p.Typ_pracownika
+HAVING COUNT(r.Id_rezerwacji) > 1;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|l|l|l|c|}
+\hline
+\cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} & \cellcolor{hdrgray}\textbf{Typ\_pracownika} & \cellcolor{hdrgray}\textbf{Liczba\_rez} \\ \hline
+Katarzyna & Nowak & Specjalista ds. sprzedazy & 2 \\ \hline
+\rowcolor{zebrarow} Aleksandra & Sikora & Mlodszy doradca klienta & 2 \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K11} (2 wiersze).}
+\end{table}
+
+\subsubsection*{Kwerenda K12 -- Średnia i maksymalna cena oferty dla każdego kraju}
+{\scriptsize
+\begin{verbatim}
+SELECT mp.Kraj,
+       AVG(o.Cena) AS Srednia_cena,
+       MAX(o.Cena) AS Maks_cena
+FROM Miejsce_pobytu mp
+JOIN Oferta_Miejsce_pobytu omp ON mp.Id_miejsca = omp.Id_miejsca
+JOIN Oferta o ON omp.Id_oferty = o.Id_oferty
+GROUP BY mp.Kraj;
+\end{verbatim}}
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|l|r|r|}
+\hline
+\cellcolor{hdrgray}\textbf{Kraj} & \cellcolor{hdrgray}\textbf{Srednia\_cena} & \cellcolor{hdrgray}\textbf{Maks\_cena} \\ \hline
+Grecja & 5333,33 & 5900 \\ \hline
+\rowcolor{zebrarow} Czechy & 2600,00 & 2600 \\ \hline
+Austria & 2600,00 & 2600 \\ \hline
+\rowcolor{zebrarow} Tajlandia & 7800,00 & 7800 \\ \hline
+\end{tabular}
+\caption{Wynik wykonania kwerendy \texttt{K12} (4 wiersze; dla Grecji średnia liczona jest z 3 powiązań miejsc pobytu: Rodos 4200, Heraklion 5900 i Santorini 5900).}
+\end{table}
+
+\subsection{Testy ograniczeń integralności bazy danych}
+
+W celu potwierdzenia skuteczności wszystkich ograniczeń zdefiniowanych w skrypcie DDL przygotowano scenariusz testowy w pliku \texttt{04\_testy\_integralności.sql}. Testy obejmują zarówno \textbf{przypadki poprawne} (weryfikujące m.in. opcjonalne klucze obce i wartości graniczne reguł \texttt{CHECK}; po każdym teście wykonywane jest \texttt{ROLLBACK}, aby nie zmieniać danych testowych), jak i \textbf{celowe próby naruszenia reguł} (\texttt{PK} prosty i złożony, \texttt{FK} przy \texttt{INSERT} i \texttt{DELETE}, \texttt{UNIQUE}, \texttt{NOT NULL} oraz wszystkie klasy ograniczeń \texttt{CHECK}). Pełne zestawienie przeprowadzonych przypadków testowych zawiera Tabela~\ref{tab:testy_integralnosci}.
+
+\begin{longtable}{|>{\centering\arraybackslash}p{0.06\linewidth}|>{\raggedright\arraybackslash}p{0.16\linewidth}|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.36\linewidth}|}
+\caption{Zestawienie testów ograniczeń integralności bazy danych (\texttt{04\_testy\_integralności.sql}).} \label{tab:testy_integralnosci} \\
+\hline
+\multicolumn{4}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Testy ograniczeń integralności -- przypadki poprawne (T1--T4) i próby naruszenia (T5--T16)}} \\ \hline
+\cellcolor{hdrgray}\textbf{ID} & \cellcolor{hdrgray}\textbf{Typ / Reguła} & \cellcolor{hdrgray}\textbf{Opis przypadku testowego} & \cellcolor{hdrgray}\textbf{Oczekiwany wynik / komunikat Oracle} \\ \hline
+\endfirsthead
+
+\hline
+\multicolumn{4}{|c|}{\cellcolor{hdrgray}\tablename\ \thetable{} -- kontynuacja} \\ \hline
+\cellcolor{hdrgray}\textbf{ID} & \cellcolor{hdrgray}\textbf{Typ / Reguła} & \cellcolor{hdrgray}\textbf{Opis przypadku testowego} & \cellcolor{hdrgray}\textbf{Oczekiwany wynik / komunikat Oracle} \\ \hline
+\endhead
+
+\hline
+\multicolumn{4}{|r|}{\textit{Ciąg dalszy na następnej stronie}} \\ \hline
+\endfoot
+
+\hline
+\endlastfoot
+
+T1 & Poprawny (\texttt{FK} opcj., \texttt{CHECK}) & \texttt{INSERT} rezerwacji nr \texttt{202699} bez ubezpieczenia (\texttt{Id\_ubezpieczenia = NULL}), 2 os., istniejąca oferta i pracownik + \texttt{ROLLBACK}. & Sukces (\texttt{1 row inserted}), następnie wycofanie zmian. Potwierdza opcjonalność \texttt{fk\_rez\_ubezp}. \\ \hline
+\rowcolor{zebrarow} T2 & Poprawny (\texttt{FK} opcj., \texttt{UNIQUE}) & \texttt{INSERT} klienta z nowym PESEL-em \texttt{'99020212345'} i bez ulgi (\texttt{Id\_ulgi = NULL}) + \texttt{ROLLBACK}. & Sukces (\texttt{1 row inserted}). Potwierdza opcjonalność \texttt{fk\_kl\_ulga} i walidację \texttt{uq\_kl\_pesel}. \\ \hline
+T3 & Poprawny (\texttt{CHECK} graniczny) & \texttt{INSERT} ubezpieczenia z wartościami granicznymi \texttt{Stopien = 3} i \texttt{Cena = 0} + \texttt{ROLLBACK}. & Sukces (\texttt{1 row inserted}). Potwierdza akceptację wartości brzegowych \texttt{ck\_ubezp\_stopien} i \texttt{ck\_ubezp\_cena}. \\ \hline
+\rowcolor{zebrarow} T4 & Poprawny (\texttt{CHECK} daty i lista) & \texttt{INSERT} lotu z równą datą odlotu i przylotu (\texttt{2026-10-01}) oraz rekordu \texttt{Lot\_Lotnisko} z \texttt{'Wylot'} + \texttt{ROLLBACK}. & Sukces (\texttt{2x 1 row inserted}). Potwierdza poprawność \texttt{ck\_lot\_daty} i \texttt{ck\_ll\_typ}. \\ \hline
+T5 & Naruszenie \texttt{PK} (\texttt{pk\_oferta}) & Próba \texttt{INSERT} oferty z istniejącym już identyfikatorem \texttt{Id\_oferty = 1}. & Odrzucono: \texttt{ORA-00001: unique constraint (BIURO.PK\_OFERTA) violated}. \\ \hline
+\rowcolor{zebrarow} T6 & Naruszenie \texttt{PK} złożonego (\texttt{pk\_of\_wyc}) & Próba \texttt{INSERT} istniejącej pary \texttt{(1, 1)} do tabeli łączącej \texttt{Oferta\_Wycieczka}. & Odrzucono: \texttt{ORA-00001: unique constraint (BIURO.PK\_OF\_WYC) violated}. \\ \hline
+T7 & Naruszenie \texttt{FK} przy \texttt{INSERT} & Próba \texttt{INSERT} rezerwacji wskazującej na nieistniejącą ofertę \texttt{Id\_oferty = 9999}. & Odrzucono: \texttt{ORA-02291: integrity constraint (BIURO.FK\_REZ\_OFERTA) violated - parent key not found}. \\ \hline
+\rowcolor{zebrarow} T8 & Naruszenie \texttt{FK} przy \texttt{DELETE} & Próba \texttt{DELETE FROM Oferta WHERE Id\_oferty = 1}, gdy istnieją powiązane rezerwacje. & Odrzucono: \texttt{ORA-02292: integrity constraint (...) violated - child record found}. \\ \hline
+T9 & Naruszenie \texttt{UNIQUE} (\texttt{uq\_kl\_pesel}) & Próba \texttt{INSERT} klienta ze zduplikowanym numerem PESEL \texttt{'98051201234'}. & Odrzucono: \texttt{ORA-00001: unique constraint (BIURO.UQ\_KL\_PESEL) violated}. \\ \hline
+\rowcolor{zebrarow} T10 & Naruszenie \texttt{NOT NULL} (\texttt{nn\_ulga\_rodzaj}) & Próba \texttt{INSERT} rekordu w tabeli \texttt{Ulga} z wartością \texttt{NULL} w kolumnie \texttt{Rodzaj}. & Odrzucono: \texttt{ORA-01400: cannot insert NULL into ("BIURO"."ULGA"."RODZAJ")}. \\ \hline
+T11 & Naruszenie \texttt{CHECK} (\texttt{ck\_ubezp\_stopien}) & Próba \texttt{INSERT} ubezpieczenia ze stopniem \texttt{5} (poza zakresem \texttt{1..3}). & Odrzucono: \texttt{ORA-02290: check constraint (BIURO.CK\_UBEZP\_STOPIEN) violated}. \\ \hline
+\rowcolor{zebrarow} T12 & Naruszenie \texttt{CHECK} (\texttt{ck\_oferta\_cena}) & Próba \texttt{INSERT} oferty z ujemną ceną \texttt{-500}. & Odrzucono: \texttt{ORA-02290: check constraint (BIURO.CK\_OFERTA\_CENA) violated}. \\ \hline
+T13 & Naruszenie \texttt{CHECK} (\texttt{ck\_rez\_osob}) & Próba \texttt{INSERT} rezerwacji z zerową liczbą osób (\texttt{Liczba\_osob = 0}). & Odrzucono: \texttt{ORA-02290: check constraint (BIURO.CK\_REZ\_OSOB) violated}. \\ \hline
+\rowcolor{zebrarow} T14 & Naruszenie \texttt{CHECK} (\texttt{ck\_lot\_daty}) & Próba \texttt{INSERT} lotu z datą przylotu (\texttt{2026-08-09}) wcześniejszą niż data odlotu (\texttt{2026-08-10}). & Odrzucono: \texttt{ORA-02290: check constraint (BIURO.CK\_LOT\_DATY) violated}. \\ \hline
+T15 & Naruszenie \texttt{CHECK} (\texttt{ck\_prac\_zatr}) & Próba \texttt{INSERT} pracownika zatrudnionego (\texttt{1990-01-01}) przed datą urodzenia (\texttt{1995-05-05}). & Odrzucono: \texttt{ORA-02290: check constraint (BIURO.CK\_PRAC\_ZATR) violated}. \\ \hline
+\rowcolor{zebrarow} T16 & Naruszenie \texttt{CHECK} (\texttt{ck\_ll\_typ}) & Próba \texttt{INSERT} rekordu \texttt{Lot\_Lotnisko} z niedozwolonym \texttt{Typ\_operacji = 'Tranzyt'}. & Odrzucono: \texttt{ORA-02290: check constraint (BIURO.CK\_LL\_TYP) violated}. \\ \hline
+\end{longtable}
+
+\subsection{Demonstracja zakleszczenia (\textit{deadlock}) i izolacji transakcji w Oracle}
+
+Teoretyczny scenariusz zakleszczenia z podrozdziału~2.6 zaimplementowano w pliku \texttt{05\_deadlock.sql} i przygotowano do demonstracji w środowisku DBeaver z wykorzystaniem dwóch niezależnych sesji użytkownika \texttt{biuro} w trybie ręcznego zatwierdzania transakcji (\textit{Manual Commit}).
+
+\begin{enumerate}
+    \item \textbf{Scenariusz 1 -- Wywołanie zakleszczenia (\texttt{ORA-00060}):} Sesja~1 aktualizuje wiersz \texttt{Id\_oferty = 1} (\texttt{UPDATE Oferta SET Cena = 4350 WHERE Id\_oferty = 1;}), a Sesja~2 równolegle blokuje wiersz \texttt{Id\_oferty = 2} (\texttt{SET Cena = 2750}). Następnie Sesja~1 próbuje zmodyfikować ofertę nr~2 (zawiesza się w oczekiwaniu na blokadę Sesji~2), a Sesja~2 próbuje zmodyfikować ofertę nr~1. Powstaje cykl oczekiwań $T_1 \rightarrow T_2 \rightarrow T_1$. Po około 3~sekundach mechanizm detekcji zakleszczeń Oracle przerywa jedną z instrukcji błędem:
+    {\scriptsize
+    \begin{verbatim}
+ORA-00060: deadlock detected while waiting for resource
+    \end{verbatim}}
+    Ponieważ w Oracle błąd \texttt{ORA-00060} wycofuje wyłącznie pojedynczą instrukcję \texttt{UPDATE}, a nie całą transakcję, w obu sesjach należy jawnie wykonać \texttt{ROLLBACK}, zwalniając blokady i przywracając oryginalne ceny (\texttt{4200} i \texttt{2600}).
+
+    \item \textbf{Scenariusz 2 -- Zapobieganie zakleszczeniu:} W drugim scenariuszu obie sesje modyfikują rekordy w tej samej, ustalonej kolejności rosnącego \texttt{Id\_oferty} (najpierw \texttt{1}, potem \texttt{2}). Sesja~2 oczekuje bezkonfliktowo na zakończenie transakcji Sesji~1 (\texttt{COMMIT}/\texttt{ROLLBACK}), dzięki czemu cykl blokad nie może powstać.
+
+    \item \textbf{Scenariusz 3 -- Weryfikacja poziomu izolacji \texttt{READ COMMITTED}:} Sesja~1 zmienia cenę oferty nr~1 na \texttt{9999} bez wykonania \texttt{COMMIT}, po czym Sesja~2 odczytuje tę ofertę (\texttt{SELECT Id\_oferty, Cena FROM Oferta WHERE Id\_oferty = 1;}). Dzięki mechanizmowi wielowersyjności (\textit{MVCC}) Sesja~2 nie zostaje zablokowana i odczytuje poprzednią, zatwierdzoną wartość \texttt{4200} (brak zjawiska \textit{dirty read}).
+\end{enumerate}
+
+\newpage
+
+% ==============================================================================
+\section{Kierunki dalszego rozwoju i doświadczenia z realizacji projektu}
+% ==============================================================================
+
+\subsection{Kierunki dalszego rozwoju aplikacji i bazy danych}
+
+Zaprojektowana baza danych stanowi gotowy fundament dla pełnego systemu informatycznego biura podróży. W kolejnych etapach projekt można rozwinąć w następujących kierunkach:
+\begin{itemize}
+    \item \textbf{Warstwa aplikacyjna i interfejs użytkownika:} budowa aplikacji webowej (np. REST API połączonego ze schematem \texttt{biuro}) z panelem klienta (wyszukiwarka ofert, lista ulubionych, rezerwacje online) oraz panelem pracownika (zarządzanie ofertami, rezerwacjami i raportowaniem).
+    \item \textbf{Logika bazodanowa (PL/SQL) i automatyzacja:} wprowadzenie sekwencji lub kolumn \texttt{GENERATED BY DEFAULT AS IDENTITY} do automatycznego nadawania kluczy głównych, procedur składowanych obsługujących składanie i anulowanie rezerwacji oraz wyzwalaczy kontrolujących limit dostępnych miejsc na danej ofercie lub locie (zapobieganie tzw. \textit{overbookingowi}).
+    \item \textbf{Moduł finansowy i płatności:} rozbudowa schematu o tabele płatności, zaliczek, faktur i rabatów procentowych przypisanych do tabeli \texttt{Ulga}, co umożliwiłoby automatyczne wyliczanie końcowego kosztu rezerwacji (z uwzględnieniem liczby osób, ulgi i ubezpieczenia).
+    \item \textbf{Bezpieczeństwo i audyt danych:} wydzielenie osobnych ról bazodanowych Oracle (np. rola tylko do odczytu dla klienta, rola operacyjna dla doradcy, rola administracyjna) oraz tabel historii zmian cen ofert i statusów rezerwacji (audyt).
+\end{itemize}
+
+\subsection{Doświadczenia wynikające z realizacji projektu}
+
+Realizacja projektu w trzyosobowym zespole pozwoliła nam przejść przez pełny cykl życia relacyjnej bazy danych -- od wstępnej analizy potrzeb użytkownika aż po uruchomienie i przetestowanie działającego schematu w Oracle. Najważniejsze wnioski i napotkane problemy to:
+\begin{itemize}
+    \item \textbf{Dobór technologii:} wykorzystanie kontenera Docker z obrazem \texttt{gvenzl/oracle-free} w połączeniu z DBeaverem okazało się bardzo wygodne -- każdy członek zespołu mógł w kilka minut uruchomić identyczną instancję bazy Oracle bez ręcznej instalacji serwera, a repozytorium GitHub ułatwiło wersjonowanie skryptów, diagramów i dokumentacji.
+    \item \textbf{Rola formalnej normalizacji:} przeprowadzenie pełnego przejścia \texttt{0NF} $\rightarrow$ \texttt{3NF} w arkuszu \texttt{Minimalizacja.xlsx} pozwoliło wykryć trzy rzeczywiste niedociągnięcia pierwotnego diagramu relacyjnego (brak kolumny \texttt{Typ\_operacji} w \texttt{Lot\_Lotnisko}, niezgodny typ \texttt{PESEL} u pracownika oraz omyłkowo obowiązkowe ubezpieczenie przy rezerwacji).
+    \item \textbf{Specyfika dialektu Oracle:} narzędzie Oracle SQL Developer Data Modeler generowało nazwy tabel łączących z myślnikami oraz skróty wynikające z historycznego limitu 30 znaków. Ujednolicenie nazw w skrypcie DDL (bez polskich znaków i myślników) znacząco uprościło pisanie kwerend SQL i wyeliminowało ryzyko błędów kodowania.
+    \item \textbf{Przypadki brzegowe w danych testowych:} podczas wdrażania kwerend z operacją \texttt{MINUS} (\texttt{K5}, \texttt{K6}) oraz złączeń z opcjonalnymi kluczami obcymi (\texttt{K3}, \texttt{K10}) zauważyliśmy, że podstawowy zbiór 5 rezerwacji nie obejmował pracownika bez szkoleń ani oferty bez rezerwacji. Dopiero uzupełnienie danych testowych o takie rekordy pozwoliło rzetelnie zweryfikować poprawność wszystkich zapytań.
+\end{itemize}
+
+% ==============================================================================
+\section{Podsumowanie}
+% ==============================================================================
+
+W ramach projektu zaprojektowano, znormalizowano i wdrożono kompletną relacyjną bazę danych wspomagającą pracę biura podróży. Cel postawiony na początku prac został w pełni zrealizowany -- wszystkie kluczowe obszary działalności biura (klienci i ulgi, pracownicy i szkolenia, oferty wraz z noclegami, miejscami pobytu i wycieczkami, transport lotniczy i trzy rodzaje transferów wraz z kierowcami oraz rezerwacje z opcjonalnymi ubezpieczeniami) zostały zebrane w jednym spójnym modelu danych.
+
+Na etapie projektu konceptualnego zdefiniowano wymagania użytkowników, 4 scenariusze użycia, diagram przypadków użycia UML, hierarchię procesów, dwupoziomowy diagram przepływu danych (DFD) oraz diagram encji ERD (16 encji i 18 związków). W części logicznej model przekształcono w schemat relacyjny, przeprowadzono pełną i bezstratną normalizację do trzeciej postaci normalnej (\texttt{3NF}) obejmującą 27 tabel i 29 kluczy obcych, zaprojektowano 12 kwerend w algebrze relacyjnej oraz przeanalizowano mechanizm zakleszczeń i poziomy izolacji w Oracle. W części implementacyjnej bazę uruchomiono w Oracle Database Free, zasilono danymi testowymi, zweryfikowano wszystkie 12 kwerend SQL oraz potwierdzono skuteczność zdefiniowanych ograniczeń integralności (\texttt{PK}, \texttt{FK}, \texttt{UNIQUE}, \texttt{NOT NULL}, \texttt{CHECK}) i mechanizmów obsługi współbieżności.
+
+% ==============================================================================
+\section{Literatura i załączniki}
+% ==============================================================================
+
+\subsection{Wykaz literatury}
+
+\begin{enumerate}
+    \item R. Elmasri, S. B. Navathe, \textit{Wprowadzenie do systemów baz danych}, wyd. 7, Helion, Gliwice 2019.
+    \item A. Silberschatz, H. F. Korth, S. Sudarshan, \textit{Database System Concepts}, 7th Edition, McGraw-Hill Education, 2019.
+    \item T. Connolly, C. Begg, \textit{Systemy baz danych. Praktyczne metody projektowania, implementacji i zarządzania}, RM, Warszawa 2004.
+    \item Oracle Corporation, \textit{Oracle Database SQL Language Reference}, dokumentacja online: \url{https://docs.oracle.com/en/database/oracle/oracle-database/} (dostęp: 2026).
+    \item Oracle Corporation, \textit{Oracle Database Concepts -- Data Concurrency and Consistency}, dokumentacja online: \url{https://docs.oracle.com/en/database/oracle/oracle-database/} (dostęp: 2026).
+    \item Oracle Corporation, \textit{Oracle SQL Developer Data Modeler User's Guide}, dokumentacja online: \url{https://docs.oracle.com/en/database/oracle/sql-developer-data-modeler/} (dostęp: 2026).
+\end{enumerate}
+
+\subsection{Załączniki}
+
+Wszystkie załączniki projektu (skrypty SQL, pliki źródłowe modeli i diagramów, arkusze kalkulacyjne oraz konfiguracja środowiska Docker) znajdują się w repozytorium GitHub projektu pod adresem \url{https://github.com/Nowciakxd/bazy-danych-biuro-podrozy} (Tabela~\ref{tab:zalaczniki}).
+
+\begin{table}[H]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.20}
+\arrayrulecolor{gridgray}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.42\linewidth}|>{\raggedright\arraybackslash}p{0.50\linewidth}|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{PrzBlue}\color{white}\textbf{Wykaz załączników projektu (repozytorium GitHub)}} \\ \hline
+\cellcolor{hdrgray}\textbf{Plik / katalog} & \cellcolor{hdrgray}\textbf{Zawartość} \\ \hline
+\texttt{Wymagane pliki sql/01\_Utworzenie\_bazy\_danych.sql} & Skrypt DDL tworzący strukturę bazy (27 tabel, ograniczenia, indeksy). \\ \hline
+\rowcolor{zebrarow} \texttt{Wymagane pliki sql/02\_Wprowadzenie\_wartości.sql} & Skrypt DML wprowadzający komplet danych testowych (134 wiersze). \\ \hline
+\texttt{Wymagane pliki sql/03\_Kwerendy.sql} & Implementacja 12 kwerend SQL (\texttt{K1}--\texttt{K12}). \\ \hline
+\rowcolor{zebrarow} \texttt{Wymagane pliki sql/04\_testy\_integralności.sql} & Skrypt testów ograniczeń integralności (przypadki poprawne i negatywne). \\ \hline
+\texttt{Wymagane pliki sql/05\_deadlock.sql} & Skrypt demonstracji zakleszczenia (\texttt{ORA-00060}) i izolacji transakcji. \\ \hline
+\rowcolor{zebrarow} \texttt{docker-compose.yml} oraz \texttt{README.md} & Konfiguracja kontenera Oracle Database Free i instrukcja uruchomienia. \\ \hline
+\texttt{Logiczny\_i\_relacyjny.dmd} + katalog modelu & Pliki projektowe Oracle SQL Developer Data Modeler (ERD i schemat 3NF). \\ \hline
+\rowcolor{zebrarow} \texttt{Minimalizacja.xlsx} & Pełna dokumentacja normalizacji krok po kroku (\texttt{0NF} $\rightarrow$ \texttt{3NF}). \\ \hline
+\texttt{Opisy\_encji\_i\_atrybutów.xlsx} & Zestawienie opisów 16 encji, atrybutów oraz 18 związków ERD. \\ \hline
+\rowcolor{zebrarow} \texttt{Diagram\_opis\_i\_zaleznosci\_3\_Transfery.xlsx} & Zestawienie tabel, kluczy oraz zależności funkcyjnych. \\ \hline
+\texttt{Diagram\_przypadków\_użycia.uxf}, \texttt{Diagram\_hierarchi\_procesów.uxf} & Pliki źródłowe diagramów z narzędzia UMLet. \\ \hline
+\rowcolor{zebrarow} \texttt{Diagram\_DFD.drawio} & Plik źródłowy diagramów przepływu danych (Poziom 0 i Poziom 1). \\ \hline
+\texttt{Zdjęcia w overleaf/} & Wyeksportowane diagramy w formacie PNG dołączone do dokumentacji. \\ \hline
+\end{tabular}
+\caption{Wykaz załączników przekazanych wraz ze sprawozdaniem.}
+\label{tab:zalaczniki}
+\end{table}
+
 \end{document}
