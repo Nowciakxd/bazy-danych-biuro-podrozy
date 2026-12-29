@@ -2,13 +2,13 @@
 <Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Pracownik-Oferta" directorySegmentName="seg_0" id="949293C3-D451-E6CC-4284-D8666771EF31">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-23 16:43:49 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
 <identifying>false</identifying>
 <optionalSource>false</optionalSource>
-<optionalTarget>false</optionalTarget>
+<optionalTarget>true</optionalTarget>
 <sourceCardinality>*</sourceCardinality>
 <sourceEntity>16C07018-EB2B-6BC4-18BB-3BB60B527EDA</sourceEntity>
 <targetCardinalityString>*</targetCardinalityString>

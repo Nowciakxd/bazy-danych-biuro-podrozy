@@ -2,7 +2,7 @@
 <Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="BE87D59A-E2C0-BEE4-0295-40DD2023EA21" name="Transfer_naziemny">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-17 10:17:45 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -18,7 +18,7 @@
 <Attribute name="Id_transferu_naziemnego" id="7A9B3441-D7BD-310A-9C21-D4D225C06736">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-17 10:19:49 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -30,7 +30,7 @@
 <Attribute name="Nazwa_pojazdu" id="AF9AC616-240D-AD6F-A2AC-55BE07AE4DAA">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-17 10:20:07 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -43,7 +43,7 @@
 <Attribute name="Typ_pojazdu" id="EFDF615D-FAD2-3DE3-AA51-CBD357C51CE3">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-17 10:20:22 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -58,7 +58,7 @@
 <identifier id="24667ABF-0A1A-4EA9-B8AF-2C19FBAD5EE4" name="Transfer_naziemny PK">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-20 16:06:50 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>

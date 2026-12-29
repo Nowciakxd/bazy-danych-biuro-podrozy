@@ -345,7 +345,7 @@ Na podstawie wymagań, zidentyfikowanych funkcji oraz magazynów danych z diagra
 \texttt{Cena} (INTEGER) -- cena ubezpieczenia \newline
 \texttt{Waluta} (VARCHAR 255) -- waluta \newline
 \texttt{Nazwa} (VARCHAR 255) -- nazwa danego ubezpieczenia \newline
-\texttt{Dodatkowe\_informacje} (VARCHAR 255) -- dodatkowe informacje o typie ubezpieczenia \newline
+\texttt{Dodatkowe\_informacje} (VARCHAR 255) -- dodatkowe informacje o typie ubezpieczenia (atrybut opcjonalny) \newline
 \texttt{Stopień} (INTEGER) -- stopień ubezpieczenia (w skali od 1 do 3) \\
 \midrule
 
@@ -510,7 +510,7 @@ Diagram logiczny ERD (16 encji i 18 związków) zamieniliśmy na schemat tabel d
     \begin{itemize}
         \item w tabeli \texttt{Rezerwacja} dodano 3 klucze obce: \texttt{Oferta\_Id\_oferty}, \texttt{Pracownik\_Id\_pracownika} oraz opcjonalny \texttt{Ubezpieczenie\_Id\_ubezpieczenia} (może być pusty -- \texttt{NULL}, gdy klient nie bierze ubezpieczenia),
         \item w tabeli \texttt{Klient} dodano opcjonalny klucz obcy \texttt{Ulga\_Id\_ulgi} (może być \texttt{NULL}, gdy klient nie ma ulgi),
-        \item w tabeli \texttt{Oferta} dodano klucz obcy \texttt{Id\_transferu\_naziemnego},
+        \item w tabeli \texttt{Oferta} dodano opcjonalny klucz obcy \texttt{Id\_transferu\_naziemnego} (może być \texttt{NULL}, gdy oferta nie obejmuje głównego transferu naziemnego),
         \item w tabelach \texttt{Transfer\_lotniskowy} oraz \texttt{Transfer\_wycieczkowy} dodano klucz obcy \texttt{Kierowca\_Id\_kierowcy}.
     \end{itemize}
     \item \textbf{11 związków $M:N$ rozbitych na tabele łączące (asocjacyjne):} Każdy z 11 związków wiele-do-wielu rozbiliśmy na osobną tabelę łączącą, której klucz główny (\texttt{PK}) składa się z dwóch kluczy obcych (\texttt{FK}) z łączonych tabel (Tabela~\ref{tab:tabele_asocjacyjne_map}). W tabeli \texttt{Lot\_Lotnisko} dodaliśmy jeszcze kolumnę \texttt{Typ\_operacji} (\texttt{'Wylot'} albo \texttt{'Przylot'}), żeby było jasne, z którego lotniska samolot startuje, a na którym ląduje.
@@ -734,7 +734,7 @@ Dlatego rozbiliśmy tabelę \texttt{1NF} na \textbf{11 mniejszych tabel tematycz
 
 \textbf{Zasada \texttt{3NF}:} Tabela musi być w \texttt{2NF}, a żadna zwykła kolumna nie może zależeć od innej zwykłej kolumny zamiast prosto od klucza głównego (usuwamy tzw. zależności przechodnie, czyli układ $PK \rightarrow A \rightarrow B$, gdzie $A$ nie jest kluczem).
 
-Rozdzieliliśmy więc pomarańczowe kolumny z czterech tabel etapu \texttt{2NF} do osobnych tabel:
+Rozdzieliliśmy więc pomarańczowe kolumny z czterech tabel etapu \texttt{2NF} do osobnych tabel. W danych z kroku \texttt{2NF} (Tabele~\ref{tab:2nf_rezerwacja}--\ref{tab:2nf_transfer_wycieczkowy}) dobrze widać praktyczny skutek zależności przechodnich -- te same opisy powtarzają się w wielu wierszach (np. w \texttt{Rezerwacji} oferta \texttt{OF1} wraz z transferem \texttt{TN1} pojawia się w \texttt{R101} i \texttt{R105}, a ubezpieczenie \texttt{UB1} w \texttt{R102}, \texttt{R104} i \texttt{R105}; w \texttt{Kliencie} ulga \texttt{U1} powtarza się u \texttt{KL1} i \texttt{KL3}; w tabelach transferów dane kierowców \texttt{K1}--\texttt{K3} powielają się przy kolejnych przejazdach). W praktyce oznaczałoby to anomalie modyfikacji (zmiana ceny oferty, daty ważności ulgi czy telefonu kierowcy wymagałaby aktualizacji wielu rekordów naraz) oraz brak możliwości zapisania nowej oferty, ulgi czy kierowcy przed wystąpieniem pierwszej rezerwacji. Zależności funkcyjne wynikają jednak z ogólnych reguł dziedziny biura podróży (nie z przypadkowej zawartości pojedynczej próbki danych) i prowadzą do następującej dekompozycji:
 \begin{enumerate}
     \item \textbf{Podział tabeli \texttt{Rezerwacja}:} wydzieliliśmy 4 osobne tabele (\texttt{Ubezpieczenie}, \texttt{Pracownik}, \texttt{Oferta} oraz z niej \texttt{Transfer\_naziemny}), a w \texttt{Rezerwacji} zostały tylko ich klucze obce \texttt{Id\_oferty}, \texttt{Id\_pracownika}, \texttt{Id\_ubezpieczenia} (i w \texttt{Ofercie} klucz \texttt{Id\_transferu\_naziemnego}):
     {\footnotesize
@@ -1268,7 +1268,7 @@ Po wszystkich krokach dostaliśmy \textbf{27 tabel w \texttt{3NF}} (16 tabel gł
 
 Po przejściu przez normalizację \texttt{0NF} $\rightarrow$ \texttt{3NF} porównaliśmy wynikowe 27 tabel (z pliku \texttt{Minimalizacja.xlsx}) z pierwszym diagramem relacyjnym wygenerowanym z diagramu ERD (Rys.~\ref{fig:model_relacyjny}). Ponieważ już na etapie diagramu ERD dobrze rozdzieliliśmy dane na 16 osobnych encji i 18 związków, liczba tabel po normalizacji się nie zmieniła -- wszystkie 27 tabel spełnia warunki \texttt{3NF} i nie trzeba było dzielić ich na kolejne tabele.
 
-Normalizacja pozwoliła jednak wyłapać trzy konkretne braki na pierwszym diagramie relacyjnym z Oracle SQL Developer Data Modeler (Rys.~\ref{fig:model_relacyjny}): brak kolumny \texttt{Typ\_operacji} w tabeli \texttt{Lot-Lotnisko} (wynikającej z zależności $(\texttt{Id\_lotu}, \texttt{Id\_lotniska}) \rightarrow \texttt{Typ\_operacji}$ z kroku \texttt{2NF}), niespójny typ kolumny \texttt{Pracownik.PESEL} (\texttt{VARCHAR2(11 CHAR)} zamiast stałego \texttt{CHAR(11)}) oraz ustawienie ubezpieczenia przy rezerwacji jako obowiązkowego, mimo że w założeniach jest ono opcjonalne. Wszystkie trzy poprawki zebrano w Tabeli~\ref{tab:weryfikacja_3nf}.
+Normalizacja i weryfikacja spójności schematu pozwoliły jednak wyłapać kilka konkretnych braków na pierwszym diagramie relacyjnym z Oracle SQL Developer Data Modeler (Rys.~\ref{fig:model_relacyjny}): brak kolumny \texttt{Typ\_operacji} w tabeli \texttt{Lot-Lotnisko} (wynikającej z zależności $(\texttt{Id\_lotu}, \texttt{Id\_lotniska}) \rightarrow \texttt{Typ\_operacji}$ z kroku \texttt{2NF}), niespójny typ kolumny \texttt{Pracownik.PESEL} (\texttt{VARCHAR2(11 CHAR)} zamiast stałego \texttt{CHAR(11)}) oraz omyłkowe oznaczenie jako obowiązkowych trzech elementów opcjonalnych w założeniach biznesowych (kluczy obcych \texttt{Ubezpieczenie\_Id\_ubezpieczenia} i \texttt{Id\_transferu\_naziemnego} oraz atrybutu \texttt{Ubezpieczenie.Dodatkowe\_informacje}). Wszystkie poprawki zebrano w Tabeli~\ref{tab:weryfikacja_3nf}.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -1282,6 +1282,8 @@ Liczba tabel i kluczy obcych & 27 tabel (16 głównych + 11 łączących), 29 kl
 \rowcolor{zebrarow} Tabela \texttt{Lot\_Lotnisko} (\texttt{Lot-Lotnisko}) & Tylko para kluczy \texttt{(Lot\_Id\_lotu, Lotniska\_Id\_lotniska)} & Dodana obowiązkowa kolumna \texttt{Typ\_operacji} (\texttt{VARCHAR2(20 CHAR)}: \texttt{'Wylot'} / \texttt{'Przylot'}) zależna od całej pary kluczy \\ \hline
 Kolumna \texttt{Pracownik.PESEL} & Typ \texttt{VARCHAR2(11 CHAR)} & Stały typ \texttt{CHAR(11)} (taki sam jak w \texttt{Klient} i \texttt{Kierowca}) \\ \hline
 \rowcolor{zebrarow} Związek \texttt{Ubezpieczenie -- Rezerwacja} & Klucz obcy ustawiony jako obowiązkowy & Opcjonalny klucz obcy \texttt{Ubezpieczenie\_Id\_ubezpieczenia} (\texttt{NULL}, gdy klient nie bierze ubezpieczenia) \\ \hline
+Związek \texttt{Transfer\_naziemny -- Oferta} & Klucz obcy ustawiony jako obowiązkowy & Opcjonalny klucz obcy \texttt{Id\_transferu\_naziemnego} (\texttt{NULL}, gdy oferta nie obejmuje głównego transferu naziemnego) \\ \hline
+\rowcolor{zebrarow} Kolumna \texttt{Ubezpieczenie.Dodatkowe\_informacje} & Atrybut ustawiony jako obowiązkowy (\texttt{NOT NULL}) & Atrybut opcjonalny (\texttt{NULL}, gdy ubezpieczenie nie wymaga dodatkowych uwag) \\ \hline
 \end{tabular}
 \caption{Zestawienie poprawek wprowadzonych na diagramie relacyjnym po normalizacji do \texttt{3NF}.}
 \label{tab:weryfikacja_3nf}
@@ -1406,6 +1408,8 @@ Dla gotowej bazy w \texttt{3NF} (27 tabel) przygotowaliśmy \textbf{12 przykład
 
 W bazie biura podróży z tych samych tabel może korzystać kilka osób naraz (np. dwóch pracowników jednocześnie zmienia ceny ofert). Poniżej pokazano prosty przykład zakleszczenia (\textit{deadlock}), czyli sytuacji, w której dwie transakcje czekają na siebie nawzajem i żadna nie może pójść dalej.
 
+\noindent\textbf{Poziom blokowania (granulacja) w Oracle:} instrukcje \texttt{UPDATE} i \texttt{DELETE} zakładają w Oracle wyłączną blokadę \textbf{na poziomie pojedynczego wiersza} (blokada transakcyjna \texttt{TX}, \textit{row-level lock}), a nie na poziomie pojedynczej kolumny (relacyjne SZBD nie stosują blokad kolumnowych) ani całej tabeli (Oracle nie eskaluje blokad wierszowych do blokady tabeli). Równolegle Oracle zakłada lekką blokadę strukturalną \texttt{TM} (\textit{Row-X}) na tabeli, która chroni jedynie przed zmianą definicji tabeli (\texttt{ALTER}/\texttt{DROP TABLE}), ale pozwala innym sesjom swobodnie modyfikować pozostałe wiersze tej samej tabeli.
+
 \subsubsection{Przykład zakleszczenia (\textit{deadlock}) na tabeli \texttt{Oferta}}
 
 Załóżmy, że dwóch pracowników w tym samym czasie zmienia ceny dwóch ofert (\texttt{OF1} -- Rodos, w bazie \texttt{Id\_oferty = 1}, oraz \texttt{OF2} -- Praga i Wiedeń, w bazie \texttt{Id\_oferty = 2}), ale w odwrotnej kolejności (Tabela~\ref{tab:deadlock}).
@@ -1438,12 +1442,13 @@ Załóżmy, że dwóch pracowników w tym samym czasie zmienia ceny dwóch ofert
     \item \textbf{Jak temu zapobiegać:} Najprostszy sposób to pilnowanie \textbf{tej samej kolejności zmian} we wszystkich transakcjach (np. zawsze od najmniejszego \texttt{Id\_oferty} do największego). Pomagają też krótkie transakcje (bez czekania z otwartą blokadą na kliknięcie użytkownika) oraz założenie indeksów na kluczach obcych (w Oracle brak takiego indeksu potrafi zablokować całą tabelę przy usuwaniu lub zmianie powiązanego wiersza).
 \end{itemize}
 
-\subsubsection{Poziomy izolacji transakcji w Oracle}
+\subsubsection{Poziomy izolacji transakcji oraz rodzaje blokad w Oracle na tle innych SZBD}
 
-Domyślny poziom izolacji w Oracle to \textbf{\texttt{READ COMMITTED}}. Oracle przechowuje stare wersje zmienianych wierszy na czas trwania transakcji (mechanizm \textit{MVCC}), dzięki czemu:
+Sposób zarządzania blokadami zależy od zastosowanego systemu zarządzania bazą danych -- część mechanizmów działa automatycznie w tle, a część wymaga jawnego wymuszenia w kodzie SQL:
 \begin{itemize}
-    \item Nie ma problemu tzw. \textbf{brudnego odczytu} (\textit{dirty read}) -- klient przeglądający oferty nigdy nie zobaczy niezatwierdzonej ceny, którą pracownik dopiero edytuje. Co więcej, czytanie danych nie blokuje ich zapisu, a zapis nie blokuje czytania.
-    \item Gdy potrzebna jest pełna stałość danych podczas jednego długiego zestawienia (np. raport finansowy z całego dnia), Oracle pozwala włączyć poziom \textbf{\texttt{SERIALIZABLE}} -- wtedy cała transakcja widzi stan bazy dokładnie z chwili jej startu (a przy konflikcie zapisu dwóch osób na tym samym wierszu zwraca błąd \texttt{ORA-08177}).
+    \item \textbf{Blokady niejawne (automatyczne) i \textit{MVCC} w Oracle:} domyślny poziom izolacji w Oracle to \textbf{\texttt{READ COMMITTED}}. Dzięki mechanizmowi wielowersyjności (\textit{MVCC}) zwykłe zapytanie \texttt{SELECT} nie zakłada blokad (odczyt nie blokuje zapisu, a zapis nie blokuje odczytu), natomiast \texttt{UPDATE}/\texttt{DELETE} automatycznie zakłada wyłączną blokadę wierszową \texttt{TX}. Chroni to przed \textbf{brudnym odczytem} (\textit{dirty read}) -- klient przeglądający oferty nigdy nie zobaczy niezatwierdzonej ceny. Dla porównania, w części innych SZBD działających bez domyślnego \textit{MVCC} (np. klasyczny tryb blokujący w SQL Server) nawet odczyt \texttt{SELECT} zakłada blokady współdzielone (\textit{Shared Lock}), które potrafią blokować równoczesne zapisy.
+    \item \textbf{Blokady jawnie wymuszane przez programistę:} gdy w Oracle wymagane jest tzw. \textit{blokowanie pesymistyczne} (zablokowanie wiersza już w chwili odczytu, np. podczas rezerwacji ostatniego wolnego miejsca, aby druga sesja nie nadpisała zmiany), należy jawnie wymusić blokadę wierszową instrukcją \texttt{SELECT ... FOR UPDATE} (opcjonalnie z klauzulą \texttt{NOWAIT} zgłaszającą natychmiast błąd \texttt{ORA-00054} zamiast zawieszenia lub \texttt{WAIT n}). W wyjątkowych sytuacjach administracyjnych można też jawnie zablokować całą tabelę poleceniem \texttt{LOCK TABLE ... IN EXCLUSIVE MODE}.
+    \item \textbf{Poziom \texttt{SERIALIZABLE}:} gdy potrzebna jest pełna spójność danych podczas długiego zestawienia (np. raport finansowy z całego dnia), Oracle pozwala włączyć poziom \textbf{\texttt{SERIALIZABLE}} -- wtedy cała transakcja widzi stan bazy dokładnie z chwili jej startu (a przy konflikcie zapisu dwóch osób na tym samym wierszu zwraca błąd \texttt{ORA-08177}).
 \end{itemize}
 
 \newpage
@@ -1517,6 +1522,8 @@ Zestawienie zaimplementowanych ograniczeń integralności oraz indeksów przedst
 \caption{Podsumowanie ograniczeń integralności i indeksów zdefiniowanych w skrypcie DDL.}
 \label{tab:ddl_ograniczenia}
 \end{table}
+
+\noindent\textbf{Uzasadnienie wymagalności atrybutów (\texttt{NOT NULL}):} w zaprojektowanym schemacie niemal wszystkie kolumny niekluczowe oznaczono jako obowiązkowe (\texttt{NOT NULL}), dopuszczając wartość pustą (\texttt{NULL}) wyłącznie dla czterech pól opcjonalnych biznesowo: trzech kluczy obcych (\texttt{Klient.Id\_ulgi}, \texttt{Oferta.Id\_transferu\_naziemnego}, \texttt{Rezerwacja.Id\_ubezpieczenia}) oraz opisowego pola \texttt{Ubezpieczenie.Dodatkowe\_informacje}. Wynika to ze specyfiki działalności biura podróży -- pozostałe dane (dane osobowe i kontaktowe klienta, pracownika i kierowcy, ceny i waluty, daty lotów, adresy hoteli i lotnisk) są niezbędne do zawarcia umowy turystycznej, wystawienia biletu i realizacji wyjazdu, więc wymuszenie ich obecności na poziomie bazy zapobiega zapisywaniu niekompletnych rekordów.
 
 Poniżej zaprezentowano reprezentatywne fragmenty skryptu \texttt{01\_Utworzenie\_bazy\_danych.sql} ilustrujące definicję tabeli głównej z wieloma ograniczeniami (\texttt{Rezerwacja}), tabeli asocjacyjnej z dodatkowym atrybutem i kluczem złożonym (\texttt{Lot\_Lotnisko}) oraz tworzenie indeksów (pełny skrypt znajduje się w repozytorium projektu).
 
@@ -1596,6 +1603,22 @@ Liczbę wierszy załadowanych do wszystkich 27 tabel podsumowuje Tabela~\ref{tab
 \caption{Zestawienie liczby rekordów testowych wprowadzonych do bazy danych.}
 \label{tab:dane_testowe}
 \end{table}
+
+Poniżej przedstawiono reprezentatywny fragment skryptu \texttt{02\_Wprowadzenie\_wartości.sql}, ilustrujący zasilanie tabeli słownikowej, tabel z opcjonalnymi kluczami obcymi (\texttt{NULL}) oraz tabeli asocjacyjnej z dodatkowym atrybutem (pełny skrypt znajduje się w repozytorium projektu):
+{\scriptsize
+\begin{verbatim}
+-- Przyklad tabeli slownikowej i encji z opcjonalnym FK = NULL
+INSERT INTO Ulga VALUES (1, 'Studencka', DATE '2027-10-31');
+INSERT INTO Oferta VALUES (
+    5, 3100, 'PLN', '4 dni: oferta testowa bez rezerwacji', 'Zwiedzanie', NULL
+);
+INSERT INTO Rezerwacja VALUES (105, 202605, DATE '2026-06-10', 1, 1, 3, NULL);
+
+-- Przyklad tabeli asocjacyjnej (M:N) z dodatkowym atrybutem Typ_operacji
+INSERT INTO Lot_Lotnisko VALUES (1, 1, 'Wylot');
+INSERT INTO Lot_Lotnisko VALUES (1, 2, 'Przylot');
+COMMIT;
+\end{verbatim}}
 
 \subsection{Implementacja i wyniki kwerend SQL (\texttt{K1}--\texttt{K12})}
 
@@ -1948,7 +1971,7 @@ T15 & Naruszenie \texttt{CHECK} (\texttt{ck\_prac\_zatr}) & Próba \texttt{INSER
 Teoretyczny scenariusz zakleszczenia z podrozdziału~2.6 zaimplementowano w pliku \texttt{05\_deadlock.sql} i przygotowano do demonstracji w środowisku DBeaver z wykorzystaniem dwóch niezależnych sesji użytkownika \texttt{biuro} w trybie ręcznego zatwierdzania transakcji (\textit{Manual Commit}).
 
 \begin{enumerate}
-    \item \textbf{Scenariusz 1 -- Wywołanie zakleszczenia (\texttt{ORA-00060}):} Sesja~1 aktualizuje wiersz \texttt{Id\_oferty = 1} (\texttt{UPDATE Oferta SET Cena = 4350 WHERE Id\_oferty = 1;}), a Sesja~2 równolegle blokuje wiersz \texttt{Id\_oferty = 2} (\texttt{SET Cena = 2750}). Następnie Sesja~1 próbuje zmodyfikować ofertę nr~2 (zawiesza się w oczekiwaniu na blokadę Sesji~2), a Sesja~2 próbuje zmodyfikować ofertę nr~1. Powstaje cykl oczekiwań $T_1 \rightarrow T_2 \rightarrow T_1$. Po około 3~sekundach mechanizm detekcji zakleszczeń Oracle przerywa jedną z instrukcji błędem:
+    \item \textbf{Scenariusz 1 -- Wywołanie zakleszczenia na poziomie wierszy (\texttt{TX}, \texttt{ORA-00060}):} Sesja~1 aktualizuje wiersz \texttt{Id\_oferty = 1} (\texttt{UPDATE Oferta SET Cena = 4350 WHERE Id\_oferty = 1;}), zakładając automatycznie wyłączną blokadę wierszową \texttt{TX}, a Sesja~2 równolegle blokuje wiersz \texttt{Id\_oferty = 2} (\texttt{SET Cena = 2750}). Następnie Sesja~1 próbuje zmodyfikować ofertę nr~2 (zawiesza się w oczekiwaniu na blokadę Sesji~2), a Sesja~2 próbuje zmodyfikować ofertę nr~1. Powstaje cykl oczekiwań $T_1 \rightarrow T_2 \rightarrow T_1$. Po około 3~sekundach mechanizm detekcji zakleszczeń Oracle przerywa jedną z instrukcji błędem:
     {\scriptsize
     \begin{verbatim}
 ORA-00060: deadlock detected while waiting for resource
@@ -1958,6 +1981,13 @@ ORA-00060: deadlock detected while waiting for resource
     \item \textbf{Scenariusz 2 -- Zapobieganie zakleszczeniu:} W drugim scenariuszu obie sesje modyfikują rekordy w tej samej, ustalonej kolejności rosnącego \texttt{Id\_oferty} (najpierw \texttt{1}, potem \texttt{2}). Sesja~2 oczekuje bezkonfliktowo na zakończenie transakcji Sesji~1 (\texttt{COMMIT}/\texttt{ROLLBACK}), dzięki czemu cykl blokad nie może powstać.
 
     \item \textbf{Scenariusz 3 -- Weryfikacja poziomu izolacji \texttt{READ COMMITTED}:} Sesja~1 zmienia cenę oferty nr~1 na \texttt{9999} bez wykonania \texttt{COMMIT}, po czym Sesja~2 odczytuje tę ofertę (\texttt{SELECT Id\_oferty, Cena FROM Oferta WHERE Id\_oferty = 1;}). Dzięki mechanizmowi wielowersyjności (\textit{MVCC}) Sesja~2 nie zostaje zablokowana i odczytuje poprzednią, zatwierdzoną wartość \texttt{4200} (brak zjawiska \textit{dirty read}).
+
+    \item \textbf{Scenariusz 4 -- Jawne wymuszenie blokady (\texttt{SELECT ... FOR UPDATE NOWAIT}):} Ponieważ domyślny odczyt w Oracle nie zakłada blokad, w celu pesymistycznego zablokowania wiersza już podczas odczytu Sesja~1 wykonuje \texttt{SELECT Id\_oferty, Cena FROM Oferta WHERE Id\_oferty = 1 FOR UPDATE;}. Gdy równolegle Sesja~2 wywoła to samo zapytanie z klauzulą \texttt{FOR UPDATE NOWAIT}, nie zawiesza się, lecz natychmiast otrzymuje komunikat:
+    {\scriptsize
+    \begin{verbatim}
+ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired
+    \end{verbatim}}
+    W skrypcie \texttt{05\_deadlock.sql} dołączono również przykład jawnej blokady na poziomie całej tabeli (\texttt{LOCK TABLE Oferta IN EXCLUSIVE MODE}), stosowanej wyłącznie przy operacjach administracyjnych.
 \end{enumerate}
 
 \newpage
@@ -1981,7 +2011,7 @@ Zaprojektowana baza danych stanowi gotowy fundament dla pełnego systemu informa
 Realizacja projektu w trzyosobowym zespole pozwoliła nam przejść przez pełny cykl życia relacyjnej bazy danych -- od wstępnej analizy potrzeb użytkownika aż po uruchomienie i przetestowanie działającego schematu w Oracle. Najważniejsze wnioski i napotkane problemy to:
 \begin{itemize}
     \item \textbf{Dobór technologii:} wykorzystanie kontenera Docker z obrazem \texttt{gvenzl/oracle-free} w połączeniu z DBeaverem okazało się bardzo wygodne -- każdy członek zespołu mógł w kilka minut uruchomić identyczną instancję bazy Oracle bez ręcznej instalacji serwera, a repozytorium GitHub ułatwiło wersjonowanie skryptów, diagramów i dokumentacji.
-    \item \textbf{Rola formalnej normalizacji:} przeprowadzenie pełnego przejścia \texttt{0NF} $\rightarrow$ \texttt{3NF} w arkuszu \texttt{Minimalizacja.xlsx} pozwoliło wykryć trzy rzeczywiste niedociągnięcia pierwotnego diagramu relacyjnego (brak kolumny \texttt{Typ\_operacji} w \texttt{Lot\_Lotnisko}, niezgodny typ \texttt{PESEL} u pracownika oraz omyłkowo obowiązkowe ubezpieczenie przy rezerwacji).
+    \item \textbf{Rola formalnej normalizacji i weryfikacji schematu:} przeprowadzenie pełnego przejścia \texttt{0NF} $\rightarrow$ \texttt{3NF} w arkuszu \texttt{Minimalizacja.xlsx} oraz weryfikacja spójności modelu pozwoliły wykryć kilka rzeczywistych niedociągnięć pierwotnego diagramu relacyjnego (brak kolumny \texttt{Typ\_operacji} w \texttt{Lot\_Lotnisko}, niezgodny typ \texttt{PESEL} u pracownika oraz omyłkowo obowiązkowe pola opcjonalne -- ubezpieczenie przy rezerwacji, transfer naziemny przy ofercie i dodatkowe informacje o ubezpieczeniu).
     \item \textbf{Specyfika dialektu Oracle:} narzędzie Oracle SQL Developer Data Modeler generowało nazwy tabel łączących z myślnikami oraz skróty wynikające z historycznego limitu 30 znaków. Ujednolicenie nazw w skrypcie DDL (bez polskich znaków i myślników) znacząco uprościło pisanie kwerend SQL i wyeliminowało ryzyko błędów kodowania.
     \item \textbf{Przypadki brzegowe w danych testowych:} podczas wdrażania kwerend z operacją \texttt{MINUS} (\texttt{K5}, \texttt{K6}) oraz złączeń z opcjonalnymi kluczami obcymi (\texttt{K3}, \texttt{K10}) zauważyliśmy, że podstawowy zbiór 5 rezerwacji nie obejmował pracownika bez szkoleń ani oferty bez rezerwacji. Dopiero uzupełnienie danych testowych o takie rekordy pozwoliło rzetelnie zweryfikować poprawność wszystkich zapytań.
 \end{itemize}

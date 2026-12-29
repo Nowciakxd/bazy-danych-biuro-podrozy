@@ -12,7 +12,8 @@ Projekt relacyjnej bazy danych wspomagającej obsługę biura podróży realizow
 ## Zakres projektu
 - **Model konceptualny (ERD):** 16 encji i 18 związków (notacja Barkera, Oracle SQL Developer Data Modeler).
 - **Model logiczny i normalizacja do 3NF:** 27 tabel (16 tabel głównych + 11 tabel łączących) oraz 29 kluczy obcych, pełne przejście `0NF -> 1NF -> 2NF -> 3NF`.
-- **Dokumentacja (LaTeX / Overleaf):** projekt konceptualny, przejście ERD → model relacyjny, normalizacja, 12 kwerend w algebrze relacyjnej oraz analiza zakleszczeń (*deadlock*) i poziomów izolacji w Oracle.
+- **Dokumentacja (LaTeX / Overleaf):** projekt konceptualny (wymagania, przypadki użycia UML, hierarchia procesów, DFD, ERD), projekt logiczny (schemat relacyjny, normalizacja do 3NF, 12 kwerend w algebrze relacyjnej, analiza zakleszczeń i blokad) oraz projekt implementacyjny (Oracle Database Free, skrypty SQL, wyniki kwerend, testy integralności i współbieżności).
+- **Implementacja SQL (Oracle Database Free):** komplet 5 skryptów w katalogu `Wymagane pliki sql/` — struktura DDL (27 tabel, 29 FK, ograniczenia `PK`/`FK`/`UNIQUE`/`NOT NULL`/`CHECK`, 9 indeksów), dane testowe (134 wiersze), 12 kwerend SQL, testy integralności oraz scenariusze zakleszczeń i blokad transakcyjnych.
 
 ## Zawartość repozytorium
 | Plik / folder | Opis |
@@ -26,7 +27,8 @@ Projekt relacyjnej bazy danych wspomagającej obsługę biura podróży realizow
 | `Diagram_hierarchi_procesów.uxf` | Diagram hierarchii procesów (UMLet) |
 | `Diagram_DFD.drawio` | Edytowalny plik źródłowy diagramów DFD (Poziom 0 i 1 — draw.io) |
 | `Zdjęcia w overleaf/` | Wyeksportowane diagramy PNG do Overleaf (`Diagram przypadków użycia.png`, `Diagram hierarchi procesów.png`, `Diagram DFD poziom 0.png`, `Diagram DFD poziom 1.png`, `Diagram logiczny.png`, `Diagram relacyjny.png`, `Diagram relacyjny po.png`) |
-| `main_v4.tex` | Aktualny kod dokumentacji LaTeX (uproszczony język, pełne Części I i II) |
+| `Wymagane pliki sql/` | Komplet 5 skryptów Oracle SQL: `01_Utworzenie_bazy_danych.sql` (DDL), `02_Wprowadzenie_wartości.sql` (DML), `03_Kwerendy.sql` (`K1`–`K12`), `04_testy_integralności.sql` (testy integralności) oraz `05_deadlock.sql` (zakleszczenia, blokady i izolacja transakcji) |
+| `main_v4.tex` | Aktualny kod dokumentacji LaTeX (kompletne Części I, II i III, wnioski, literatura i załączniki) |
 | `docker-compose.yml` | Konfiguracja kontenera Oracle Database Free (`oracle-biuro`) do uruchomienia bazy lokalnie |
 
 ## Uruchomienie bazy danych (Docker + DBeaver)
@@ -44,6 +46,12 @@ Projekt relacyjnej bazy danych wspomagającej obsługę biura podróży realizow
    CREATE USER biuro IDENTIFIED BY Biuro123;
    GRANT CONNECT, RESOURCE, UNLIMITED TABLESPACE TO biuro;
    ```
+4. Utwórz nowe połączenie w DBeaverze na konto `biuro` / `Biuro123` (`FREEPDB1`) i uruchom skrypty z katalogu `Wymagane pliki sql/` w kolejności:
+   1. `01_Utworzenie_bazy_danych.sql` — utworzenie 27 tabel, ograniczeń i indeksów,
+   2. `02_Wprowadzenie_wartości.sql` — załadowanie danych testowych (134 wiersze),
+   3. `03_Kwerendy.sql` — wykonanie 12 kwerend SQL (`K1`–`K12`),
+   4. `04_testy_integralności.sql` — uruchomienie testów integralności (testy negatywne wykonywać pojedynczo),
+   5. `05_deadlock.sql` — demonstracja zakleszczeń, izolacji `READ COMMITTED` i blokady `SELECT ... FOR UPDATE NOWAIT` w dwóch sesjach w trybie *Manual Commit*.
 
 ## Szybka ściągawka pracy z Git (dla zespołu)
 ```bash

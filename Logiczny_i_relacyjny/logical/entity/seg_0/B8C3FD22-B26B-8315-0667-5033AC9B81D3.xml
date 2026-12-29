@@ -2,7 +2,7 @@
 <Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="B8C3FD22-B26B-8315-0667-5033AC9B81D3" name="Ubezpieczenie">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-03 09:29:25 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -18,7 +18,7 @@
 <Attribute name="Id_ubezpieczenia" id="64848342-EF0B-0483-B0A3-D31142D56503">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 18:06:51 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -30,7 +30,7 @@
 <Attribute name="Cena" id="B7144683-C86F-F749-A4DD-864B38DFCF98">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 18:07:08 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -42,7 +42,7 @@
 <Attribute name="Waluta" id="198ACB52-BAD5-349B-809B-484F7B0A7786">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-10 17:10:35 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -55,7 +55,7 @@
 <Attribute name="Nazwa" id="8FBCDED8-A99C-E58C-340A-285601609916">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 18:07:34 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -68,10 +68,11 @@
 <Attribute name="Dodatkowe_informacje" id="7BC736F3-7C81-92D4-8DCA-AB9D0A30B176">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-10 17:08:01 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
+<nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -81,7 +82,7 @@
 <Attribute name="Stopień" id="F60E1CC5-A938-7435-3EE0-E57756FAEEFB">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-10 17:10:13 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -95,7 +96,7 @@
 <identifier id="D49365C6-986A-EA3F-09CB-52244F3FB6C0" name="Ubezpieczenie PK">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 18:07:06 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>

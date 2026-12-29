@@ -110,5 +110,31 @@ INSERT INTO Ubezpieczenie VALUES (99, 'Zly', 5, 100, 'PLN', NULL);
 -- [SESJA 1 - Krok 3 (sprzatanie)]
 -- ROLLBACK;
 
+--------------------------------------------------------------------------------
+-- SCENARIUSZ 4: JAWNE WYMUSZENIE BLOKADY (SELECT ... FOR UPDATE NOWAIT / LOCK TABLE)
+--------------------------------------------------------------------------------
+-- Co robi: W Oracle zwykly SELECT dzieki MVCC nie zaklada blokad. Jesli aplikacja
+--          chce pesymistycznie zablokowac wiersz juz w momencie odczytu (np. przed
+--          rezerwacja ostatniego miejsca), musi jawnie wymusic blokade wierszowa (TX)
+--          klauzula SELECT ... FOR UPDATE (lub blokade calej tabeli przez LOCK TABLE).
+-- Efekt:   Sesja 2 z opcja NOWAIT nie zawiesza sie, lecz natychmiast otrzymuje blad:
+--          ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired
+
+-- [SESJA 1 - Krok 1 (jawna blokada wierszowa TX przy odczycie)]
+-- SELECT Id_oferty, Cena FROM Oferta WHERE Id_oferty = 1 FOR UPDATE;
+
+-- [SESJA 2 - Krok 2 (proba pobrania tego samego wiersza do edycji bez czekania)]
+-- SELECT Id_oferty, Cena FROM Oferta WHERE Id_oferty = 1 FOR UPDATE NOWAIT;
+-- Oczekiwany wynik w Sesji 2: ORA-00054: resource busy and acquire with NOWAIT specified...
+
+-- [SESJA 1 - Krok 3 (zwolnienie blokady)]
+-- ROLLBACK;
+
+-- (Przyklad jawnej blokady na poziomie CALEJ TABELI — stosowanej tylko przy pracach
+--  administracyjnych/masowych zmianach; blokuje modyfikacje wszystkich wierszy tabeli):
+-- LOCK TABLE Oferta IN EXCLUSIVE MODE;
+-- ROLLBACK;
+
+
 
 

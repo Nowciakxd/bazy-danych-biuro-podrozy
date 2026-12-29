@@ -2,7 +2,7 @@
 <Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="C81835D6-2113-6FD6-ACE6-B8BC5C04A51F" name="Klient">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-03 09:29:50 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -18,7 +18,7 @@
 <Attribute name="Id_klienta" id="BEEF7971-1576-FC14-EB93-E187E178DFE3">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 16:59:47 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -30,7 +30,7 @@
 <Attribute name="Imie" id="B35412BF-6D4B-45D2-005E-E83D943056B1">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 17:00:56 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -43,7 +43,7 @@
 <Attribute name="Nazwisko" id="1BB37811-A140-0E8C-544D-803EF715FA9D">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 17:01:06 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -56,7 +56,7 @@
 <Attribute name="PESEL" id="6CB6DA9F-1860-DA3F-58FB-7635CD6108A7">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 17:01:19 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -69,7 +69,7 @@
 <Attribute name="Nr_telefonu" id="2DE16E0F-02EF-D56E-1083-CA1F16C4FD03">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 17:01:29 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -82,7 +82,7 @@
 <Attribute name="Miejsce_zamieszkania" id="5ADBA686-8DB9-87A3-E619-685AEEF5BC0B">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 17:01:43 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -95,7 +95,7 @@
 <Attribute name="Data_urodzenia" id="04D4F80D-F818-D685-C89C-959F81A73FA8">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 17:01:56 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -108,7 +108,7 @@
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 16:59:03 UTC</createdTime>
 <generatorID>5A4BDBFD-0E16-F211-C24D-D319289571CC</generatorID>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
@@ -124,7 +124,7 @@
 <identifier id="B76B970D-DB25-0BFB-4304-6635EBDCE777" name="klient PK">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-04 17:00:55 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>

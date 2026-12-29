@@ -2,13 +2,13 @@
 <Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Kierowca-Transfer_lotniskowy" directorySegmentName="seg_0" id="0BBFFE02-C2CA-D9EE-6B3F-D6E910026BD4">
 <createdBy>Maciek</createdBy>
 <createdTime>2026-11-17 10:23:10 UTC</createdTime>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <engineerTo>
 <item key="A81F2CDF-E57D-DB7A-0A2F-0CE6ED4A176B" value="true"/>
 </engineerTo>
 <sourcePk>F4DF6724-DF46-74F8-94B2-C13B6DDF190A</sourcePk>
 <identifying>false</identifying>
-<optionalSource>false</optionalSource>
+<optionalSource>true</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>
 <sourceEntity>826C0858-CF4D-90EE-A9AC-559D432D7BFF</sourceEntity>

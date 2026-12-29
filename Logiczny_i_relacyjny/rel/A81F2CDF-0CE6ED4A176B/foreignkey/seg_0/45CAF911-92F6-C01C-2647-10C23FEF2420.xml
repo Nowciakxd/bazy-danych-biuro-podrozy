@@ -3,13 +3,13 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>8667AE3C-76D3-24B2-FE5B-FFD26B01AE30</generatorID>
-<ownerDesignName>Dzieło_poprawione</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <referredTableLongName>Transfer_naziemny</referredTableLongName>
 <deleteRule>NO ACTION</deleteRule>
 <referredTableID>EF495F9E-CBEC-836F-5EDA-9DCD6C733855</referredTableID>
 <keyObject>75A49A7A-2D52-8EA3-762D-C5305BFE174C</keyObject>
 <referredKeyID>75A49A7A-2D52-8EA3-762D-C5305BFE174C</referredKeyID>
-<mandatory>true</mandatory>
+<mandatory>false</mandatory>
 <refColNames>Id_transferu_naziemnego</refColNames>
 <transferable>true</transferable>
 <rely>false</rely>

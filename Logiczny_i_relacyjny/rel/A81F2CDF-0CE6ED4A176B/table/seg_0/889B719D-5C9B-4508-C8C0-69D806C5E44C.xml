@@ -3,7 +3,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:34 UTC</createdTime>
 <generatorID>16C07018-EB2B-6BC4-18BB-3BB60B527EDA</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <adequatelyNormalized>YES</adequatelyNormalized>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
@@ -13,7 +13,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>08F2CDC0-5EC4-14D6-EEBE-9B999100F348</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
@@ -24,7 +24,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>CD3BADA1-53D1-0136-D419-44C428B79E6A</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
@@ -35,7 +35,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>E1EF8E1B-6E7A-5158-7CEA-725EA65F809F</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -47,7 +47,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>1348458A-DC1A-45D5-6390-49B005AEF3B1</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -59,7 +59,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>7D66A4CC-1FDA-568B-574F-D3C53AEBBF66</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
@@ -71,7 +71,8 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>8E310A2C-876D-EF53-7C61-77CA455ED3E7</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
@@ -88,7 +89,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>4FC188DF-315C-F99F-26D3-E4785A3A4262</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <pk>true</pk>
 <indexState>Primary Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
@@ -100,7 +101,7 @@
 <createdBy>Kacper Nowak</createdBy>
 <createdTime>2026-12-04 08:06:35 UTC</createdTime>
 <generatorID>8667AE3C-76D3-24B2-FE5B-FFD26B01AE30</generatorID>
-<ownerDesignName>Dzieło w1</ownerDesignName>
+<ownerDesignName>Logiczny_i_relacyjny</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
