@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <diagram program="umlet" version="15.1">
-  <zoom_level>5</zoom_level>
+  <zoom_level>3</zoom_level>
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>1320</x>
-      <y>145</y>
-      <w>30</w>
-      <h>55</h>
+      <x>849</x>
+      <y>222</y>
+      <w>18</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>Klient
 layer=-1</panel_attributes>
@@ -16,10 +16,10 @@ layer=-1</panel_attributes>
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>95</x>
-      <y>455</y>
-      <w>40</w>
-      <h>55</h>
+      <x>114</x>
+      <y>408</y>
+      <w>24</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>Pracownik</panel_attributes>
     <additional_attributes/>
@@ -27,10 +27,10 @@ layer=-1</panel_attributes>
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>1415</x>
-      <y>620</y>
-      <w>80</w>
-      <h>55</h>
+      <x>906</x>
+      <y>507</y>
+      <w>48</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>Klient zarejestrowany
 layer=-1</panel_attributes>
@@ -39,10 +39,10 @@ layer=-1</panel_attributes>
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>1575</x>
-      <y>850</y>
-      <w>90</w>
-      <h>55</h>
+      <x>1002</x>
+      <y>645</y>
+      <w>54</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>Klient niezarejestrowany
 layer=-1</panel_attributes>
@@ -51,22 +51,34 @@ layer=-1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1345</x>
-      <y>160</y>
-      <w>295</w>
-      <h>700</h>
+      <x>864</x>
+      <y>231</y>
+      <w>177</w>
+      <h>420</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-
 layer=0</panel_attributes>
     <additional_attributes>10.0;10.0;560.0;10.0;570.0;1380.0</additional_attributes>
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>936</x>
+      <y>513</y>
+      <w>105</w>
+      <h>9</h>
+    </coordinates>
+    <panel_attributes>lt=-
+layer=0</panel_attributes>
+    <additional_attributes>10.0;10.0;326.0;10.0</additional_attributes>
+  </element>
+  <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>795</x>
-      <y>150</y>
-      <w>80</w>
-      <h>25</h>
+      <x>534</x>
+      <y>225</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Przeglądaj oferty
 layer=-1</panel_attributes>
@@ -75,10 +87,10 @@ layer=-1</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>580</x>
-      <y>140</y>
-      <w>95</w>
-      <h>25</h>
+      <x>405</x>
+      <y>219</y>
+      <w>57</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Dodaj ofertę do ulubionych
 bg=yellow
@@ -88,10 +100,10 @@ layer=-1</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>580</x>
-      <y>180</y>
-      <w>100</w>
-      <h>25</h>
+      <x>405</x>
+      <y>243</y>
+      <w>60</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Przeglądaj szczegóły oferty
 bg=yellow
@@ -101,10 +113,10 @@ layer=-1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>665</x>
-      <y>170</y>
-      <w>155</w>
-      <h>25</h>
+      <x>456</x>
+      <y>237</y>
+      <w>93</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -114,10 +126,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>670</x>
-      <y>145</y>
-      <w>135</w>
-      <h>25</h>
+      <x>459</x>
+      <y>222</y>
+      <w>81</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -127,10 +139,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>870</x>
-      <y>160</y>
-      <w>460</w>
-      <h>15</h>
+      <x>579</x>
+      <y>231</y>
+      <w>276</w>
+      <h>9</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 layer=0</panel_attributes>
@@ -139,10 +151,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>1230</x>
-      <y>860</y>
-      <w>80</w>
-      <h>25</h>
+      <x>795</x>
+      <y>651</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Zarejestruj się
 bg=orange
@@ -152,10 +164,10 @@ layer=-1</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>440</x>
-      <y>295</y>
-      <w>80</w>
-      <h>25</h>
+      <x>321</x>
+      <y>312</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Stwórz ofertę
 bg=yellow</panel_attributes>
@@ -164,10 +176,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>315</x>
-      <y>345</y>
-      <w>80</w>
-      <h>20</h>
+      <x>246</x>
+      <y>342</y>
+      <w>48</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Zarządzaj ofertami
 bg=blue</panel_attributes>
@@ -176,10 +188,10 @@ bg=blue</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>525</x>
-      <y>310</y>
-      <w>80</w>
-      <h>25</h>
+      <x>372</x>
+      <y>321</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Edytuj ofertę
 bg=yellow</panel_attributes>
@@ -188,10 +200,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>520</x>
-      <y>345</y>
-      <w>80</w>
-      <h>25</h>
+      <x>369</x>
+      <y>342</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Usuń ofertę
 bg=yellow</panel_attributes>
@@ -200,10 +212,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>440</x>
-      <y>365</y>
-      <w>80</w>
-      <h>25</h>
+      <x>321</x>
+      <y>354</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Sprawdź dostępność
 bg=yellow
@@ -213,10 +225,10 @@ bg=yellow
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>315</x>
-      <y>385</y>
-      <w>75</w>
-      <h>20</h>
+      <x>246</x>
+      <y>366</y>
+      <w>45</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Potwierdź operacje
 bg=yellow</panel_attributes>
@@ -225,10 +237,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>370</x>
-      <y>300</y>
-      <w>80</w>
-      <h>55</h>
+      <x>279</x>
+      <y>315</y>
+      <w>48</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -237,10 +249,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>385</x>
-      <y>320</y>
-      <w>150</w>
-      <h>40</h>
+      <x>288</x>
+      <y>327</y>
+      <w>90</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -249,10 +261,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>390</x>
-      <y>345</y>
-      <w>140</w>
-      <h>25</h>
+      <x>291</x>
+      <y>342</y>
+      <w>84</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -261,10 +273,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>385</x>
-      <y>355</y>
-      <w>65</w>
-      <h>35</h>
+      <x>288</x>
+      <y>348</y>
+      <w>39</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -273,10 +285,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>345</x>
-      <y>360</y>
-      <w>40</w>
-      <h>35</h>
+      <x>264</x>
+      <y>351</y>
+      <w>24</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -285,10 +297,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>575</x>
-      <y>230</y>
-      <w>80</w>
-      <h>25</h>
+      <x>402</x>
+      <y>273</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Edytuj informacje o locie
 bg=yellow</panel_attributes>
@@ -297,10 +309,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>740</x>
-      <y>225</y>
-      <w>110</w>
-      <h>25</h>
+      <x>501</x>
+      <y>270</y>
+      <w>66</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Edytuj informacje o transferze
 bg=yellow</panel_attributes>
@@ -309,10 +321,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>730</x>
-      <y>260</y>
-      <w>125</w>
-      <h>25</h>
+      <x>495</x>
+      <y>291</y>
+      <w>75</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Edytuj informacje o miejscu pobytu
 bg=yellow</panel_attributes>
@@ -321,10 +333,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>755</x>
-      <y>300</y>
-      <w>125</w>
-      <h>25</h>
+      <x>510</x>
+      <y>315</y>
+      <w>75</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Edytuj informacje o noclegu
 bg=yellow</panel_attributes>
@@ -333,10 +345,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>580</x>
-      <y>250</y>
-      <w>55</w>
-      <h>70</h>
+      <x>405</x>
+      <y>285</y>
+      <w>33</w>
+      <h>42</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -345,10 +357,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>590</x>
-      <y>245</y>
-      <w>180</w>
-      <h>75</h>
+      <x>411</x>
+      <y>282</y>
+      <w>108</w>
+      <h>45</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -357,10 +369,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>600</x>
-      <y>265</y>
-      <w>140</w>
-      <h>60</h>
+      <x>417</x>
+      <y>294</y>
+      <w>84</w>
+      <h>36</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -369,10 +381,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>600</x>
-      <y>305</y>
-      <w>165</w>
-      <h>30</h>
+      <x>417</x>
+      <y>318</y>
+      <w>99</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -381,10 +393,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>740</x>
-      <y>350</y>
-      <w>125</w>
-      <h>25</h>
+      <x>501</x>
+      <y>345</y>
+      <w>75</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Edytuj informacje o wycieczce
 bg=yellow</panel_attributes>
@@ -393,10 +405,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>590</x>
-      <y>325</y>
-      <w>160</w>
-      <h>45</h>
+      <x>411</x>
+      <y>330</y>
+      <w>96</w>
+      <h>27</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -405,10 +417,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>315</x>
-      <y>700</y>
-      <w>80</w>
-      <h>20</h>
+      <x>246</x>
+      <y>555</y>
+      <w>48</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Realizuj rezerwacje</panel_attributes>
     <additional_attributes/>
@@ -416,10 +428,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>450</x>
-      <y>715</y>
-      <w>80</w>
-      <h>20</h>
+      <x>327</x>
+      <y>564</y>
+      <w>48</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Przeglądaj rezerwacje</panel_attributes>
     <additional_attributes/>
@@ -427,10 +439,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>390</x>
-      <y>705</y>
-      <w>70</w>
-      <h>30</h>
+      <x>291</x>
+      <y>558</y>
+      <w>42</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 &lt;&lt;include&gt;&gt;</panel_attributes>
@@ -439,10 +451,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>340</x>
-      <y>750</y>
-      <w>95</w>
-      <h>20</h>
+      <x>261</x>
+      <y>585</y>
+      <w>57</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Skontaktuj się z noclegiem
 bg=yellow</panel_attributes>
@@ -451,10 +463,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>325</x>
-      <y>715</y>
-      <w>120</w>
-      <h>55</h>
+      <x>252</x>
+      <y>564</y>
+      <w>72</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -463,10 +475,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>615</x>
-      <y>645</y>
-      <w>75</w>
-      <h>20</h>
+      <x>426</x>
+      <y>522</y>
+      <w>45</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Potwierdź operacje
 bg=yellow</panel_attributes>
@@ -475,10 +487,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>625</x>
-      <y>600</y>
-      <w>80</w>
-      <h>25</h>
+      <x>432</x>
+      <y>495</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Usuń rezerwacje
 bg=yellow</panel_attributes>
@@ -487,10 +499,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>535</x>
-      <y>570</y>
-      <w>95</w>
-      <h>40</h>
+      <x>378</x>
+      <y>477</y>
+      <w>57</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -499,10 +511,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>540</x>
-      <y>600</y>
-      <w>95</w>
-      <h>25</h>
+      <x>381</x>
+      <y>495</y>
+      <w>57</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -511,10 +523,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>520</x>
-      <y>610</y>
-      <w>140</w>
-      <h>45</h>
+      <x>369</x>
+      <y>501</y>
+      <w>84</w>
+      <h>27</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -523,10 +535,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>465</x>
-      <y>595</y>
-      <w>80</w>
-      <h>20</h>
+      <x>336</x>
+      <y>492</y>
+      <w>48</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Zarządzaj rezerwacjami
 bg=blue</panel_attributes>
@@ -535,10 +547,10 @@ bg=blue</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>610</x>
-      <y>555</y>
-      <w>80</w>
-      <h>25</h>
+      <x>423</x>
+      <y>468</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Edytuj rezerwacje
 bg=yellow</panel_attributes>
@@ -547,10 +559,10 @@ bg=yellow</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>300</x>
-      <y>465</y>
-      <w>900</w>
-      <h>325</h>
+      <x>237</x>
+      <y>414</y>
+      <w>540</w>
+      <h>195</h>
     </coordinates>
     <panel_attributes>Rezerwacja
 --
@@ -560,10 +572,10 @@ layer=-1</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>885</x>
-      <y>555</y>
-      <w>80</w>
-      <h>25</h>
+      <x>588</x>
+      <y>468</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Złóż rezerwacje
 layer=-1</panel_attributes>
@@ -572,10 +584,10 @@ layer=-1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>960</x>
-      <y>560</y>
-      <w>490</w>
-      <h>85</h>
+      <x>633</x>
+      <y>471</y>
+      <w>294</w>
+      <h>51</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 layer=0</panel_attributes>
@@ -584,10 +596,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>1260</x>
-      <y>625</y>
-      <w>60</w>
-      <h>20</h>
+      <x>813</x>
+      <y>510</y>
+      <w>36</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Zaloguj się
 layer=-1</panel_attributes>
@@ -596,10 +608,10 @@ layer=-1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>955</x>
-      <y>570</y>
-      <w>315</w>
-      <h>80</h>
+      <x>630</x>
+      <y>477</y>
+      <w>189</w>
+      <h>48</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 &lt;&lt;include&gt;&gt;
@@ -609,10 +621,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1315</x>
-      <y>630</y>
-      <w>135</w>
-      <h>15</h>
+      <x>846</x>
+      <y>513</y>
+      <w>81</w>
+      <h>9</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 layer=0</panel_attributes>
@@ -621,10 +633,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>995</x>
-      <y>705</y>
-      <w>80</w>
-      <h>25</h>
+      <x>654</x>
+      <y>558</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Anuluj rezerwacje
 layer=-1</panel_attributes>
@@ -633,10 +645,10 @@ layer=-1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1070</x>
-      <y>630</y>
-      <w>380</w>
-      <h>95</h>
+      <x>699</x>
+      <y>513</y>
+      <w>228</w>
+      <h>57</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 layer=0</panel_attributes>
@@ -645,10 +657,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1055</x>
-      <y>640</y>
-      <w>235</w>
-      <h>75</h>
+      <x>690</x>
+      <y>519</y>
+      <w>141</w>
+      <h>45</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 &lt;&lt;include&gt;&gt;
@@ -658,10 +670,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>740</x>
-      <y>555</y>
-      <w>80</w>
-      <h>25</h>
+      <x>501</x>
+      <y>468</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Potwierdź rezerwacje
 bg=green
@@ -671,10 +683,10 @@ layer=-1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>815</x>
-      <y>555</y>
-      <w>80</w>
-      <h>25</h>
+      <x>546</x>
+      <y>468</y>
+      <w>48</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 &lt;&lt;include&gt;&gt;
@@ -684,10 +696,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>825</x>
-      <y>635</y>
-      <w>80</w>
-      <h>30</h>
+      <x>552</x>
+      <y>516</y>
+      <w>48</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>Potwierdź rezygnacje
 bg=green
@@ -697,10 +709,10 @@ layer=-1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>900</x>
-      <y>640</y>
-      <w>105</w>
-      <h>85</h>
+      <x>597</x>
+      <y>519</y>
+      <w>63</w>
+      <h>51</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 &lt;&lt;include&gt;&gt;
@@ -710,10 +722,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1305</x>
-      <y>865</y>
-      <w>310</w>
-      <h>15</h>
+      <x>840</x>
+      <y>654</y>
+      <w>186</w>
+      <h>9</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 layer=0</panel_attributes>
@@ -722,10 +734,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>290</x>
-      <y>110</y>
-      <w>675</w>
-      <h>355</h>
+      <x>231</x>
+      <y>201</y>
+      <w>405</w>
+      <h>213</h>
     </coordinates>
     <panel_attributes>Oferta
 --</panel_attributes>
@@ -734,10 +746,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>1295</x>
-      <y>235</y>
-      <w>80</w>
-      <h>20</h>
+      <x>834</x>
+      <y>276</y>
+      <w>48</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Zarządzaj lotami
 bg=blue</panel_attributes>
@@ -746,10 +758,10 @@ bg=blue</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>645</x>
-      <y>200</y>
-      <w>660</w>
-      <h>55</h>
+      <x>444</x>
+      <y>255</y>
+      <w>396</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;</panel_attributes>
@@ -758,10 +770,10 @@ bg=blue</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1090</x>
-      <y>205</y>
-      <w>465</w>
-      <h>210</h>
+      <x>711</x>
+      <y>258</y>
+      <w>279</w>
+      <h>126</h>
     </coordinates>
     <panel_attributes>Transfer
 --</panel_attributes>
@@ -770,10 +782,10 @@ bg=blue</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>970</x>
-      <y>395</y>
-      <w>100</w>
-      <h>55</h>
+      <x>639</x>
+      <y>372</y>
+      <w>60</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>Wycieczka
 --</panel_attributes>
@@ -782,10 +794,10 @@ bg=blue</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>125</x>
-      <y>350</y>
-      <w>200</w>
-      <h>130</h>
+      <x>132</x>
+      <y>345</y>
+      <w>120</w>
+      <h>78</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>380.0;10.0;10.0;240.0</additional_attributes>
@@ -793,10 +805,10 @@ bg=blue</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>125</x>
-      <y>465</y>
-      <w>350</w>
-      <h>150</h>
+      <x>132</x>
+      <y>414</y>
+      <w>210</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>680.0;280.0;10.0;10.0</additional_attributes>
@@ -804,10 +816,10 @@ bg=blue</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>125</x>
-      <y>465</y>
-      <w>200</w>
-      <h>255</h>
+      <x>132</x>
+      <y>414</y>
+      <w>120</w>
+      <h>153</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>380.0;490.0;10.0;10.0</additional_attributes>
@@ -815,10 +827,10 @@ bg=blue</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>980</x>
-      <y>415</y>
-      <w>80</w>
-      <h>20</h>
+      <x>645</x>
+      <y>384</y>
+      <w>48</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Zarządzaj wycieczkami
 bg=blue</panel_attributes>
@@ -827,10 +839,10 @@ bg=blue</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>860</x>
-      <y>355</y>
-      <w>130</w>
-      <h>80</h>
+      <x>573</x>
+      <y>348</y>
+      <w>78</w>
+      <h>48</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -840,10 +852,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>1240</x>
-      <y>270</y>
-      <w>130</w>
-      <h>30</h>
+      <x>801</x>
+      <y>297</y>
+      <w>78</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>Zarządzaj transferem naziemnym
 bg=blue</panel_attributes>
@@ -852,10 +864,10 @@ bg=blue</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>1245</x>
-      <y>315</y>
-      <w>130</w>
-      <h>30</h>
+      <x>804</x>
+      <y>324</y>
+      <w>78</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>Zarządzaj transferem lotniskowym
 bg=blue</panel_attributes>
@@ -864,10 +876,10 @@ bg=blue</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>1240</x>
-      <y>355</y>
-      <w>130</w>
-      <h>30</h>
+      <x>801</x>
+      <y>348</y>
+      <w>78</w>
+      <h>18</h>
     </coordinates>
     <panel_attributes>Zarządzaj transferem wycieczkowym
 bg=blue</panel_attributes>
@@ -876,10 +888,10 @@ bg=blue</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>845</x>
-      <y>230</y>
-      <w>405</w>
-      <h>65</h>
+      <x>564</x>
+      <y>273</y>
+      <w>243</w>
+      <h>39</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -889,10 +901,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>845</x>
-      <y>235</y>
-      <w>415</w>
-      <h>100</h>
+      <x>564</x>
+      <y>276</y>
+      <w>249</w>
+      <h>60</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -902,10 +914,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>835</x>
-      <y>240</y>
-      <w>415</w>
-      <h>140</h>
+      <x>558</x>
+      <y>279</y>
+      <w>249</w>
+      <h>84</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -915,10 +927,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1055</x>
-      <y>375</y>
-      <w>210</w>
-      <h>60</h>
+      <x>690</x>
+      <y>360</y>
+      <w>126</w>
+      <h>36</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -928,10 +940,10 @@ layer=0</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>1470</x>
-      <y>310</y>
-      <w>80</w>
-      <h>20</h>
+      <x>939</x>
+      <y>321</y>
+      <w>48</w>
+      <h>12</h>
     </coordinates>
     <panel_attributes>Zarządzaj transferami
 bg=blue</panel_attributes>
@@ -940,10 +952,10 @@ bg=blue</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1370</x>
-      <y>240</y>
-      <w>125</w>
-      <h>80</h>
+      <x>879</x>
+      <y>279</y>
+      <w>75</w>
+      <h>48</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -953,10 +965,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1365</x>
-      <y>280</y>
-      <w>120</w>
-      <h>45</h>
+      <x>876</x>
+      <y>303</y>
+      <w>72</w>
+      <h>27</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -966,10 +978,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1370</x>
-      <y>315</y>
-      <w>115</w>
-      <h>25</h>
+      <x>879</x>
+      <y>324</y>
+      <w>69</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -979,10 +991,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1365</x>
-      <y>325</y>
-      <w>135</w>
-      <h>55</h>
+      <x>876</x>
+      <y>330</y>
+      <w>81</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 &lt;&lt;extends&gt;&gt;
@@ -992,10 +1004,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1660</x>
-      <y>30</y>
-      <w>20</w>
-      <h>900</h>
+      <x>1053</x>
+      <y>153</y>
+      <w>12</w>
+      <h>540</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes>10.0;10.0;20.0;1780.0</additional_attributes>
@@ -1003,10 +1015,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>60</x>
-      <y>905</y>
-      <w>1620</w>
-      <h>25</h>
+      <x>93</x>
+      <y>678</y>
+      <w>972</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes>10.0;20.0;3220.0;30.0</additional_attributes>
@@ -1014,10 +1026,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>55</x>
-      <y>20</y>
-      <w>1620</w>
-      <h>25</h>
+      <x>90</x>
+      <y>147</y>
+      <w>972</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes>10.0;20.0;3220.0;30.0</additional_attributes>
@@ -1025,10 +1037,10 @@ layer=0</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>55</x>
-      <y>25</y>
-      <w>20</w>
-      <h>900</h>
+      <x>90</x>
+      <y>150</y>
+      <w>12</w>
+      <h>540</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes>20.0;1780.0;10.0;10.0</additional_attributes>
@@ -1036,10 +1048,10 @@ layer=0</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>870</x>
-      <y>45</y>
-      <w>60</w>
-      <h>25</h>
+      <x>579</x>
+      <y>162</y>
+      <w>36</w>
+      <h>15</h>
     </coordinates>
     <panel_attributes>Biuro podróży
 style=wordwrap</panel_attributes>
@@ -1048,10 +1060,10 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>125</x>
-      <y>465</y>
-      <w>20</w>
-      <h>355</h>
+      <x>132</x>
+      <y>414</y>
+      <w>12</w>
+      <h>213</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes>10.0;10.0;20.0;690.0</additional_attributes>
@@ -1059,10 +1071,10 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>130</x>
-      <y>455</y>
-      <w>1420</w>
-      <h>365</h>
+      <x>135</x>
+      <y>408</y>
+      <w>852</w>
+      <h>219</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes>10.0;710.0;2820.0;710.0;2810.0;10.0</additional_attributes>
@@ -1070,10 +1082,10 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1530</x>
-      <y>320</y>
-      <w>15</w>
-      <h>150</h>
+      <x>975</x>
+      <y>327</y>
+      <w>9</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;280.0</additional_attributes>
@@ -1081,10 +1093,10 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1035</x>
-      <y>425</y>
-      <w>510</w>
-      <h>15</h>
+      <x>678</x>
+      <y>390</y>
+      <w>306</w>
+      <h>9</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;10.0;1000.0;10.0</additional_attributes>

@@ -517,7 +517,7 @@ Diagram logiczny ERD (16 encji i 18 związków) zamieniliśmy na schemat tabel d
     \item \textbf{Typy danych, skracanie nazw i indeksy w Oracle:}
     \begin{itemize}
         \item Dla numerów ID, cen, stopni i liczników użyliśmy typu \texttt{INTEGER}, dla tekstów \texttt{VARCHAR2(255 CHAR)} (i \texttt{VARCHAR2(20 CHAR)} dla \texttt{Typ\_operacji}), dla dat \texttt{DATE}, a dla numeru \texttt{PESEL} stałego typu \texttt{CHAR(11)} we wszystkich trzech tabelach z osobami (\texttt{Klient}, \texttt{Kierowca}, \texttt{Pracownik}).
-        \item Ponieważ Oracle ma limit \textbf{30 znaków} na nazwy tabel, kolumn i kluczy, najdłuższe nazwy w narzędziu Oracle SQL Developer Data Modeler zostały skrócone (Tabela~\ref{tab:tabele_asocjacyjne_map}).
+        \item Ze względu na historyczny limit \textbf{30 znaków} dla nazw identyfikatorów w starszych wersjach Oracle (do wersji 12.1; od Oracle 12.2 limit wynosi 128 bajtów, jednak narzędzie Oracle SQL Developer Data Modeler domyślnie stosuje kompatybilne skracanie do 30 znaków), najdłuższe nazwy tabel i kluczy na diagramie relacyjnym zostały skrócone (Tabela~\ref{tab:tabele_asocjacyjne_map}).
         \item Oprócz automatycznych indeksów na kluczach głównych zaplanowaliśmy też indeksy na kluczach obcych (m.in. w \texttt{Rezerwacja}, \texttt{Klient}, \texttt{Oferta}) oraz na kolumnach często używanych przy wyszukiwaniu (\texttt{Klient.Nazwisko}, \texttt{Klient.PESEL}, \texttt{Oferta.Cena}, \texttt{Rezerwacja.Numer\_rezerwacji}), żeby zapytania działały szybciej.
     \end{itemize}
 \end{enumerate}
@@ -545,7 +545,7 @@ Diagram logiczny ERD (16 encji i 18 związków) zamieniliśmy na schemat tabel d
 11 & \texttt{Pracownik\_Oferta} & \texttt{Pracownik-Oferta} & \texttt{(Oferta\_Id\_oferty, Pracownik\_Id\_pracownika)} \\
 \bottomrule
 \end{tabular}
-\caption{Zestawienie 11 tabel asocjacyjnych realizujących związki $M:N$ (z dopasowaniem nazw do limitu 30 znaków Oracle). *W schemacie \texttt{3NF} relację \texttt{Lot\_Lotnisko} uzupełnia atrybut \texttt{Typ\_operacji} (\texttt{Wylot}/\texttt{Przylot}).}
+\caption{Zestawienie 11 tabel asocjacyjnych realizujących związki $M:N$ (z dopasowaniem nazw do domyślnego limitu 30 znaków w Oracle SQL Developer Data Modeler). *W schemacie \texttt{3NF} relację \texttt{Lot\_Lotnisko} uzupełnia atrybut \texttt{Typ\_operacji} (\texttt{Wylot}/\texttt{Przylot}).}
 \label{tab:tabele_asocjacyjne_map}
 \end{table}
 

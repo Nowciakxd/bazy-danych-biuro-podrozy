@@ -24,7 +24,7 @@
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="2D6461D1-38AB-5DD2-EE7B-13A5A72C0E8A" otype="Entity" vid="BBA2DE6D-D7FE-B9B9-1578-E7CC03FEE404">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="29" y="251" width="170" height="72"/>
+<bounds x="0" y="253" width="170" height="72"/>
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="34CF63FC-F254-584C-0E60-3230CD2AF640" otype="Entity" vid="380086FC-2D22-E7E7-F655-3EF3F7F6C55E">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
@@ -60,7 +60,7 @@
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="B8C3FD22-B26B-8315-0667-5033AC9B81D3" otype="Entity" vid="1A238E12-E79F-081C-1FB4-2F38D026C622">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="518" y="101" width="152" height="108"/>
+<bounds x="519" y="65" width="152" height="108"/>
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="BE87D59A-E2C0-BEE4-0295-40DD2023EA21" otype="Entity" vid="577A871D-0F88-BE94-4F36-1947E273D59A">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
@@ -85,8 +85,8 @@
 <backgroundColor>-16777216</backgroundColor>
 <lineWidth>1</lineWidth>
 <points>
-<point x="594" y="265"/>
-<point x="594" y="209"/>
+<point x="595" y="265"/>
+<point x="595" y="173"/>
 </points>
 </Connector>
 <Connector class="oracle.dbtools.crest.swingui.logical.TVRelation" oid="075B1C6E-432F-890E-68FB-1E3AB8A5A982" otype="Relation" vid_source="A120FCC6-4563-6599-0E77-83538FC013C3" vid_target="75EBA0D9-6EA1-6622-2DBB-6F8470A36728">
@@ -148,8 +148,8 @@
 <backgroundColor>-16777216</backgroundColor>
 <lineWidth>1</lineWidth>
 <points>
-<point x="259" y="287"/>
-<point x="199" y="287"/>
+<point x="259" y="289"/>
+<point x="170" y="289"/>
 </points>
 </Connector>
 <Connector class="oracle.dbtools.crest.swingui.logical.TVRelation" oid="68A9C8E5-E866-F830-B090-FCF7934B8CC4" otype="Relation" vid_source="80482568-9416-57FA-BE2C-F8DFAD9EAA02" vid_target="8D913D60-5595-9B2A-DF6B-BA2C5B042D6F">
