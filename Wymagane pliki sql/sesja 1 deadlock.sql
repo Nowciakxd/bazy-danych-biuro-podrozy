@@ -1,0 +1,29 @@
+-- SESJA 1
+
+-- SCENARIUSZ 1
+
+UPDATE Oferta SET Cena = 4350 WHERE Id_oferty = 1;
+
+UPDATE Oferta SET Cena = 2700 WHERE Id_oferty = 2;
+
+ROLLBACK;
+
+-- SCENARIUSZ 2
+
+UPDATE Oferta SET Cena = 4350 WHERE Id_oferty = 1;
+UPDATE Oferta SET Cena = 2700 WHERE Id_oferty = 2;
+ROLLBACK;  
+
+-- SCENARIUSZ 3
+
+UPDATE Oferta SET Cena = 9999 WHERE Id_oferty = 1; -- bez COMMIT!
+
+ROLLBACK;
+
+-- SCENARIUSZ 4
+
+SELECT Id_oferty, Cena FROM Oferta WHERE Id_oferty = 1 FOR UPDATE;
+ROLLBACK;
+
+LOCK TABLE Oferta IN EXCLUSIVE MODE;
+ROLLBACK;
