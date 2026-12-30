@@ -47,8 +47,8 @@
 \studentthree{Kacper Nykiel}{184270}
 \studyyear{2}
 \labgroup{L5}
-\classdate{DD/MM/RRRR} % <-- wpisz datę zajęć przed eksportem PDF
-\duedate{DD/MM/RRRR}   % <-- wpisz datę oddania przed eksportem PDF
+\classdate{07/01/2027} 
+\duedate{02/01/2027}  
 
 \begin{document}
 
@@ -1283,7 +1283,7 @@ Liczba tabel i kluczy obcych & 27 tabel (16 głównych + 11 łączących), 29 kl
 Kolumna \texttt{Pracownik.PESEL} & Typ \texttt{VARCHAR2(11 CHAR)} & Stały typ \texttt{CHAR(11)} (taki sam jak w \texttt{Klient} i \texttt{Kierowca}) \\ \hline
 \rowcolor{zebrarow} Związek \texttt{Ubezpieczenie -- Rezerwacja} & Klucz obcy ustawiony jako obowiązkowy & Opcjonalny klucz obcy \texttt{Ubezpieczenie\_Id\_ubezpieczenia} (\texttt{NULL}, gdy klient nie bierze ubezpieczenia) \\ \hline
 Związek \texttt{Transfer\_naziemny -- Oferta} & Klucz obcy ustawiony jako obowiązkowy & Opcjonalny klucz obcy \texttt{Id\_transferu\_naziemnego} (\texttt{NULL}, gdy oferta nie obejmuje głównego transferu naziemnego) \\ \hline
-\rowcolor{zebrarow} Kolumna \texttt{Ubezpieczenie.Dodatkowe\_informacje} & Atrybut ustawiony jako obowiązkowy (\texttt{NOT NULL}) & Atrybut opcjonalny (\texttt{NULL}, gdy ubezpieczenie nie wymaga dodatkowych uwag) \\ \hline
+\rowcolor{zebrarow} Kolumna \texttt{Ubezpieczenie.\allowbreak Dodatkowe\_informacje} & Atrybut ustawiony jako obowiązkowy (\texttt{NOT NULL}) & Atrybut opcjonalny (\texttt{NULL}, gdy ubezpieczenie nie wymaga dodatkowych uwag) \\ \hline
 \end{tabular}
 \caption{Zestawienie poprawek wprowadzonych na diagramie relacyjnym po normalizacji do \texttt{3NF}.}
 \label{tab:weryfikacja_3nf}
@@ -1632,298 +1632,89 @@ W dwóch przypadkach względem podstawowego zapisu algebry relacyjnej celowo zas
 
 Poniżej przedstawiono kod SQL każdej z 12 kwerend wraz z wynikami uzyskanymi na danych testowych.
 
-\subsubsection*{Kwerenda K1 -- Oferty w walucie \texttt{PLN} w cenie do 5000}
-{\scriptsize
-\begin{verbatim}
-SELECT Id_oferty, Cena, Harmonogram
-FROM Oferta
-WHERE Waluta = 'PLN' AND Cena <= 5000;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|c|r|l|}
-\hline
-\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Cena} & \cellcolor{hdrgray}\textbf{Harmonogram} \\ \hline
-1 & 4200 & 7 dni: przelot, wypoczynek, rejs na Symi \\ \hline
-\rowcolor{zebrarow} 2 & 2600 & 5 dni: przelot do Pragi, objazd Praga-Wieden \\ \hline
-5 & 3100 & 4 dni: oferta testowa bez rezerwacji \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K1} (3 wiersze).}
-\end{table}
+\subsubsection*{Kwerenda K1 -- Oferty w PLN do 5000}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_1.png}
+\caption{Kwerenda K1 (3 wiersze).}
+\end{figure}
 
-\subsubsection*{Kwerenda K2 -- Klienci z ulgą \texttt{'Studencka'} i datą ważności dokumentu}
-{\scriptsize
-\begin{verbatim}
-SELECT k.Imie, k.Nazwisko, k.PESEL, u.Data_waznosci_dokumentu
-FROM Klient k
-JOIN Ulga u ON k.Id_ulgi = u.Id_ulgi
-WHERE u.Rodzaj = 'Studencka';
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|l|l|c|c|}
-\hline
-\cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} & \cellcolor{hdrgray}\textbf{PESEL} & \cellcolor{hdrgray}\textbf{Data\_waznosci\_dokumentu} \\ \hline
-Anna & Kowalska & 98051201234 & 2027-10-31 \\ \hline
-\rowcolor{zebrarow} John & Smith & 88091401111 & 2027-10-31 \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K2} (2 wiersze).}
-\end{table}
+\subsubsection*{Kwerenda K2 -- Klienci z ulgą studencką}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_2.png}
+\caption{Kwerenda K2 (2 wiersze).}
+\end{figure}
 
-\subsubsection*{Kwerenda K3 -- Rezerwacje Anny Kowalskiej z ceną oferty i ubezpieczeniem}
-{\scriptsize
-\begin{verbatim}
-SELECT r.Numer_rezerwacji, r.Data_rezerwacji,
-       o.Cena AS Cena_oferty, ub.Nazwa AS Nazwa_ubezpieczenia
-FROM Klient k
-JOIN Klient_Rezerwacja kr ON k.Id_klienta = kr.Id_klienta
-JOIN Rezerwacja r ON kr.Id_rezerwacji = r.Id_rezerwacji
-JOIN Oferta o ON r.Id_oferty = o.Id_oferty
-LEFT JOIN Ubezpieczenie ub ON r.Id_ubezpieczenia = ub.Id_ubezpieczenia
-WHERE k.Imie = 'Anna' AND k.Nazwisko = 'Kowalska';
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|c|c|r|l|}
-\hline
-\cellcolor{hdrgray}\textbf{Numer\_rezerwacji} & \cellcolor{hdrgray}\textbf{Data\_rezerwacji} & \cellcolor{hdrgray}\textbf{Cena\_oferty} & \cellcolor{hdrgray}\textbf{Nazwa\_ubezpieczenia} \\ \hline
-202601 & 2026-06-01 & 4200 & Komfort \\ \hline
-\rowcolor{zebrarow} 202603 & 2026-06-05 & 5900 & VIP All-Risk \\ \hline
-202605 & 2026-06-10 & 4200 & \textit{NULL} \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K3} (3 wiersze; widoczny brak ubezpieczenia przy rezerwacji \texttt{202605}).}
-\end{table}
+\subsubsection*{Kwerenda K3 -- Rezerwacje Anny Kowalskiej}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_3.png}
+\caption{Kwerenda K3 (3 wiersze; brak ubezpieczenia przy rezerwacji 202605).}
+\end{figure}
 
-\subsubsection*{Kwerenda K4 -- Oferty w Grecji z noclegiem o standardzie \texttt{'5 gwiazdek'}}
-{\scriptsize
-\begin{verbatim}
-SELECT DISTINCT o.Id_oferty, mp.Miejscowosc,
-       n.Nazwa AS Nazwa_hotelu, o.Cena
-FROM Oferta o
-JOIN Oferta_Miejsce_pobytu omp ON o.Id_oferty = omp.Id_oferty
-JOIN Miejsce_pobytu mp ON omp.Id_miejsca = mp.Id_miejsca
-JOIN Oferta_Nocleg onocl ON o.Id_oferty = onocl.Id_oferty
-JOIN Nocleg n ON onocl.Id_noclegu = n.Id_noclegu
-WHERE mp.Kraj = 'Grecja' AND n.Standard = '5 gwiazdek';
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|c|l|l|r|}
-\hline
-\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Miejscowosc} & \cellcolor{hdrgray}\textbf{Nazwa\_hotelu} & \cellcolor{hdrgray}\textbf{Cena} \\ \hline
-3 & Heraklion (Kreta) & Hotel Knossos Royal & 5900 \\ \hline
-\rowcolor{zebrarow} 3 & Santorini & Hotel Knossos Royal & 5900 \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K4} (2 wiersze).}
-\end{table}
+\subsubsection*{Kwerenda K4 -- Oferty w Grecji z hotelem 5-gwiazdkowym}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_4.png}
+\caption{Kwerenda K4 (2 wiersze).}
+\end{figure}
 
-\subsubsection*{Kwerenda K5 -- Pracownicy bez żadnego szkolenia (różnica zbiorów \texttt{MINUS})}
-{\scriptsize
-\begin{verbatim}
-SELECT Id_pracownika, Imie, Nazwisko
-FROM Pracownik
-MINUS
-SELECT p.Id_pracownika, p.Imie, p.Nazwisko
-FROM Pracownik p
-JOIN Szkolenie_Pracownik sp ON p.Id_pracownika = sp.Id_pracownika;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|c|l|l|}
-\hline
-\cellcolor{hdrgray}\textbf{Id\_pracownika} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} \\ \hline
-4 & Jan & Testowy \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K5} (1 wiersz).}
-\end{table}
+\subsubsection*{Kwerenda K5 -- Pracownicy bez szkoleń}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_5.png}
+\caption{Kwerenda K5 (1 wiersz).}
+\end{figure}
 
-\subsubsection*{Kwerenda K6 -- Oferty bez żadnej rezerwacji (różnica zbiorów \texttt{MINUS})}
-{\scriptsize
-\begin{verbatim}
-SELECT Id_oferty, Cena, Harmonogram
-FROM Oferta
-MINUS
-SELECT DISTINCT o.Id_oferty, o.Cena, o.Harmonogram
-FROM Oferta o
-JOIN Rezerwacja r ON o.Id_oferty = r.Id_oferty;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|c|r|l|}
-\hline
-\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Cena} & \cellcolor{hdrgray}\textbf{Harmonogram} \\ \hline
-5 & 3100 & 4 dni: oferta testowa bez rezerwacji \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K6} (1 wiersz).}
-\end{table}
+\subsubsection*{Kwerenda K6 -- Oferty bez rezerwacji}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_6.png}
+\caption{Kwerenda K6 (1 wiersz).}
+\end{figure}
 
-\subsubsection*{Kwerenda K7 -- Loty z lotniskiem wylotu i przylotu w jednym wierszu}
-{\scriptsize
-\begin{verbatim}
-SELECT l.Id_lotu, l.Nazwa_samolotu, l.Data_odlotu,
-       lw.Nazwa AS Lotn_wylotu, lp.Nazwa AS Lotn_przylotu
-FROM Lot l
-JOIN Lot_Lotnisko llw
-     ON l.Id_lotu = llw.Id_lotu AND llw.Typ_operacji = 'Wylot'
-JOIN Lotniska lw ON llw.Id_lotniska = lw.Id_lotniska
-JOIN Lot_Lotnisko llp
-     ON l.Id_lotu = llp.Id_lotu AND llp.Typ_operacji = 'Przylot'
-JOIN Lotniska lp ON llp.Id_lotniska = lp.Id_lotniska;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{|c|l|c|l|l|}
-\hline
-\cellcolor{hdrgray}\textbf{Id\_lotu} & \cellcolor{hdrgray}\textbf{Nazwa\_samolotu} & \cellcolor{hdrgray}\textbf{Data\_odlotu} & \cellcolor{hdrgray}\textbf{Lotn\_wylotu} & \cellcolor{hdrgray}\textbf{Lotn\_przylotu} \\ \hline
-1 & SP-LWA & 2026-07-10 & Lotnisko Chopina w Warszawie & Port Lotniczy Rodos-Diagoras \\ \hline
-\rowcolor{zebrarow} 2 & SP-LWC & 2026-07-15 & Port Lotniczy Krakow-Balice & Port Lotniczy Praga im. Vaclava Havla \\ \hline
-3 & SP-LWB & 2026-08-05 & Port Lotniczy Krakow-Balice & Port Lotniczy Heraklion \\ \hline
-\rowcolor{zebrarow} 4 & SP-LRF & 2026-09-12 & Lotnisko Chopina w Warszawie & Port Lotniczy Bangkok-Suvarnabhumi \\ \hline
-5 & SP-LRG & 2026-09-24 & Port Lotniczy Bangkok-Suvarnabhumi & Lotnisko Chopina w Warszawie \\ \hline
-\end{tabular}%
-}
-\caption{Wynik wykonania kwerendy \texttt{K7} (5 wierszy).}
-\end{table}
+\subsubsection*{Kwerenda K7 -- Loty: wylot i przylot w jednym wierszu}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_7.png}
+\caption{Kwerenda K7 (5 wierszy).}
+\end{figure}
 
-\subsubsection*{Kwerenda K8 -- Wycieczki rodzaju \texttt{'Morska'} z transferem i kierowcą}
-{\scriptsize
-\begin{verbatim}
-SELECT w.Nazwa_wycieczki, tw.Nazwa AS Nazwa_transferu,
-       k.Imie, k.Nazwisko
-FROM Wycieczka w
-JOIN Wycieczka_Transfer_wycieczkowy wtw
-     ON w.Id_wycieczki = wtw.Id_wycieczki
-JOIN Transfer_wycieczkowy tw
-     ON wtw.Id_transferu_wycieczkowego = tw.Id_transferu_wycieczkowego
-JOIN Kierowca k ON tw.Id_kierowcy = k.Id_kierowcy
-WHERE w.Rodzaj = 'Morska';
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|l|l|l|l|}
-\hline
-\cellcolor{hdrgray}\textbf{Nazwa\_wycieczki} & \cellcolor{hdrgray}\textbf{Nazwa\_transferu} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} \\ \hline
-Rejs morski na wyspe Symi & Statek Posejdon & Tomasz & Wojcik \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K8} (1 wiersz).}
-\end{table}
+\subsubsection*{Kwerenda K8 -- Wycieczki morskie z transferem i kierowcą}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_8.png}
+\caption{Kwerenda K8 (1 wiersz).}
+\end{figure}
 
-\subsubsection*{Kwerenda K9 -- Kierowcy obsługujący transfer lotniskowy lub naziemny (\texttt{UNION})}
-{\scriptsize
-\begin{verbatim}
-SELECT k.Id_kierowcy, k.Imie, k.Nazwisko
-FROM Kierowca k
-JOIN Transfer_lotniskowy tl ON k.Id_kierowcy = tl.Id_kierowcy
-UNION
-SELECT k.Id_kierowcy, k.Imie, k.Nazwisko
-FROM Kierowca k
-JOIN Transfer_naziemny_Kierowca tnk ON k.Id_kierowcy = tnk.Id_kierowcy;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|c|l|l|}
-\hline
-\cellcolor{hdrgray}\textbf{Id\_kierowcy} & \cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} \\ \hline
-1 & Jan & Mazur \\ \hline
-\rowcolor{zebrarow} 2 & Tomasz & Wojcik \\ \hline
-3 & Marek & Dabrowski \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K9} (3 wiersze -- bez duplikatów dzięki \texttt{UNION}).}
-\end{table}
+\subsubsection*{Kwerenda K9 -- Kierowcy z transferów lotniskowych i naziemnych}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_9.png}
+\caption{Kwerenda K9 (3 wiersze, bez duplikatów).}
+\end{figure}
 
-\subsubsection*{Kwerenda K10 -- Popularność ofert (liczba rezerwacji i suma osób)}
-{\scriptsize
-\begin{verbatim}
-SELECT o.Id_oferty,
-       COUNT(r.Id_rezerwacji) AS Liczba_rez,
-       NVL(SUM(r.Liczba_osob), 0) AS Suma_osob
-FROM Oferta o
-LEFT JOIN Rezerwacja r ON o.Id_oferty = r.Id_oferty
-GROUP BY o.Id_oferty;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|c|c|c|}
-\hline
-\cellcolor{hdrgray}\textbf{Id\_oferty} & \cellcolor{hdrgray}\textbf{Liczba\_rez} & \cellcolor{hdrgray}\textbf{Suma\_osob} \\ \hline
-1 & 2 & 3 \\ \hline
-\rowcolor{zebrarow} 2 & 1 & 4 \\ \hline
-3 & 1 & 2 \\ \hline
-\rowcolor{zebrarow} 4 & 1 & 1 \\ \hline
-5 & 0 & 0 \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K10} (5 wierszy).}
-\end{table}
+\subsubsection*{Kwerenda K10 -- Liczba rezerwacji i osób na ofertę}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_10.png}
+\caption{Kwerenda K10 (5 wierszy).}
+\end{figure}
 
-\subsubsection*{Kwerenda K11 -- Pracownicy z więcej niż jedną obsłużoną rezerwacją}
-{\scriptsize
-\begin{verbatim}
-SELECT p.Imie, p.Nazwisko, p.Typ_pracownika,
-       COUNT(r.Id_rezerwacji) AS Liczba_rez
-FROM Pracownik p
-JOIN Rezerwacja r ON p.Id_pracownika = r.Id_pracownika
-GROUP BY p.Id_pracownika, p.Imie, p.Nazwisko, p.Typ_pracownika
-HAVING COUNT(r.Id_rezerwacji) > 1;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|l|l|l|c|}
-\hline
-\cellcolor{hdrgray}\textbf{Imie} & \cellcolor{hdrgray}\textbf{Nazwisko} & \cellcolor{hdrgray}\textbf{Typ\_pracownika} & \cellcolor{hdrgray}\textbf{Liczba\_rez} \\ \hline
-Katarzyna & Nowak & Specjalista ds. sprzedazy & 2 \\ \hline
-\rowcolor{zebrarow} Aleksandra & Sikora & Mlodszy doradca klienta & 2 \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K11} (2 wiersze).}
-\end{table}
+\subsubsection*{Kwerenda K11 -- Pracownicy z więcej niż jedną rezerwacją}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_11.png}
+\caption{Kwerenda K11 (2 wiersze).}
+\end{figure}
 
-\subsubsection*{Kwerenda K12 -- Średnia i maksymalna cena oferty dla każdego kraju}
-{\scriptsize
-\begin{verbatim}
-SELECT mp.Kraj,
-       AVG(o.Cena) AS Srednia_cena,
-       MAX(o.Cena) AS Maks_cena
-FROM Miejsce_pobytu mp
-JOIN Oferta_Miejsce_pobytu omp ON mp.Id_miejsca = omp.Id_miejsca
-JOIN Oferta o ON omp.Id_oferty = o.Id_oferty
-GROUP BY mp.Kraj;
-\end{verbatim}}
-\begin{table}[H]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\arrayrulecolor{gridgray}
-\begin{tabular}{|l|r|r|}
-\hline
-\cellcolor{hdrgray}\textbf{Kraj} & \cellcolor{hdrgray}\textbf{Srednia\_cena} & \cellcolor{hdrgray}\textbf{Maks\_cena} \\ \hline
-Grecja & 5333,33 & 5900 \\ \hline
-\rowcolor{zebrarow} Czechy & 2600,00 & 2600 \\ \hline
-Austria & 2600,00 & 2600 \\ \hline
-\rowcolor{zebrarow} Tajlandia & 7800,00 & 7800 \\ \hline
-\end{tabular}
-\caption{Wynik wykonania kwerendy \texttt{K12} (4 wiersze; dla Grecji średnia liczona jest z 3 powiązań miejsc pobytu: Rodos 4200, Heraklion 5900 i Santorini 5900).}
-\end{table}
+\subsubsection*{Kwerenda K12 -- Średnia i maksymalna cena dla kraju}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{kwerenda_12.png}
+\caption{Kwerenda K12 (4 wiersze; dla Grecji średnia z 3 powiązań miejsc pobytu).}
+\end{figure}
 
 \subsection{Testy ograniczeń integralności bazy danych}
 
